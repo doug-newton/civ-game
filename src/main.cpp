@@ -2,7 +2,11 @@
 #include "gl_init.h"
 #include "shaders.h"
 #include "vao.h"
+#include "MainMenu.h"
 
+MainMenu *mainMenuPtr;
+
+void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods);
 void processInput(GLFWwindow *window);
 
 int main(int argc, char **argv) {
@@ -17,32 +21,28 @@ int main(int argc, char **argv) {
 		return 1;
 	}
 
-	GLuint shaderProgramID;
-	VertexArrayObject vao{};
-
 	try {
-		shaderProgramID = createProgram();
-		vao = createSquareVao();
+		{
+			MainMenu mainMenu;
+			mainMenuPtr = &mainMenu;
+
+			glfwSetMouseButtonCallback(window, mouseButtonCallback);
+
+			while (!glfwWindowShouldClose(window) && mainMenuPtr->isRunning()) {
+				processInput(window);
+
+				mainMenu.render();
+
+				glfwSwapBuffers(window);
+				glfwPollEvents();
+			}
+		}
 	}
 	catch (std::exception& ex) {
 		std::cout << ex.what() << "\n";
+		glfwTerminate();
 		return 1;
 	}
-
-	while (!glfwWindowShouldClose(window)) {
-		processInput(window);
-
-		glUseProgram(shaderProgramID);
-		glBindVertexArray(vao.vaoID);
-		glDrawElements(GL_TRIANGLES, vao.numElements, GL_UNSIGNED_INT, (GLvoid*)0);
-
-		glfwSwapBuffers(window);
-		glfwPollEvents();
-	}
-
-	glDeleteVertexArrays(1, &vao.vaoID);
-	glDeleteBuffers(vao.numBuffers, vao.bufferIDs);
-	glDeleteProgram(shaderProgramID);
 
 	glfwTerminate();
 
@@ -55,3 +55,10 @@ void processInput(GLFWwindow *window) {
 	}
 }
 
+void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods) {
+	if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_RELEASE) {
+		double x, y;
+		glfwGetCursorPos(window, &x, &y);
+		mainMenuPtr->onClick(x, y);
+	}
+}
