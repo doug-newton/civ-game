@@ -1,13 +1,18 @@
 #include "shaders.h"
 
-GLuint createProgram() noexcept(false) {
+std::string makeVertexShaderPath(const std::string& shaderName);
+std::string makeFragmentShaderPath(const std::string& shaderName);
+
+GLuint createProgram(const std::string& name) noexcept(false) {
 	GLuint shaderProgramID;
 
-	std::string vertSrc = readAllTextFromFile("res/shaders/basic.vert");
-	GLuint vertexShaderID = compileShader(GL_VERTEX_SHADER, vertSrc.c_str());
+	std::string vertexShaderPath = makeVertexShaderPath(name);
+	std::string vertexSource = readAllTextFromFile(vertexShaderPath);
+	GLuint vertexShaderID = compileShader(GL_VERTEX_SHADER, vertexSource.c_str());
 
-	std::string fragSrc = readAllTextFromFile("res/shaders/basic.frag");
-	GLuint fragmentShaderID = compileShader(GL_FRAGMENT_SHADER, fragSrc.c_str());
+	std::string fragmentShaderPath = makeFragmentShaderPath(name);
+	std::string fragmentSource = readAllTextFromFile(fragmentShaderPath);
+	GLuint fragmentShaderID = compileShader(GL_FRAGMENT_SHADER, fragmentSource.c_str());
 
 	shaderProgramID = glCreateProgram();
 
@@ -72,3 +77,10 @@ void linkProgram(GLuint shaderProgramID) noexcept(false) {
 	throw std::runtime_error(error.str());
 }
 
+std::string makeVertexShaderPath(const std::string& shaderName) {
+	return std::string("res/shaders/" + shaderName + ".vert");
+}
+
+std::string makeFragmentShaderPath(const std::string& shaderName) {
+	return std::string("res/shaders/" + shaderName + ".frag");
+}

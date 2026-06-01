@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include "string"
 
+std::string readAllTextFromFile(const std::string& path) noexcept(false);
 std::string readAllTextFromFile(const char* path) noexcept(false);
 
 #endif

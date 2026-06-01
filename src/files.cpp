@@ -1,5 +1,9 @@
 #include "files.h"
 
+std::string readAllTextFromFile(const std::string& path) noexcept(false) {
+	return readAllTextFromFile(path.c_str());
+}
+
 std::string readAllTextFromFile(const char* path) noexcept(false) {
 	std::stringstream ss;
 	std::ifstream file(path);

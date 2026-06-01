@@ -4,11 +4,12 @@
 #include "glad.h"
 #include <stdexcept>
 #include <sstream>
+#include <string>
 
 #include "files.h"
 
 //	creation of a shader program
-GLuint createProgram() noexcept(false);
+GLuint createProgram(const std::string& name) noexcept(false);
 
 //	compilation of vertex or fragment shaders
 GLuint compileShader(GLenum type, const GLchar* source) noexcept(false);
