@@ -10,7 +10,6 @@
 void processInput(GLFWwindow *window);
 
 int main(int argc, char **argv) {
-
 	GLFWwindow* window = nullptr;
 
 	try {
@@ -21,40 +20,26 @@ int main(int argc, char **argv) {
 		return 1;
 	}
 
-	{
-		ShaderProgram shaderProgram("basic");
-		VertexArrayObject vao{};
-		glm::mat4 model = glm::mat4(1.0f);
-		model = glm::translate(model, glm::vec3(0.19f, 0.10f, 0.0f));
+	try {
+		{
+			VertexArrayObject vao = createSquareVao();
+			ShaderProgram shaderProgram("basic");
+			glm::mat4 model = glm::mat4(1.0f);
+			model = glm::translate(model, glm::vec3(0.19f, 0.10f, 0.0f));
 
-		try {
-			vao = createSquareVao();
-		}
-		catch (std::exception& ex) {
-			std::cout << ex.what() << "\n";
-			return 1;
-		}
-
-		try {
 			while (!glfwWindowShouldClose(window)) {
 				processInput(window);
 
 				shaderProgram.bind();
 				shaderProgram.setUniform("model", model);
-				glBindVertexArray(vao.vaoID);
-				glDrawElements(GL_TRIANGLES, vao.numElements, GL_UNSIGNED_INT, (GLvoid*)0);
-
+				vao.render();
 				glfwSwapBuffers(window);
 				glfwPollEvents();
 			}
 		}
-		catch (std::exception& ex) {
-			std::cout << ex.what() << "\n";
-		}
-
-		glDeleteVertexArrays(1, &vao.vaoID);
-		glDeleteBuffers(vao.numBuffers, vao.bufferIDs);
-
+	}
+	catch (std::exception& ex) {
+		std::cout << ex.what() << "\n";
 	}
 
 	glfwTerminate();

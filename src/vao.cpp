@@ -28,6 +28,8 @@ VertexArrayObject createSquareVao() {
 		2, 3, 0
 	};
 
+	GLsizei numElements = sizeof(elements)/sizeof(GLuint);
+
 	GLuint eboID;
 	glGenBuffers(1, &eboID);
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, eboID);
@@ -37,8 +39,7 @@ VertexArrayObject createSquareVao() {
 
 	VertexArrayObject vao = {
 		vaoID,
-		2,
-		6,
+		sizeof(elements)/sizeof(GLuint),
 		{vboID, eboID}
 	};
 
