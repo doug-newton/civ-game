@@ -9,6 +9,25 @@ ShaderProgram::ShaderProgram(const std::string& name) :
 	programID = createProgram(name);
 }
 
+ShaderProgram::ShaderProgram(ShaderProgram&& other) noexcept :
+	programID(other.programID),
+	uniforms(std::move(uniforms))
+{
+	other.programID = 0;
+}
+
+ShaderProgram& ShaderProgram::operator=(ShaderProgram&& other)
+{
+	if (this == &other) return *this;
+
+	programID = other.programID;
+	uniforms = std::move(other.uniforms);
+
+	other.programID = 0;
+
+	return *this;
+}
+
 ShaderProgram::~ShaderProgram() {
 	glDeleteProgram(programID);
 }

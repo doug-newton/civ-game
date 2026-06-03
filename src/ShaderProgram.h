@@ -12,6 +12,13 @@
 class ShaderProgram {
 	public:
 		ShaderProgram(const std::string& shaderName);
+
+		ShaderProgram(ShaderProgram&& other) noexcept;
+		ShaderProgram& operator=(ShaderProgram&& other);
+
+		ShaderProgram(const ShaderProgram& other) = delete;
+		ShaderProgram& operator=(const ShaderProgram& other) = delete;
+
 		~ShaderProgram();
 
 		void bind();
