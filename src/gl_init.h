@@ -4,7 +4,6 @@
 #include "glad/glad.h"
 #include <GLFW/glfw3.h>
 #include <stdexcept>
-#include <sstream>
 
 void initGLFW() noexcept(false);
 GLFWwindow* createWindow(const char* title, int width, int height) noexcept(false);

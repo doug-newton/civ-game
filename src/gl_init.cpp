@@ -2,9 +2,7 @@
 
 void initGLFW() noexcept(false) {
 	if (!glfwInit()) {
-		std::stringstream error;
-		error << "GLFW initialisation failed\n";
-		throw std::runtime_error(error.str());
+		throw std::runtime_error("GLFW initialisation failed\n");
 	}
 
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -17,12 +15,14 @@ GLFWwindow* createWindow(const char* title, int width, int height) noexcept(fals
 
 	window = glfwCreateWindow(width, height, title, nullptr, nullptr);
 
+	if (window == nullptr) {
+		throw std::runtime_error("GLFWwindow creation failed");
+	}
+
 	glfwMakeContextCurrent(window);
 
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-		std::stringstream error;
-		error << "GLAD initialisation failed";
-		throw std::runtime_error(error.str());
+		throw std::runtime_error("GLAD initialisation failed");
 	}
 
 	glViewport(0, 0, width, height);
