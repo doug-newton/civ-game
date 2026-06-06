@@ -1,8 +1,8 @@
 #include "glad_and_glfw.h"
 #include <stdexcept>
-#include "WindowContext.h"
+#include "Window.h"
 
-WindowContext::WindowContext(const char *title, int width, int height)
+Window::Window(const char *title, int width, int height)
 	:
 		window(nullptr),
 		handler(nullptr)
@@ -27,42 +27,42 @@ WindowContext::WindowContext(const char *title, int width, int height)
 
 	glfwSetWindowUserPointer(window, this);
 
-	glfwSetKeyCallback(window, WindowContext::staticKeyCallback);
+	glfwSetKeyCallback(window, Window::staticKeyCallback);
 }
 
-WindowContext::~WindowContext() {
+Window::~Window() {
 	glfwDestroyWindow(window);
 }
 
-void WindowContext::setContextHandler(IContextHandler *handler) {
+void Window::setContextHandler(IContextHandler *handler) {
 	this->handler = handler;
 }
 
-bool WindowContext::shouldClose() {
+bool Window::shouldClose() {
 	return glfwWindowShouldClose(window);
 }
 
-void WindowContext::pollEvents() {
+void Window::pollEvents() {
 	glfwPollEvents();
 }
 
-void WindowContext::swapBuffers() {
+void Window::swapBuffers() {
 	glfwSwapBuffers(window);
 }
 
-void WindowContext::setShouldClose(bool flag) {
+void Window::setShouldClose(bool flag) {
 	glfwSetWindowShouldClose(window, flag);
 }
 
-void WindowContext::staticKeyCallback(GLFWwindow *window, int key, int scanCode, int action, int mods) {
-	WindowContext *windowContext = static_cast<WindowContext*>(glfwGetWindowUserPointer(window));
+void Window::staticKeyCallback(GLFWwindow *window, int key, int scanCode, int action, int mods) {
+	Window *windowContext = static_cast<Window*>(glfwGetWindowUserPointer(window));
 
 	if (windowContext != nullptr) {
 		windowContext->keyCallback(key, scanCode, action, mods);
 	}
 }
 
-void WindowContext::keyCallback(int key, int scanCode, int action, int mods) {
+void Window::keyCallback(int key, int scanCode, int action, int mods) {
 	if (handler != nullptr) {
 		handler->keyCallback(key, scanCode, action, mods);
 	}

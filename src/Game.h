@@ -5,7 +5,7 @@
 #include <glm/glm.hpp>
 
 #include "IContextHandler.h"
-#include "WindowContext.h"
+#include "Window.h"
 #include "Shader.h"
 #include "Vao.h"
 
@@ -22,7 +22,7 @@ class Game: public IContextHandler {
 
 	private:
 
-		WindowContext window;
+		Window window;
 
 		std::unique_ptr<Shader> program;
 		std::unique_ptr<Vao> vao;

@@ -5,12 +5,12 @@
 
 struct GLFWwindow;
 
-class WindowContext {
+class Window {
 
 	public:
 
-		WindowContext(const char *title, int width, int height);
-		~WindowContext();
+		Window(const char *title, int width, int height);
+		~Window();
 
 		void setContextHandler(IContextHandler *handler);
 
