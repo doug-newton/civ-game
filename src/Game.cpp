@@ -10,7 +10,7 @@
 Game::Game()
 	:
 		window("GLFW Window", 640, 480),
-		program(std::make_unique<ShaderProgram>(ShaderFactory::loadFromFiles("basic"))),
+		program(std::make_unique<Shader>(ShaderFactory::loadFromFiles("basic"))),
 		vao(std::make_unique<Vao>(VaoFactory::createSquare())),
 		model(1.0f)
 {

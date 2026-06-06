@@ -9,17 +9,17 @@
 #include <string>
 #include <map>
 
-class ShaderProgram {
+class Shader {
 	public:
-		ShaderProgram(GLuint programID);
+		Shader(GLuint programID);
 
-		ShaderProgram(ShaderProgram&& other) noexcept;
-		ShaderProgram& operator=(ShaderProgram&& other);
+		Shader(Shader&& other) noexcept;
+		Shader& operator=(Shader&& other);
 
-		ShaderProgram(const ShaderProgram& other) = delete;
-		ShaderProgram& operator=(const ShaderProgram& other) = delete;
+		Shader(const Shader& other) = delete;
+		Shader& operator=(const Shader& other) = delete;
 
-		~ShaderProgram();
+		~Shader();
 
 		void bind();
 		void unbind();

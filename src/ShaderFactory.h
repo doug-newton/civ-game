@@ -2,13 +2,13 @@
 #define SHADER_FACTORY_H
 
 #include <string>
-#include "ShaderProgram.h"
+#include "Shader.h"
 
 class ShaderFactory {
 
 	public:
 
-		static ShaderProgram loadFromFiles(const std::string& stem) noexcept(false);
+		static Shader loadFromFiles(const std::string& stem) noexcept(false);
 
 	private:
 

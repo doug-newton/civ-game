@@ -2,7 +2,7 @@
 #include "glad_and_glfw.h"
 #include "files.h"
 
-ShaderProgram ShaderFactory::loadFromFiles(const std::string& stem) noexcept(false) {
+Shader ShaderFactory::loadFromFiles(const std::string& stem) noexcept(false) {
 	GLuint shaderProgramID;
 
 	std::string vertexShaderPath = makeVertexShaderPath(stem);
@@ -23,7 +23,7 @@ ShaderProgram ShaderFactory::loadFromFiles(const std::string& stem) noexcept(fal
 	glDeleteShader(vertexShaderID);
 	glDeleteShader(fragmentShaderID);
 
-	ShaderProgram program(shaderProgramID);
+	Shader program(shaderProgramID);
 
 	return program;
 }

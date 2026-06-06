@@ -1,21 +1,21 @@
-#include "ShaderProgram.h"
+#include "Shader.h"
 #include <stdexcept>
 #include <sstream>
 
-ShaderProgram::ShaderProgram(GLuint programID) :
+Shader::Shader(GLuint programID) :
 	programID(programID),
 	uniforms()
 {
 }
 
-ShaderProgram::ShaderProgram(ShaderProgram&& other) noexcept :
+Shader::Shader(Shader&& other) noexcept :
 	programID(other.programID),
 	uniforms(std::move(other.uniforms))
 {
 	other.programID = 0;
 }
 
-ShaderProgram& ShaderProgram::operator=(ShaderProgram&& other)
+Shader& Shader::operator=(Shader&& other)
 {
 	if (this == &other) return *this;
 
@@ -27,24 +27,24 @@ ShaderProgram& ShaderProgram::operator=(ShaderProgram&& other)
 	return *this;
 }
 
-ShaderProgram::~ShaderProgram() {
+Shader::~Shader() {
 	glDeleteProgram(programID);
 }
 
-void ShaderProgram::bind() {
+void Shader::bind() {
 	glUseProgram(programID);
 }
 
-void ShaderProgram::unbind() {
+void Shader::unbind() {
 	glUseProgram(0);
 }
 
-void ShaderProgram::setUniform(const std::string& name, const glm::mat4& matrix) noexcept(false) {
+void Shader::setUniform(const std::string& name, const glm::mat4& matrix) noexcept(false) {
 	GLuint location = getOrQueryUniformLocation(name);
 	glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(matrix));
 }
 
-GLuint ShaderProgram::getOrQueryUniformLocation(const std::string& name) noexcept(false) {
+GLuint Shader::getOrQueryUniformLocation(const std::string& name) noexcept(false) {
 	std::map<std::string, GLuint>::iterator uniformEntry = uniforms.find(name);
 
 	if (uniformEntry == uniforms.end()) {
