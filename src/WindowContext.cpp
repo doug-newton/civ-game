@@ -1,7 +1,5 @@
-#include "glad/glad.h"
-#include <GLFW/glfw3.h>
+#include "glad_and_glfw.h"
 #include <stdexcept>
-
 #include "WindowContext.h"
 
 WindowContext::WindowContext(const char *title, int width, int height)

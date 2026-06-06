@@ -1,5 +1,4 @@
-#include "glad/glad.h"
-#include <GLFW/glfw3.h>
+#include "glad_and_glfw.h"
 #include "GLFWInstance.h"
 #include "Game.h"
 

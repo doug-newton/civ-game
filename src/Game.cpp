@@ -1,5 +1,7 @@
 #include "Game.h"
-#include <GLFW/glfw3.h>
+#include "glad_and_glfw.h"
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 Game::Game()
 	:

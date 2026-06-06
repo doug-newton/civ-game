@@ -1,4 +1,6 @@
 #include "GLFWInstance.h"
+#include "glad_and_glfw.h"
+#include <stdexcept>
 
 GLFWInstance::GLFWInstance() {
 	if (!glfwInit()) {

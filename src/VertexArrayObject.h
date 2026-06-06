@@ -1,7 +1,7 @@
 #ifndef VERTEX_ARRAY_OBJECT
 #define VERTEX_ARRAY_OBJECT
 
-#include "glad/glad.h"
+#include "glad_and_glfw.h"
 #include <initializer_list>
 
 class VertexArrayObject {
