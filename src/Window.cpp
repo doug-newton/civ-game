@@ -5,7 +5,7 @@
 Window::Window(const char *title, int width, int height)
 	:
 		window(nullptr),
-		handler(nullptr)
+		listener(nullptr)
 {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -34,8 +34,8 @@ Window::~Window() {
 	glfwDestroyWindow(window);
 }
 
-void Window::setContextHandler(IContextHandler *handler) {
-	this->handler = handler;
+void Window::setListener(IWindowListener *listener) {
+	this->listener = listener;
 }
 
 bool Window::shouldClose() {
@@ -63,7 +63,7 @@ void Window::staticKeyCallback(GLFWwindow *window, int key, int scanCode, int ac
 }
 
 void Window::keyCallback(int key, int scanCode, int action, int mods) {
-	if (handler != nullptr) {
-		handler->keyCallback(key, scanCode, action, mods);
+	if (listener != nullptr) {
+		listener->keyCallback(key, scanCode, action, mods);
 	}
 }

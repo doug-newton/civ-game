@@ -4,12 +4,12 @@
 #include <memory>
 #include <glm/glm.hpp>
 
-#include "IContextHandler.h"
+#include "IWindowListener.h"
 #include "Window.h"
 #include "Shader.h"
 #include "Vao.h"
 
-class Game: public IContextHandler {
+class Game: public IWindowListener {
 
 	public:
 

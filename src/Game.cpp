@@ -14,7 +14,7 @@ Game::Game()
 		vao(std::make_unique<Vao>(VaoFactory::createSquare())),
 		model(1.0f)
 {
-	window.setContextHandler(this);
+	window.setListener(this);
 }
 
 Game::~Game() {

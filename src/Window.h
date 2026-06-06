@@ -1,7 +1,7 @@
 #ifndef WINDOW_CONTEXT_H
 #define WINDOW_CONTEXT_H
 
-#include "IContextHandler.h"
+#include "IWindowListener.h"
 
 struct GLFWwindow;
 
@@ -12,7 +12,7 @@ class Window {
 		Window(const char *title, int width, int height);
 		~Window();
 
-		void setContextHandler(IContextHandler *handler);
+		void setListener(IWindowListener *listener);
 
 		bool shouldClose();
 		void pollEvents();
@@ -27,7 +27,7 @@ class Window {
 
 		GLFWwindow *window;
 
-		IContextHandler *handler;
+		IWindowListener *listener;
 
 };
 
