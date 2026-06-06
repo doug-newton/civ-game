@@ -1,12 +1,15 @@
 #include "Game.h"
+
 #include "glad_and_glfw.h"
+#include "ShaderFactory.h"
+
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
 Game::Game()
 	:
 		window("GLFW Window", 640, 480),
-		program(std::make_unique<ShaderProgram>(createProgram("basic"))),
+		program(std::make_unique<ShaderProgram>(ShaderFactory::loadFromFiles("basic"))),
 		vao(std::make_unique<VertexArrayObject>(createSquareVao())),
 		model(1.0f)
 {

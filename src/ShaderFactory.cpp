@@ -1,16 +1,15 @@
-#include "shaders.h"
+#include "ShaderFactory.h"
+#include "glad_and_glfw.h"
+#include "files.h"
 
-std::string makeVertexShaderPath(const std::string& shaderName);
-std::string makeFragmentShaderPath(const std::string& shaderName);
-
-ShaderProgram createProgram(const std::string& name) noexcept(false) {
+ShaderProgram ShaderFactory::loadFromFiles(const std::string& stem) noexcept(false) {
 	GLuint shaderProgramID;
 
-	std::string vertexShaderPath = makeVertexShaderPath(name);
+	std::string vertexShaderPath = makeVertexShaderPath(stem);
 	std::string vertexSource = readAllTextFromFile(vertexShaderPath);
 	GLuint vertexShaderID = compileShader(GL_VERTEX_SHADER, vertexSource.c_str());
 
-	std::string fragmentShaderPath = makeFragmentShaderPath(name);
+	std::string fragmentShaderPath = makeFragmentShaderPath(stem);
 	std::string fragmentSource = readAllTextFromFile(fragmentShaderPath);
 	GLuint fragmentShaderID = compileShader(GL_FRAGMENT_SHADER, fragmentSource.c_str());
 
@@ -29,7 +28,7 @@ ShaderProgram createProgram(const std::string& name) noexcept(false) {
 	return program;
 }
 
-GLuint compileShader(GLenum type, const GLchar* source) noexcept(false) {
+GLuint ShaderFactory::compileShader(GLenum type, const GLchar* source) noexcept(false) {
 	GLuint shaderID = glCreateShader(type);
 	glShaderSource(shaderID, 1, &source, 0);
 	glCompileShader(shaderID);
@@ -55,7 +54,7 @@ GLuint compileShader(GLenum type, const GLchar* source) noexcept(false) {
 	throw std::runtime_error(error.str());
 }
 
-void linkProgram(GLuint shaderProgramID) noexcept(false) {
+void ShaderFactory::linkProgram(GLuint shaderProgramID) noexcept(false) {
 	glLinkProgram(shaderProgramID);
 
 	GLint linkStatus;
@@ -79,10 +78,10 @@ void linkProgram(GLuint shaderProgramID) noexcept(false) {
 	throw std::runtime_error(error.str());
 }
 
-std::string makeVertexShaderPath(const std::string& shaderName) {
-	return std::string("res/shaders/" + shaderName + ".vert");
+std::string ShaderFactory::makeVertexShaderPath(const std::string& stem) {
+	return std::string("res/shaders/" + stem + ".vert");
 }
 
-std::string makeFragmentShaderPath(const std::string& shaderName) {
-	return std::string("res/shaders/" + shaderName + ".frag");
+std::string ShaderFactory::makeFragmentShaderPath(const std::string& stem) {
+	return std::string("res/shaders/" + stem + ".frag");
 }
