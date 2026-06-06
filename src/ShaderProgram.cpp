@@ -10,7 +10,7 @@ ShaderProgram::ShaderProgram(GLuint programID) :
 
 ShaderProgram::ShaderProgram(ShaderProgram&& other) noexcept :
 	programID(other.programID),
-	uniforms(std::move(uniforms))
+	uniforms(std::move(other.uniforms))
 {
 	other.programID = 0;
 }
