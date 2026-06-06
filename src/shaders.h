@@ -2,6 +2,7 @@
 #define SHADERS_H
 
 #include "glad.h"
+#include <GLFW/glfw3.h>
 #include <stdexcept>
 #include <sstream>
 #include <string>

@@ -6,7 +6,8 @@
 
 WindowContext::WindowContext(const char *title, int width, int height)
 	:
-		window(nullptr)
+		window(nullptr),
+		handler(nullptr)
 {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -35,6 +36,10 @@ WindowContext::~WindowContext() {
 	glfwDestroyWindow(window);
 }
 
+void WindowContext::setContextHandler(IContextHandler *handler) {
+	this->handler = handler;
+}
+
 bool WindowContext::shouldClose() {
 	return glfwWindowShouldClose(window);
 }
@@ -47,6 +52,10 @@ void WindowContext::swapBuffers() {
 	glfwSwapBuffers(window);
 }
 
+void WindowContext::setShouldClose(bool flag) {
+	glfwSetWindowShouldClose(window, flag);
+}
+
 void WindowContext::staticKeyCallback(GLFWwindow *window, int key, int scanCode, int action, int mods) {
 	WindowContext *windowContext = static_cast<WindowContext*>(glfwGetWindowUserPointer(window));
 
@@ -56,7 +65,7 @@ void WindowContext::staticKeyCallback(GLFWwindow *window, int key, int scanCode,
 }
 
 void WindowContext::keyCallback(int key, int scanCode, int action, int mods) {
-	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
-		glfwSetWindowShouldClose(window, true);
+	if (handler != nullptr) {
+		handler->keyCallback(key, scanCode, action, mods);
 	}
 }
