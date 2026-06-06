@@ -26,7 +26,7 @@ $(BUILD_DIR)/%.cpp.o: %.cpp
 
 .PHONY: clean run
 clean:
-	rm -r $(BUILD_DIR)
+	rm -rf $(BUILD_DIR)
 
 run: $(BUILD_DIR)/$(TARGET_EXEC)
 	./$(BUILD_DIR)/$(TARGET_EXEC)
