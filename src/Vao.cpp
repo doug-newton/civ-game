@@ -1,6 +1,6 @@
-#include "VertexArrayObject.h"
+#include "Vao.h"
 
-VertexArrayObject::VertexArrayObject(
+Vao::Vao(
 		GLuint vaoID,
 		GLsizei numElements,
 		std::initializer_list<GLuint> bufferIDs
@@ -18,7 +18,7 @@ VertexArrayObject::VertexArrayObject(
 	}
 }
 
-VertexArrayObject::VertexArrayObject(VertexArrayObject&& other) noexcept
+Vao::Vao(Vao&& other) noexcept
 	:
 		vaoID(other.vaoID),
 		numElements(other.numElements),
@@ -31,7 +31,7 @@ VertexArrayObject::VertexArrayObject(VertexArrayObject&& other) noexcept
 	other.bufferIDs = nullptr;
 }
 
-VertexArrayObject& VertexArrayObject::operator=(VertexArrayObject&& other) {
+Vao& Vao::operator=(Vao&& other) {
 	if (this == &other) return *this;
 
 	glDeleteVertexArrays(1, &vaoID);
@@ -51,21 +51,21 @@ VertexArrayObject& VertexArrayObject::operator=(VertexArrayObject&& other) {
 	return *this;
 }
 
-VertexArrayObject::~VertexArrayObject() {
+Vao::~Vao() {
    glDeleteVertexArrays(1, &vaoID);
    glDeleteBuffers(numBuffers, bufferIDs);
    delete[] bufferIDs;
 }
 
-void VertexArrayObject::bind() {
+void Vao::bind() {
 	glBindVertexArray(vaoID);
 }
 
-void VertexArrayObject::unbind() {
+void Vao::unbind() {
 	glBindVertexArray(0);
 }
 
-void VertexArrayObject::render() {
+void Vao::render() {
 	bind();
 	glDrawElements(GL_TRIANGLES, numElements, GL_UNSIGNED_INT, (GLvoid*)(0));
 }

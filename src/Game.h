@@ -7,7 +7,7 @@
 #include "IContextHandler.h"
 #include "WindowContext.h"
 #include "ShaderProgram.h"
-#include "VertexArrayObject.h"
+#include "Vao.h"
 
 class Game: public IContextHandler {
 
@@ -25,7 +25,7 @@ class Game: public IContextHandler {
 		WindowContext window;
 
 		std::unique_ptr<ShaderProgram> program;
-		std::unique_ptr<VertexArrayObject> vao;
+		std::unique_ptr<Vao> vao;
 		glm::mat4 model;
 
 };

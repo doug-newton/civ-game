@@ -4,21 +4,21 @@
 #include "glad_and_glfw.h"
 #include <initializer_list>
 
-class VertexArrayObject {
+class Vao {
 	public:
 
-		VertexArrayObject(
+		Vao(
 				GLuint vaoID,
 				GLsizei numElements,
 				std::initializer_list<GLuint> bufferIDList);
 
-		VertexArrayObject(VertexArrayObject&& other) noexcept;
-		VertexArrayObject& operator=(VertexArrayObject&& other);
+		Vao(Vao&& other) noexcept;
+		Vao& operator=(Vao&& other);
 
-		VertexArrayObject(const VertexArrayObject& other) = delete;
-		VertexArrayObject& operator=(const VertexArrayObject& other) = delete;
+		Vao(const Vao& other) = delete;
+		Vao& operator=(const Vao& other) = delete;
 
-		~VertexArrayObject();
+		~Vao();
 
 		void bind();
 		void unbind();

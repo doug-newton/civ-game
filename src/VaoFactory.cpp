@@ -1,6 +1,6 @@
 #include "VaoFactory.h"
 
-VertexArrayObject VaoFactory::createSquare() {
+Vao VaoFactory::createSquare() {
 	GLuint vaoID;
 	glGenVertexArrays(1, &vaoID);
 	glBindVertexArray(vaoID);
@@ -37,7 +37,7 @@ VertexArrayObject VaoFactory::createSquare() {
 
 	glBindVertexArray(0);
 
-	VertexArrayObject vao = {
+	Vao vao = {
 		vaoID,
 		sizeof(elements)/sizeof(GLuint),
 		{vboID, eboID}

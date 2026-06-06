@@ -11,7 +11,7 @@ Game::Game()
 	:
 		window("GLFW Window", 640, 480),
 		program(std::make_unique<ShaderProgram>(ShaderFactory::loadFromFiles("basic"))),
-		vao(std::make_unique<VertexArrayObject>(VaoFactory::createSquare())),
+		vao(std::make_unique<Vao>(VaoFactory::createSquare())),
 		model(1.0f)
 {
 	window.setContextHandler(this);
