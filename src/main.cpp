@@ -2,8 +2,6 @@
 #include "GLFWInstance.h"
 #include "Game.h"
 
-void processInput(GLFWwindow *window);
-
 int main(int argc, char **argv) {
 	GLFWInstance glfwInstance;
 
