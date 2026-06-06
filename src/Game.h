@@ -7,7 +7,7 @@
 #include "IContextHandler.h"
 #include "WindowContext.h"
 #include "ShaderProgram.h"
-#include "vao.h"
+#include "VertexArrayObject.h"
 
 class Game: public IContextHandler {
 
