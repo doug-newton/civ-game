@@ -6,19 +6,16 @@
 #include "gl_init.h"
 #include "vao.h"
 #include "ShaderProgram.h"
+#include "GLFWInstance.h"
 
 void processInput(GLFWwindow *window);
 
 int main(int argc, char **argv) {
+	GLFWInstance glfwInstance;
+
 	GLFWwindow* window = nullptr;
 
-	try {
-		initGLFW();
-		window = createWindow("GLFW Window", 640, 480);
-	} catch (std::exception& ex) {
-		std::cout << ex.what() << "\n";
-		return 1;
-	}
+	window = createWindow("GLFW Window", 640, 480);
 
 	try {
 		{
@@ -41,8 +38,6 @@ int main(int argc, char **argv) {
 	catch (std::exception& ex) {
 		std::cout << ex.what() << "\n";
 	}
-
-	glfwTerminate();
 
 	return 0;
 }
