@@ -1,17 +1,17 @@
 #ifndef SHADER_PROGRAM_H
 #define SHADER_PROGRAM_H
 
+#include "glad_and_glfw.h"
+
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-
+#include <string>
 #include <map>
-
-#include "shaders.h"
 
 class ShaderProgram {
 	public:
-		ShaderProgram(const std::string& shaderName);
+		ShaderProgram(GLuint programID);
 
 		ShaderProgram(ShaderProgram&& other) noexcept;
 		ShaderProgram& operator=(ShaderProgram&& other);

@@ -2,11 +2,10 @@
 #include <stdexcept>
 #include <sstream>
 
-ShaderProgram::ShaderProgram(const std::string& name) :
-	programID(0),
+ShaderProgram::ShaderProgram(GLuint programID) :
+	programID(programID),
 	uniforms()
 {
-	programID = createProgram(name);
 }
 
 ShaderProgram::ShaderProgram(ShaderProgram&& other) noexcept :

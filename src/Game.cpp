@@ -6,7 +6,7 @@
 Game::Game()
 	:
 		window("GLFW Window", 640, 480),
-		program(std::make_unique<ShaderProgram>("basic")),
+		program(std::make_unique<ShaderProgram>(createProgram("basic"))),
 		vao(std::make_unique<VertexArrayObject>(createSquareVao())),
 		model(1.0f)
 {

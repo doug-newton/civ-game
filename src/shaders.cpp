@@ -3,7 +3,7 @@
 std::string makeVertexShaderPath(const std::string& shaderName);
 std::string makeFragmentShaderPath(const std::string& shaderName);
 
-GLuint createProgram(const std::string& name) noexcept(false) {
+ShaderProgram createProgram(const std::string& name) noexcept(false) {
 	GLuint shaderProgramID;
 
 	std::string vertexShaderPath = makeVertexShaderPath(name);
@@ -24,7 +24,9 @@ GLuint createProgram(const std::string& name) noexcept(false) {
 	glDeleteShader(vertexShaderID);
 	glDeleteShader(fragmentShaderID);
 
-	return shaderProgramID;
+	ShaderProgram program(shaderProgramID);
+
+	return program;
 }
 
 GLuint compileShader(GLenum type, const GLchar* source) noexcept(false) {

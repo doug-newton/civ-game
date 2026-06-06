@@ -6,7 +6,7 @@
 
 #include "IContextHandler.h"
 #include "WindowContext.h"
-#include "ShaderProgram.h"
+#include "shaders.h"
 #include "vao.h"
 
 class Game: public IContextHandler {
