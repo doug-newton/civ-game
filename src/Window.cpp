@@ -23,6 +23,7 @@ Window::Window(const char *title, int width, int height)
 		throw std::runtime_error("GLAD initialisation failed");
 	}
 
+	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 	glViewport(0, 0, width, height);
 
 	glfwSetWindowUserPointer(window, this);
@@ -44,6 +45,10 @@ bool Window::shouldClose() {
 
 void Window::pollEvents() {
 	glfwPollEvents();
+}
+
+void Window::clearBuffers() {
+	glClear(GL_COLOR_BUFFER_BIT);
 }
 
 void Window::swapBuffers() {

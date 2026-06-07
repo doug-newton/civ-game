@@ -27,6 +27,7 @@ Game::~Game() {
 void Game::run() {
 	while (!window.shouldClose()) {
 		window.pollEvents();
+		window.clearBuffers();
 
 		currentGameState->loop();
 
