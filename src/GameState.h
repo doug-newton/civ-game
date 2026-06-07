@@ -1,7 +1,10 @@
 #ifndef GAME_STATE_H
 #define GAME_STATE_H
 
-#include "GameStateEnum.h"
+enum class GameStateEnum {
+	MAIN_MENU_STATE,
+	PLAY_STATE
+};
 
 class Game;
 

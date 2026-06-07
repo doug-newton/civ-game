@@ -7,7 +7,6 @@
 
 #include "IWindowListener.h"
 #include "Window.h"
-#include "GameStateEnum.h"
 #include "GameState.h"
 
 class Game: public IWindowListener {
