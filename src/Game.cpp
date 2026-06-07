@@ -1,19 +1,23 @@
 #include "Game.h"
 
 #include "glad_and_glfw.h"
-#include "ShaderFactory.h"
-#include "VaoFactory.h"
 
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+#include "MainMenuState.h"
+#include "PlayState.h"
+
 Game::Game()
 	:
 		window("GLFW Window", 640, 480),
-		program(std::make_unique<Shader>(ShaderFactory::loadFromFiles("basic"))),
-		vao(std::make_unique<Vao>(VaoFactory::createSquare())),
-		model(1.0f)
+		gameStates(),
+		currentGameState(nullptr)
 {
+	gameStates[GameStateEnum::MAIN_MENU_STATE] = std::make_unique<MainMenuState>(this);
+	gameStates[GameStateEnum::PLAY_STATE] = std::make_unique<PlayState>(this);
+	setGameState(GameStateEnum::MAIN_MENU_STATE);
+
 	window.setListener(this);
 }
 
@@ -21,14 +25,10 @@ Game::~Game() {
 }
 
 void Game::run() {
-	model = glm::translate(model, glm::vec3(0.19f, 0.10f, 0.00f));
-
 	while (!window.shouldClose()) {
 		window.pollEvents();
 
-		program->bind();
-		program->setUniform("model", model);
-		vao->render();
+		currentGameState->loop();
 
 		window.swapBuffers();
 	}
@@ -38,4 +38,16 @@ void Game::keyCallback(int key, int scanCode, int action, int mods) {
 	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
 		window.setShouldClose(true);
 	}
+
+	currentGameState->keyCallback(key, scanCode, action, mods);
+}
+
+void Game::setGameState(GameStateEnum e) {
+	std::unordered_map<GameStateEnum, std::unique_ptr<GameState>>::iterator result = gameStates.find(e);
+
+	if (result == gameStates.end()) {
+		return;
+	}
+
+	currentGameState = (*result).second.get();
 }
