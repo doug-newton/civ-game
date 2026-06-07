@@ -2,12 +2,10 @@
 #define GAME_H
 
 #include <memory>
-#include <glm/glm.hpp>
-
 #include "IWindowListener.h"
 #include "Window.h"
-#include "Shader.h"
-#include "Vao.h"
+#include "GameStates/GameState.h"
+#include "GameStateEnum.h"
 
 class Game: public IWindowListener {
 
@@ -18,15 +16,20 @@ class Game: public IWindowListener {
 
 		void run();
 
-		virtual void keyCallback(int key, int scanCode, int action, int mods);
+		virtual void keyCallback(int key, int scanCode, int action, int mods) override;
+
+		void requestClose();
+
+		void requestState(GameStateEnum value);
 
 	private:
 
 		Window window;
+		std::unique_ptr<GameStateA> gameStateA;
+		std::unique_ptr<GameStateB> gameStateB;
+		GameState *currentState;
 
-		std::unique_ptr<Shader> program;
-		std::unique_ptr<Vao> vao;
-		glm::mat4 model;
+		void setCurrentState(GameState *state);
 
 };
 

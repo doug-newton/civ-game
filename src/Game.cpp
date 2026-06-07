@@ -7,12 +7,14 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+#include <iostream>
+
 Game::Game()
 	:
 		window("GLFW Window", 640, 480),
-		program(std::make_unique<Shader>(ShaderFactory::loadFromFiles("basic"))),
-		vao(std::make_unique<Vao>(VaoFactory::createSquare())),
-		model(1.0f)
+		gameStateA(std::make_unique<GameStateA>(this)),
+		gameStateB(std::make_unique<GameStateB>(this)),
+		currentState(gameStateA.get())
 {
 	window.setListener(this);
 }
@@ -21,21 +23,44 @@ Game::~Game() {
 }
 
 void Game::run() {
-	model = glm::translate(model, glm::vec3(0.19f, 0.10f, 0.00f));
-
 	while (!window.shouldClose()) {
 		window.pollEvents();
+		window.clear();
 
-		program->bind();
-		program->setUniform("model", model);
-		vao->render();
+		currentState->loop();
 
 		window.swapBuffers();
 	}
 }
 
 void Game::keyCallback(int key, int scanCode, int action, int mods) {
-	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
-		window.setShouldClose(true);
+	currentState->keyCallback(key, scanCode, action, mods);
+}
+
+void Game::requestClose() {
+	window.setShouldClose(true);
+}
+
+void Game::requestState(GameStateEnum value) {
+	std::cout << "requestState has been called!!\n";
+
+	switch (value) {
+
+		case GameStateEnum::GAME_STATE_A:
+			std::cout << "switching to GAME_STATE_A\n";
+			setCurrentState(gameStateA.get());
+			break;
+
+		case GameStateEnum::GAME_STATE_B:
+			std::cout << "switching to GAME_STATE_B\n";
+			setCurrentState(gameStateB.get());
+			break;
+
+		default:
+		break;
 	}
+}
+
+void Game::setCurrentState(GameState *state) {
+	this->currentState = state;
 }

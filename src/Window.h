@@ -16,6 +16,7 @@ class Window {
 
 		bool shouldClose();
 		void pollEvents();
+		void clear();
 		void swapBuffers();
 		void setShouldClose(bool flag);
 

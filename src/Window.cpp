@@ -24,6 +24,7 @@ Window::Window(const char *title, int width, int height)
 	}
 
 	glViewport(0, 0, width, height);
+	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 
 	glfwSetWindowUserPointer(window, this);
 
@@ -44,6 +45,10 @@ bool Window::shouldClose() {
 
 void Window::pollEvents() {
 	glfwPollEvents();
+}
+
+void Window::clear() {
+	glClear(GL_COLOR_BUFFER_BIT);
 }
 
 void Window::swapBuffers() {
