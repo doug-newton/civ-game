@@ -3,11 +3,11 @@
 
 #include <memory>
 #include <glm/glm.hpp>
+#include <unordered_map>
 
 #include "IWindowListener.h"
 #include "Window.h"
-#include "Shader.h"
-#include "Vao.h"
+#include "GameState.h"
 
 class Game: public IWindowListener {
 
@@ -20,13 +20,15 @@ class Game: public IWindowListener {
 
 		virtual void keyCallback(int key, int scanCode, int action, int mods);
 
+		void setGameState(GameStateEnum e);
+
 	private:
 
 		Window window;
 
-		std::unique_ptr<Shader> program;
-		std::unique_ptr<Vao> vao;
-		glm::mat4 model;
+		std::unordered_map<GameStateEnum, std::unique_ptr<GameState>> gameStates;
+
+		GameState *currentGameState;
 
 };
 
