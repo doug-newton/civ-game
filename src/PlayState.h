@@ -21,6 +21,7 @@ class PlayState : public GameState {
 		std::shared_ptr<Shader> shader;
 		std::shared_ptr<Vao> vao;
 		glm::mat4 model;
+		glm::vec3 color;
 
 };
 
