@@ -44,6 +44,11 @@ void Shader::setUniform(const std::string& name, const glm::mat4& matrix) noexce
 	glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(matrix));
 }
 
+void Shader::setUniform(const std::string& name, const glm::vec3& vec3) noexcept(false) {
+	GLuint location = getOrQueryUniformLocation(name);
+	glUniform3fv(location, 1, glm::value_ptr(vec3));
+}
+
 GLuint Shader::getOrQueryUniformLocation(const std::string& name) noexcept(false) {
 	std::map<std::string, GLuint>::iterator uniformEntry = uniforms.find(name);
 

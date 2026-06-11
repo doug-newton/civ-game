@@ -25,6 +25,7 @@ class Shader {
 		void unbind();
 
 		void setUniform(const std::string& name, const glm::mat4& matrix) noexcept(false);
+		void setUniform(const std::string& name, const glm::vec3& vec3) noexcept(false);
 
 	private:
 		GLuint programID;
