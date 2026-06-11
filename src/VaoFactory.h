@@ -10,7 +10,8 @@ class VaoFactory {
 		static Vao createPrimitive(VaoPrimitive type);
 		static std::unordered_map<VaoPrimitive, Vao(*)()> functionLookup;
 	private:
-		static Vao createSquare();
+		static Vao colorfulQuad();
+		static Vao plainQuad();
 };
 
 #endif

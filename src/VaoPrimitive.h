@@ -2,7 +2,8 @@
 #define VAO_PRIMITIVE
 
 enum class VaoPrimitive {
-	QUAD
+	PLAIN_QUAD,
+	COLORFUL_QUAD
 };
 
 #endif

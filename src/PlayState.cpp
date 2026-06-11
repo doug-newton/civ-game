@@ -7,7 +7,7 @@ PlayState::PlayState(Game *game)
 	:
 		GameState(game),
 		model(1.0f),
-		color(1.0f, 0.5f, 0.0f)
+		color(1.0f, 0.0f, 0.0f)
 {
 	model = glm::translate(model, glm::vec3(0.19f, 0.10f, 0.00f));
 }
@@ -20,7 +20,7 @@ void PlayState::loop() {
 		shader = ResourceProvider::getShaderManager().getShader("single-color");
 	}
 	if (vao == nullptr) {
-		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::QUAD);
+		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::PLAIN_QUAD);
 	}
 	shader->bind();
 	shader->setUniform("model", model);
