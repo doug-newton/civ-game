@@ -16,7 +16,7 @@ PlayState::~PlayState() {
 
 void PlayState::loop() {
 	if (shader == nullptr) {
-		shader = ResourceProvider::getShaderManager().getShader("basic");
+		shader = ResourceProvider::getShaderManager().getShader("color-vertices");
 	}
 	if (vao == nullptr) {
 		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::QUAD);
