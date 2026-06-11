@@ -6,8 +6,6 @@
 PlayState::PlayState(Game *game)
 	:
 		GameState(game),
-		program(std::make_unique<Shader>(ShaderFactory::loadFromFiles("basic"))),
-		vao(std::make_unique<Vao>(VaoFactory::createSquare())),
 		model(1.0f)
 {
 	model = glm::translate(model, glm::vec3(0.19f, 0.10f, 0.00f));
@@ -17,10 +15,15 @@ PlayState::~PlayState() {
 }
 
 void PlayState::loop() {
-	program->bind();
-	program->setUniform("model", model);
+	if (shader == nullptr) {
+		shader = ResourceProvider::getShaderManager().getShader("basic");
+	}
+	if (vao == nullptr) {
+		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::QUAD);
+	}
+	shader->bind();
+	shader->setUniform("model", model);
 	vao->render();
-
 }
 
 void PlayState::keyCallback(int key, int scanCode, int action, int mods) {

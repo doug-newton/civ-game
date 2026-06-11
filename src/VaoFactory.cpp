@@ -1,5 +1,19 @@
 #include "VaoFactory.h"
 
+std::unordered_map<VaoPrimitive, Vao(*)()> VaoFactory::functionLookup{
+	{ VaoPrimitive::QUAD, VaoFactory::createSquare }
+};
+
+Vao VaoFactory::createPrimitive(VaoPrimitive type) {
+	auto functionResult = functionLookup.find(type);
+
+	if (functionResult == functionLookup.end()) {
+		return Vao { 0, 0, {} };
+	}
+
+	return (*functionResult).second();
+}
+
 Vao VaoFactory::createSquare() {
 	GLuint vaoID;
 	glGenVertexArrays(1, &vaoID);

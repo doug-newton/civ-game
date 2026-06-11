@@ -8,6 +8,9 @@
 #include "IWindowListener.h"
 #include "Window.h"
 #include "GameState.h"
+#include "ResourceProvider.h"
+#include "ShaderManager.h"
+#include "VaoManager.h"
 
 class Game: public IWindowListener {
 
@@ -29,6 +32,9 @@ class Game: public IWindowListener {
 		std::unordered_map<GameStateEnum, std::unique_ptr<GameState>> gameStates;
 
 		GameState *currentGameState;
+
+		ShaderManager shaderManager;
+		VaoManager vaoManager;
 
 };
 

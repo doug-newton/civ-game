@@ -5,6 +5,7 @@
 #include "GameState.h"
 #include "Shader.h"
 #include "Vao.h"
+#include "ResourceProvider.h"
 
 class PlayState : public GameState {
 
@@ -17,8 +18,8 @@ class PlayState : public GameState {
 
 	private:
 
-		std::unique_ptr<Shader> program;
-		std::unique_ptr<Vao> vao;
+		std::shared_ptr<Shader> shader;
+		std::shared_ptr<Vao> vao;
 		glm::mat4 model;
 
 };

@@ -19,6 +19,9 @@ Game::Game()
 	setGameState(GameStateEnum::MAIN_MENU_STATE);
 
 	window.setListener(this);
+
+	ResourceProvider::provideShaderManager(&shaderManager);
+	ResourceProvider::provideVaoManager(&vaoManager);
 }
 
 Game::~Game() {
