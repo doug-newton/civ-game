@@ -1,7 +1,7 @@
-#ifndef WINDOW_CONTEXT_H
-#define WINDOW_CONTEXT_H
+#ifndef WINDOW_H
+#define WINDOW_H
 
-#include "IWindowListener.h"
+#include "InputListener.h"
 
 struct GLFWwindow;
 
@@ -12,7 +12,7 @@ class Window {
 		Window(const char *title, int width, int height);
 		~Window();
 
-		void setListener(IWindowListener *listener);
+		void setInputListener(InputListener *inputListener);
 
 		bool shouldClose();
 		void pollEvents();
@@ -30,7 +30,7 @@ class Window {
 
 		GLFWwindow *window;
 
-		IWindowListener *listener;
+		InputListener *inputListener;
 
 };
 

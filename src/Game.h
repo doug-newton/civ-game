@@ -5,14 +5,14 @@
 #include <glm/glm.hpp>
 #include <unordered_map>
 
-#include "IWindowListener.h"
+#include "InputListener.h"
 #include "Window.h"
 #include "GameState.h"
 #include "ResourceProvider.h"
 #include "ShaderManager.h"
 #include "VaoManager.h"
 
-class Game: public IWindowListener {
+class Game: public InputListener {
 
 	public:
 

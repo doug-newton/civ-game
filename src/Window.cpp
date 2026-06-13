@@ -5,7 +5,7 @@
 Window::Window(const char *title, int width, int height)
 	:
 		window(nullptr),
-		listener(nullptr)
+		inputListener(nullptr)
 {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -38,8 +38,8 @@ Window::~Window() {
 	glfwDestroyWindow(window);
 }
 
-void Window::setListener(IWindowListener *listener) {
-	this->listener = listener;
+void Window::setInputListener(InputListener *inputListener) {
+	this->inputListener = inputListener;
 }
 
 bool Window::shouldClose() {
@@ -79,13 +79,13 @@ void Window::staticMouseButtonCallback(GLFWwindow *window, int button, int actio
 }
 
 void Window::keyCallback(int key, int scanCode, int action, int mods) {
-	if (listener != nullptr) {
-		listener->keyCallback(key, scanCode, action, mods);
+	if (inputListener != nullptr) {
+		inputListener->keyCallback(key, scanCode, action, mods);
 	}
 }
 
 void Window::mouseButtonCallback(int button, int action, int mods) {
-	if (listener == nullptr) {
+	if (inputListener == nullptr) {
 		return;
 	}
 
