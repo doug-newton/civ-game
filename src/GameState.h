@@ -1,6 +1,8 @@
 #ifndef GAME_STATE_H
 #define GAME_STATE_H
 
+#include "InputListener.h"
+
 enum class GameStateEnum {
 	MAIN_MENU_STATE,
 	PLAY_STATE
@@ -8,7 +10,7 @@ enum class GameStateEnum {
 
 class Game;
 
-class GameState {
+class GameState: public InputListener {
 
 	public:
 
@@ -16,7 +18,8 @@ class GameState {
 		virtual ~GameState();
 
 		virtual void loop() = 0;
-		virtual void keyCallback(int key, int scanCode, int action, int mods) = 0;
+
+		void keyCallback(int key, int scanCode, int action, int mods) override;
 
 	protected:
 
