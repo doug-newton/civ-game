@@ -4,6 +4,7 @@
 class InputListener {
 	public:
 		virtual void keyCallback(int key, int scanCode, int action, int mods) = 0;
+		virtual void clickCallback(float x, float y) = 0;
 		virtual ~InputListener() = default;
 };
 

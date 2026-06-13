@@ -21,6 +21,7 @@ class Game: public InputListener {
 		void run();
 
 		void keyCallback(int key, int scanCode, int action, int mods);
+		void clickCallback(float x, float y) override;
 
 		void setGameState(GameStateEnum e);
 

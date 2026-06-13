@@ -125,4 +125,6 @@ void Window::mouseButtonCallback(int button, int action, int mods) {
 	float normalized_x = (cursor_x_f * 2 - window_w_f) / window_w_f;
 	//	convert [0-480] -> [1, -1]
 	float normalized_y = (-cursor_y_f * 2 + window_h_f) / window_h_f;
+
+	inputListener->clickCallback(normalized_x, normalized_y);
 }
