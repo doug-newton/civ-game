@@ -21,10 +21,12 @@ class Window {
 		void setShouldClose(bool flag);
 
 		static void staticKeyCallback(GLFWwindow *window, int key, int scanCode, int action, int mods);
+		static void staticMouseButtonCallback(GLFWwindow *window, int mouse, int action, int mods);
 
 	private:
 
 		void keyCallback(int key, int scanCode, int action, int mods);
+		void mouseButtonCallback(int button, int action, int mods);
 
 		GLFWwindow *window;
 
