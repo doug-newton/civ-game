@@ -8,8 +8,8 @@ class MainMenuState: public GameState {
 	public:
 
 		MainMenuState(Game *game);
-		virtual void loop() override;
-		virtual void keyCallback(int key, int scanCode, int action, int mods) override;
+		void loop() override;
+		void keyCallback(int key, int scanCode, int action, int mods) override;
 
 };
 
