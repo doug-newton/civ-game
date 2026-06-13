@@ -7,9 +7,6 @@ MainMenuState::MainMenuState(Game *game)
 {
 }
 
-MainMenuState::~MainMenuState() {
-}
-
 void MainMenuState::loop() {
 }
 

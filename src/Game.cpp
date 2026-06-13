@@ -24,9 +24,6 @@ Game::Game()
 	ResourceProvider::provideVaoManager(&vaoManager);
 }
 
-Game::~Game() {
-}
-
 void Game::run() {
 	while (!window.shouldClose()) {
 		window.pollEvents();

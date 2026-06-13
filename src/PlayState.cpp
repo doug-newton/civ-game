@@ -12,9 +12,6 @@ PlayState::PlayState(Game *game)
 	model = glm::translate(model, glm::vec3(0.19f, 0.10f, 0.00f));
 }
 
-PlayState::~PlayState() {
-}
-
 void PlayState::loop() {
 	if (shader == nullptr) {
 		shader = ResourceProvider::getShaderManager().getShader("single-color");

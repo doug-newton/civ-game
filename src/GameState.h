@@ -15,7 +15,6 @@ class GameState: public InputListener {
 	public:
 
 		GameState(Game *game);
-		virtual ~GameState();
 
 		virtual void loop() = 0;
 

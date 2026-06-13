@@ -17,7 +17,6 @@ class Game: public InputListener {
 	public:
 
 		Game();
-		~Game();
 
 		void run();
 
