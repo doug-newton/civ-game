@@ -1,4 +1,11 @@
 #include "InputListener.h"
+#include "InputRelay.h"
+
+InputListener::~InputListener() {
+	if (InputRelay::isListener(this)) {
+		InputRelay::provideListener(nullptr);
+	}
+}
 
 void InputListener::keyCallback(int key, int scanCode, int action, int mods) { }
 

@@ -6,6 +6,10 @@ void InputRelay::provideListener(InputListener *listener) {
 	inputListener = listener;
 }
 
+bool InputRelay::isListener(InputListener *listener) {
+	return listener == inputListener;
+}
+
 void InputRelay::keyCallback(int key, int scanCode, int action, int mods) {
 	if (inputListener == nullptr) {
 		return;
