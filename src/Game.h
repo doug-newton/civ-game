@@ -5,23 +5,19 @@
 #include <glm/glm.hpp>
 #include <unordered_map>
 
-#include "InputListener.h"
 #include "Window.h"
 #include "GameState.h"
 #include "ResourceProvider.h"
 #include "ShaderManager.h"
 #include "VaoManager.h"
 
-class Game: public InputListener {
+class Game {
 
 	public:
 
 		Game();
 
 		void run();
-
-		void keyCallback(int key, int scanCode, int action, int mods);
-		void clickCallback(float x, float y) override;
 
 		void setGameState(GameStateEnum e);
 		void quit();

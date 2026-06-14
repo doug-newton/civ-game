@@ -1,11 +1,11 @@
 #include "glad_and_glfw.h"
 #include <stdexcept>
 #include "Window.h"
+#include "InputRelay.h"
 
 Window::Window(const char *title, int width, int height)
 	:
-		window(nullptr),
-		inputListener(nullptr)
+		window(nullptr)
 {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -37,10 +37,6 @@ Window::Window(const char *title, int width, int height)
 
 Window::~Window() {
 	glfwDestroyWindow(window);
-}
-
-void Window::setInputListener(InputListener *inputListener) {
-	this->inputListener = inputListener;
 }
 
 bool Window::shouldClose() {
@@ -80,16 +76,10 @@ void Window::staticMouseButtonCallback(GLFWwindow *window, int button, int actio
 }
 
 void Window::keyCallback(int key, int scanCode, int action, int mods) {
-	if (inputListener != nullptr) {
-		inputListener->keyCallback(key, scanCode, action, mods);
-	}
+	InputRelay::keyCallback(key, scanCode, action, mods);
 }
 
 void Window::mouseButtonCallback(int button, int action, int mods) {
-	if (inputListener == nullptr) {
-		return;
-	}
-
 	//	only considering left mouse button clicks for now
 
 	if (button != GLFW_MOUSE_BUTTON_LEFT) {
@@ -127,5 +117,5 @@ void Window::mouseButtonCallback(int button, int action, int mods) {
 	//	convert [0-480] -> [1, -1]
 	float normalized_y = (-cursor_y_f * 2 + window_h_f) / window_h_f;
 
-	inputListener->clickCallback(normalized_x, normalized_y);
+	InputRelay::clickCallback(normalized_x, normalized_y);
 }

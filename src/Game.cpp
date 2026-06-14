@@ -1,10 +1,8 @@
 #include "Game.h"
-
 #include "glad_and_glfw.h"
-
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-
+#include "InputRelay.h"
 #include "MainMenuState.h"
 #include "PlayState.h"
 
@@ -18,7 +16,6 @@ Game::Game()
 	gameStates[GameStateEnum::MAIN_MENU_STATE] = std::make_unique<MainMenuState>(this);
 	gameStates[GameStateEnum::PLAY_STATE] = std::make_unique<PlayState>(this);
 	setGameState(GameStateEnum::MAIN_MENU_STATE);
-window.setInputListener(this);
 
 	ResourceProvider::provideShaderManager(&shaderManager);
 	ResourceProvider::provideVaoManager(&vaoManager);
@@ -35,14 +32,6 @@ void Game::run() {
 	}
 }
 
-void Game::keyCallback(int key, int scanCode, int action, int mods) {
-	currentGameState->keyCallback(key, scanCode, action, mods);
-}
-
-void Game::clickCallback(float x, float y) {
-	currentGameState->clickCallback(x, y);
-}
-
 void Game::setGameState(GameStateEnum e) {
 	std::unordered_map<GameStateEnum, std::unique_ptr<GameState>>::iterator result = gameStates.find(e);
 
@@ -51,6 +40,7 @@ void Game::setGameState(GameStateEnum e) {
 	}
 
 	currentGameState = (*result).second.get();
+	InputRelay::provideListener(currentGameState);
 }
 
 void Game::quit() {

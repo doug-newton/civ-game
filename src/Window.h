@@ -1,8 +1,6 @@
 #ifndef WINDOW_H
 #define WINDOW_H
 
-#include "InputListener.h"
-
 struct GLFWwindow;
 
 class Window {
@@ -11,8 +9,6 @@ class Window {
 
 		Window(const char *title, int width, int height);
 		~Window();
-
-		void setInputListener(InputListener *inputListener);
 
 		bool shouldClose();
 		void pollEvents();
@@ -29,8 +25,6 @@ class Window {
 		void mouseButtonCallback(int button, int action, int mods);
 
 		GLFWwindow *window;
-
-		InputListener *inputListener;
 
 };
 
