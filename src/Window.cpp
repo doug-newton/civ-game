@@ -23,12 +23,13 @@ Window::Window(const char *title, int width, int height)
 		throw std::runtime_error("GLAD initialisation failed");
 	}
 
+	int frame_buffer_w, frame_buffer_h;
+	glfwGetFramebufferSize(window, &frame_buffer_w, &frame_buffer_h);
+	glViewport(0, 0, frame_buffer_w, frame_buffer_h);
+
 	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
-	glViewport(0, 0, width, height);
 
 	glfwSetWindowUserPointer(window, this);
-
-	//	register callbacks
 
 	glfwSetKeyCallback(window, Window::staticKeyCallback);
 	glfwSetMouseButtonCallback(window, Window::staticMouseButtonCallback);
