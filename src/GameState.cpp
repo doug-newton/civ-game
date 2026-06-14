@@ -14,3 +14,7 @@ void GameState::clickCallback(float x, float y) { }
 void GameState::setGameState(GameStateEnum e) {
 	game->setGameState(e);
 }
+
+void GameState::quitGame() {
+	game->quit();
+}

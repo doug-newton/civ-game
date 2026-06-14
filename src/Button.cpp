@@ -1,0 +1,73 @@
+#include "Button.h"
+#include "MainMenuState.h"
+#include "ResourceProvider.h"
+
+Button::Button(MainMenuState *mainMenu)
+	:
+		mainMenu(mainMenu),
+		message(MainMenuMessage::NO_MESSAGE),
+		position(0.0f, 0.0f, 0.0f),
+		size(1.0f, 1.0f, 1.0f),
+		color(1.0f, 1.0f, 1.0f)
+{
+}
+
+Button::Button(Button&& other) noexcept
+	:
+		mainMenu(other.mainMenu),
+		message(other.message),
+		position(other.position),
+		size(other.size),
+		color(other.color)
+{
+}
+
+void Button::setMessage(MainMenuMessage message) {
+	this->message = message;
+}
+
+void Button::onClick() {
+	mainMenu->onMessage(message);
+}
+
+void Button::render() {
+	if (shader == nullptr) {
+		shader = ResourceProvider::getShaderManager().getShader("single-color");
+	}
+	if (vao == nullptr) {
+		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::PLAIN_QUAD);
+	}
+
+	glm::mat4 model(1.0f);
+	model = glm::translate(model, position);
+	model = glm::scale(model, size);
+
+	shader->bind();
+	shader->setUniform("model", model);
+	shader->setUniform("color", color);
+
+	vao->render();
+}
+
+void Button::setPosition(float x, float y) {
+	position.x = x;
+	position.y = y;
+}
+
+void Button::setSize(float w, float h) {
+	size.x = w;
+	size.y = h;
+}
+
+void Button::setColor(float r, float g, float b) {
+	color.r = r;
+	color.g = g;
+	color.b = b;
+}
+
+void Button::getAABB(float *top, float *right, float *bottom, float *left) {
+	*top = position.y + size.y/2;
+	*right = position.x + size.x/2;
+	*bottom = position.y - size.y/2;
+	*left = position.x - size.x/2;
+}

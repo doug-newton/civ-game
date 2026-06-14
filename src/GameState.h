@@ -24,6 +24,7 @@ class GameState: public InputListener {
 	protected:
 
 		void setGameState(GameStateEnum e);
+		void quitGame();
 
 	private:
 

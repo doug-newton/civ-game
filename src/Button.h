@@ -1,0 +1,42 @@
+#ifndef BUTTON_H
+#define BUTTON_H
+
+#include "MainMenuMessage.h"
+#include "Shader.h"
+#include "Vao.h"
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
+#include <memory>
+
+class MainMenuState;
+
+class Button {
+
+	public:
+
+		Button(MainMenuState *mainMenu);
+
+		Button(Button&& other) noexcept;
+
+		void setMessage(MainMenuMessage message);
+		void onClick();
+		void render();
+		void setPosition(float x, float y);
+		void setSize(float w, float h);
+		void setColor(float r, float g, float b);
+		void getAABB(float *top, float *right, float *bottom, float *left);
+
+	private:
+
+		MainMenuState *mainMenu;
+		MainMenuMessage message;
+		glm::vec3 position;
+		glm::vec3 size;
+		glm::vec3 color;
+		std::shared_ptr<Shader> shader;
+		std::shared_ptr<Vao> vao;
+
+};
+
+#endif

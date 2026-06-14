@@ -10,6 +10,7 @@
 
 Game::Game()
 	:
+		running(true),
 		window("GLFW Window", 640, 480),
 		gameStates(),
 		currentGameState(nullptr)
@@ -17,15 +18,14 @@ Game::Game()
 	gameStates[GameStateEnum::MAIN_MENU_STATE] = std::make_unique<MainMenuState>(this);
 	gameStates[GameStateEnum::PLAY_STATE] = std::make_unique<PlayState>(this);
 	setGameState(GameStateEnum::MAIN_MENU_STATE);
-
-	window.setInputListener(this);
+window.setInputListener(this);
 
 	ResourceProvider::provideShaderManager(&shaderManager);
 	ResourceProvider::provideVaoManager(&vaoManager);
 }
 
 void Game::run() {
-	while (!window.shouldClose()) {
+	while (!window.shouldClose() && running) {
 		window.pollEvents();
 		window.clearBuffers();
 
@@ -36,10 +36,6 @@ void Game::run() {
 }
 
 void Game::keyCallback(int key, int scanCode, int action, int mods) {
-	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
-		window.setShouldClose(true);
-	}
-
 	currentGameState->keyCallback(key, scanCode, action, mods);
 }
 
@@ -55,4 +51,8 @@ void Game::setGameState(GameStateEnum e) {
 	}
 
 	currentGameState = (*result).second.get();
+}
+
+void Game::quit() {
+	running = false;
 }

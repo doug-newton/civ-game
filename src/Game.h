@@ -24,8 +24,11 @@ class Game: public InputListener {
 		void clickCallback(float x, float y) override;
 
 		void setGameState(GameStateEnum e);
+		void quit();
 
 	private:
+
+		bool running;
 
 		Window window;
 

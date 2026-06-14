@@ -7,7 +7,7 @@ PlayState::PlayState(Game *game)
 	:
 		GameState(game),
 		model(1.0f),
-		color(1.0f, 0.0f, 0.0f)
+		color(1.0f, 0.0f, 1.0f)
 {
 	model = glm::translate(model, glm::vec3(0.19f, 0.10f, 0.00f));
 }
@@ -26,7 +26,7 @@ void PlayState::loop() {
 }
 
 void PlayState::keyCallback(int key, int scanCode, int action, int mods) {
-	if (key == GLFW_KEY_M && action == GLFW_PRESS) {
+	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
 		setGameState(GameStateEnum::MAIN_MENU_STATE);
 	}
 }

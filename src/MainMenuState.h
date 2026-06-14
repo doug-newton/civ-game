@@ -2,6 +2,9 @@
 #define MAIN_MENU_STATE_H
 
 #include "GameState.h"
+#include "MainMenuMessage.h"
+#include "Button.h"
+#include <vector>
 
 class MainMenuState: public GameState {
 
@@ -9,7 +12,14 @@ class MainMenuState: public GameState {
 
 		MainMenuState(Game *game);
 		void loop() override;
-		void keyCallback(int key, int scanCode, int action, int mods) override;
+		void clickCallback(float x, float y);
+		void onMessage(MainMenuMessage message);
+
+	private:
+
+		std::vector<Button> buttons;
+
+		Button* findClickedButton(float x, float y);
 
 };
 
