@@ -1,8 +1,8 @@
 #version 330 core
 
-in vec4 color;
-out vec4 fragColor;
+in vec4 fragColor;
+out vec4 result;
 
 void main() {
-	fragColor = color;
+	result = fragColor;
 }
