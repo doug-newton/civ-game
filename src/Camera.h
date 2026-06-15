@@ -23,6 +23,7 @@ class Camera: public InputListener {
 
 		float moveSpeed;
 		float zoomSpeed;
+		float minZoomLevel;
 		float gutterSize;
 
 		bool movingLeft;

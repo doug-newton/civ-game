@@ -5,6 +5,7 @@ Camera::Camera()
 	:
 		position(0.0f, 0.0f, 0.0f),
 		zoom(1.0f, 1.0f, 1.0f),
+		minZoomLevel(0.05f),
 		moveSpeed(0.001f),
 		zoomSpeed(0.01f),
 		gutterSize(50.0f),
@@ -104,6 +105,10 @@ void Camera::scrollCallback(double xOffset, double yOffset) {
 	if (yOffset < 0.0) {
 		zoom.x -= zoomSpeed;
 		zoom.y -= zoomSpeed;
+		if (zoom.x < minZoomLevel) {
+			zoom.x = minZoomLevel;
+			zoom.y = minZoomLevel;
+		}
 	}
 	else if (yOffset > 0.0) {
 		zoom.x += zoomSpeed;
