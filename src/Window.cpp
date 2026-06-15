@@ -35,6 +35,7 @@ Window::Window(const char *title, int width, int height)
 	glfwSetKeyCallback(window, Window::staticKeyCallback);
 	glfwSetMouseButtonCallback(window, Window::staticMouseButtonCallback);
 	glfwSetScrollCallback(window, Window::staticScrollCallback);
+	glfwSetCursorPosCallback(window, Window::staticCursorPosCallback);
 
 	InputRelay::registerSource(this);
 }
@@ -104,6 +105,14 @@ void Window::staticScrollCallback(GLFWwindow *window, double xOffset, double yOf
 	}
 }
 
+void Window::staticCursorPosCallback(GLFWwindow *window, double x, double y) {
+	Window *windowInstance = static_cast<Window*>(glfwGetWindowUserPointer(window));
+
+	if (windowInstance != nullptr) {
+		windowInstance->cursorPosCallback(x, y);
+	}
+}
+
 void Window::windowSizeCallback(int width, int height) {
 	float width_f = static_cast<float>(width);
 	float height_f = static_cast<float>(height);
@@ -161,4 +170,8 @@ void Window::mouseButtonCallback(int button, int action, int mods) {
 
 void Window::scrollCallback(double xOffset, double yOffset) {
 	InputRelay::scrollCallback(xOffset, yOffset);
+}
+
+void Window::cursorPosCallback(double x, double y) {
+	InputRelay::cursorPosCallback(x, y);
 }

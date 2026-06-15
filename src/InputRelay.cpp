@@ -52,3 +52,11 @@ void InputRelay::scrollCallback(double xOffset, double yOffset) {
 
 	inputListener->scrollCallback(xOffset, yOffset);
 }
+
+void InputRelay::cursorPosCallback(double x, double y) {
+	if (inputListener == nullptr) {
+		return;
+	}
+
+	inputListener->cursorPosCallback(x, y);
+}
