@@ -14,6 +14,7 @@ class InputRelay {
 		static void windowSizeCallback(float width, float height);
 		static void keyCallback(int key, int scanCode, int action, int mods);
 		static void clickCallback(float x, float y);
+		static void scrollCallback(double xOffset, double yOffset);
 
 	private:
 		static InputSource *inputSource;

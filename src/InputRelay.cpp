@@ -44,3 +44,11 @@ void InputRelay::clickCallback(float x, float y) {
 
 	inputListener->clickCallback(x, y);
 }
+
+void InputRelay::scrollCallback(double xOffset, double yOffset) {
+	if (inputListener == nullptr) {
+		return;
+	}
+
+	inputListener->scrollCallback(xOffset, yOffset);
+}
