@@ -3,7 +3,9 @@
 Camera::Camera()
 	:
 		position(0.0f, 0.0f, 0.0f),
-		speed(0.001f),
+		zoom(1.0f, 1.0f, 1.0f),
+		moveSpeed(0.001f),
+		zoomSpeed(0.01f),
 		movingLeft(false),
 		movingRight(false),
 		movingUp(false),
@@ -17,16 +19,16 @@ Camera::Camera()
 
 void Camera::update() {
 	if (movingLeft) {
-		position.x += speed;
+		position.x += moveSpeed;
 	}
 	if (movingRight) {
-		position.x -= speed;
+		position.x -= moveSpeed;
 	}
 	if (movingUp) {
-		position.y -= speed;
+		position.y -= moveSpeed;
 	}
 	if (movingDown) {
-		position.y += speed;
+		position.y += moveSpeed;
 	}
 }
 
@@ -85,8 +87,20 @@ void Camera::keyCallback(int key, int scanCode, int action, int mods) {
 	}
 }
 
+void Camera::scrollCallback(double xOffset, double yOffset) {
+	if (yOffset < 0.0) {
+		zoom.x -= zoomSpeed;
+		zoom.y -= zoomSpeed;
+	}
+	else if (yOffset > 0.0) {
+		zoom.x += zoomSpeed;
+		zoom.y += zoomSpeed;
+	}
+}
+
 glm::mat4 Camera::createViewMatrix() {
 	glm::mat4 view(1.0f);
 	view = glm::translate(view, position);
+	view = glm::scale(view, zoom);
 	return view;
 }

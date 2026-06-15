@@ -41,3 +41,7 @@ void PlayState::keyCallback(int key, int scanCode, int action, int mods) {
 
 	camera.keyCallback(key, scanCode, action, mods);
 }
+
+void PlayState::scrollCallback(double xOffset, double yOffset) {
+	camera.scrollCallback(xOffset, yOffset);
+}

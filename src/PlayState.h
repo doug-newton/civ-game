@@ -16,6 +16,7 @@ class PlayState : public GameState {
 		PlayState(Game *game);
 		void loop() override;
 		void keyCallback(int key, int scanCode, int action, int mods) override;
+		void scrollCallback(double xOffset, double yOffset) override;
 
 	private:
 
