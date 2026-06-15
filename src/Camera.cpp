@@ -1,4 +1,5 @@
 #include "Camera.h"
+#include <iostream>
 
 Camera::Camera()
 	:
@@ -6,6 +7,7 @@ Camera::Camera()
 		zoom(1.0f, 1.0f, 1.0f),
 		moveSpeed(0.001f),
 		zoomSpeed(0.01f),
+		gutterSize(50.0f),
 		movingLeft(false),
 		movingRight(false),
 		movingUp(false),
@@ -13,7 +15,13 @@ Camera::Camera()
 		leftPressed(false),
 		rightPressed(false),
 		upPressed(false),
-		downPressed(false)
+		downPressed(false),
+		inLeftGutter(false),
+		inRightGutter(false),
+		inTopGutter(false),
+		inBottomGutter(false),
+		windowWidth(640.0f),
+		windowHeight(480.0f)
 {
 }
 
@@ -30,6 +38,11 @@ void Camera::update() {
 	if (movingDown) {
 		position.y += moveSpeed;
 	}
+}
+
+void Camera::windowSizeCallback(float width, float height) {
+	windowWidth = width;
+	windowHeight = height;
 }
 
 void Camera::keyCallback(int key, int scanCode, int action, int mods) {
@@ -95,6 +108,85 @@ void Camera::scrollCallback(double xOffset, double yOffset) {
 	else if (yOffset > 0.0) {
 		zoom.x += zoomSpeed;
 		zoom.y += zoomSpeed;
+	}
+}
+
+void Camera::cursorPosCallback(double x, double y) {
+	float xPos = static_cast<float>(x);
+	float yPos = static_cast<float>(y);
+
+	float leftGutter = gutterSize;
+	float rightGutter = windowWidth - gutterSize;
+	float topGutter = gutterSize;
+	float bottomGutter = windowHeight - gutterSize;
+
+	bool movingLeftOrRight = movingLeft || movingRight;
+	bool movingUpOrDown = movingUp || movingDown;
+
+	//	check left gutter
+
+	//	in bounds of the gutter
+	if (xPos < leftGutter) {
+
+		/*
+		 * Only process during entry of the gutter (by checking if
+		 * the flag is not already true), and only if not already
+		 * moving in the x-axis by whatever means.
+		 *
+		 * If the arrows or WASD keys are already being used to
+		 * move in the x-axis, neither the entry nor exit of the
+		 * gutter will be processed because inLeftGutter wasn't set
+		 * when the cursor was in bounds.
+		 */
+
+		if (!inLeftGutter && !movingLeftOrRight) {
+			inLeftGutter = true;
+			movingLeft = true;
+		}
+	}
+	//	leaving the gutter (out of the boundary and inLeftGutter was previously true)
+	else if (inLeftGutter) {
+		inLeftGutter = false;
+		movingLeft = false;
+	}
+
+	//	check right gutter
+
+	if (xPos > rightGutter) {
+		if (!inRightGutter && !movingLeftOrRight) {
+			inRightGutter = true;
+			movingRight = true;
+		}
+	}
+	else if (inRightGutter) {
+		inRightGutter = false;
+		movingRight = false;
+	}
+
+	//	check top gutter
+
+	if (yPos < topGutter) {
+		if (!inTopGutter && !movingUpOrDown) {
+			inTopGutter = true;
+			movingUp = true;
+		}
+	}
+	else if (inTopGutter) {
+		inTopGutter = false;
+		movingUp = false;
+	}
+
+	//	check bottom gutter
+
+	if (yPos > bottomGutter) {
+		if (!inBottomGutter && !movingUpOrDown) {
+			inBottomGutter = true;
+			movingDown = true;
+		}
+	}
+	else if (inBottomGutter) {
+		inBottomGutter = false;
+		movingDown = false;
 	}
 }
 

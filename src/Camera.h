@@ -11,8 +11,10 @@ class Camera: public InputListener {
 		Camera();
 		void update();
 
+		void windowSizeCallback(float width, float height) override;
 		void keyCallback(int key, int scanCode, int action, int mods) override;
 		void scrollCallback(double xOffset, double yOffset) override;
+		void cursorPosCallback(double x, double y) override;
 		glm::mat4 createViewMatrix();
 
 	private:
@@ -21,6 +23,7 @@ class Camera: public InputListener {
 
 		float moveSpeed;
 		float zoomSpeed;
+		float gutterSize;
 
 		bool movingLeft;
 		bool movingRight;
@@ -31,6 +34,14 @@ class Camera: public InputListener {
 		bool rightPressed;
 		bool upPressed;
 		bool downPressed;
+
+		bool inLeftGutter;
+		bool inRightGutter;
+		bool inTopGutter;
+		bool inBottomGutter;
+
+		float windowWidth;
+		float windowHeight;
 
 };
 

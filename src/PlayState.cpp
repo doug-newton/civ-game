@@ -34,6 +34,10 @@ void PlayState::loop() {
 	vao->render();
 }
 
+void PlayState::windowSizeCallback(float width, float height) {
+	camera.windowSizeCallback(width, height);
+}
+
 void PlayState::keyCallback(int key, int scanCode, int action, int mods) {
 	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
 		setGameState(GameStateEnum::MAIN_MENU_STATE);
@@ -44,4 +48,8 @@ void PlayState::keyCallback(int key, int scanCode, int action, int mods) {
 
 void PlayState::scrollCallback(double xOffset, double yOffset) {
 	camera.scrollCallback(xOffset, yOffset);
+}
+
+void PlayState::cursorPosCallback(double x, double y) {
+	camera.cursorPosCallback(x, y);
 }
