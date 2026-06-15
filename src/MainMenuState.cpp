@@ -1,33 +1,54 @@
 #include "MainMenuState.h"
 #include "glad_and_glfw.h"
+#include "ResourceProvider.h"
 
 MainMenuState::MainMenuState(Game *game)
 	:
 		GameState(game),
-		buttons()
+		buttons(),
+		projection(1.0f)
 {
 	buttons.reserve(10);
 
 	Button startButton(this);
 	startButton.setMessage(MainMenuMessage::START_GAME);
-	startButton.setPosition(0.0, -0.30f);
-	startButton.setSize(1.0f, 0.25f);
+	startButton.setPosition(320.0f, 280.0f);
+	startButton.setSize(320.0f, 60.0f);
 	startButton.setColor(0.0f, 1.0f, 0.0f);
 
 	Button quitButton(this);
 	quitButton.setMessage(MainMenuMessage::QUIT_GAME);
-	startButton.setPosition(0.0, 0.30f);
-	quitButton.setSize(1.0f, 0.25f);
+	quitButton.setPosition(320.0f, 200.0f);
+	quitButton.setSize(320.0f, 60.0f);
 	quitButton.setColor(1.0f, 0.0f, 0.0f);
 
 	buttons.push_back(std::move(startButton));
 	buttons.push_back(std::move(quitButton));
+
+	projection = glm::ortho(
+		 0.0f, 640.0f,
+		 0.0f, 480.0f,
+		-1.0f, 1.0f
+	);
 }
 
 void MainMenuState::loop() {
+	if (shader == nullptr) {
+		shader = ResourceProvider::getShaderManager().getShader("single-color");
+	}
+	shader->bind();
+	shader->setUniform("projection", projection);
 	for (auto it = buttons.begin(); it != buttons.end(); ++it) {
 		(*it).render();
 	}
+}
+
+void MainMenuState::windowSizeCallback(float width, float height) {
+	projection = glm::ortho(
+		 0.0f, width,
+		 0.0f, height,
+		-1.0f, 1.0f
+	);
 }
 
 void MainMenuState::clickCallback(float x, float y) {

@@ -1,14 +1,18 @@
 #ifndef WINDOW_H
 #define WINDOW_H
 
+#include "InputSource.h"
+
 struct GLFWwindow;
 
-class Window {
+class Window: public InputSource {
 
 	public:
 
 		Window(const char *title, int width, int height);
 		~Window();
+
+		void onListenerChanged() override;
 
 		bool shouldClose();
 		void pollEvents();
@@ -16,11 +20,13 @@ class Window {
 		void swapBuffers();
 		void setShouldClose(bool flag);
 
+		static void staticWindowSizeCallback(GLFWwindow *window, int width, int height);
 		static void staticKeyCallback(GLFWwindow *window, int key, int scanCode, int action, int mods);
 		static void staticMouseButtonCallback(GLFWwindow *window, int mouse, int action, int mods);
 
 	private:
 
+		void windowSizeCallback(int width, int height);
 		void keyCallback(int key, int scanCode, int action, int mods);
 		void mouseButtonCallback(int button, int action, int mods);
 

@@ -31,12 +31,24 @@ Window::Window(const char *title, int width, int height)
 
 	glfwSetWindowUserPointer(window, this);
 
+	glfwSetWindowSizeCallback(window, Window::staticWindowSizeCallback);
 	glfwSetKeyCallback(window, Window::staticKeyCallback);
 	glfwSetMouseButtonCallback(window, Window::staticMouseButtonCallback);
+
+	InputRelay::registerSource(this);
 }
 
 Window::~Window() {
 	glfwDestroyWindow(window);
+}
+
+void Window::onListenerChanged() {
+	int width, height;
+	glfwGetWindowSize(window, &width, &height);
+
+	float width_f = static_cast<float>(width);
+	float height_f = static_cast<float>(height);
+	InputRelay::windowSizeCallback(width_f, height_f);
 }
 
 bool Window::shouldClose() {
@@ -59,6 +71,14 @@ void Window::setShouldClose(bool flag) {
 	glfwSetWindowShouldClose(window, flag);
 }
 
+void Window::staticWindowSizeCallback(GLFWwindow *window, int width, int height) {
+	Window *windowInstance = static_cast<Window*>(glfwGetWindowUserPointer(window));
+
+	if (windowInstance != nullptr) {
+		windowInstance->windowSizeCallback(width, height);
+	}
+}
+
 void Window::staticKeyCallback(GLFWwindow *window, int key, int scanCode, int action, int mods) {
 	Window *windowInstance = static_cast<Window*>(glfwGetWindowUserPointer(window));
 
@@ -73,6 +93,17 @@ void Window::staticMouseButtonCallback(GLFWwindow *window, int button, int actio
 	if (windowInstance != nullptr) {
 		windowInstance->mouseButtonCallback(button, action, mods);
 	}
+}
+
+void Window::windowSizeCallback(int width, int height) {
+	float width_f = static_cast<float>(width);
+	float height_f = static_cast<float>(height);
+
+	int frame_buffer_w, frame_buffer_h;
+	glfwGetFramebufferSize(window, &frame_buffer_w, &frame_buffer_h);
+	glViewport(0, 0, frame_buffer_w, frame_buffer_h);
+
+	InputRelay::windowSizeCallback(width_f, height_f);
 }
 
 void Window::keyCallback(int key, int scanCode, int action, int mods) {
@@ -112,10 +143,9 @@ void Window::mouseButtonCallback(int button, int action, int mods) {
 	float window_w_f = static_cast<float>(window_w);
 	float window_h_f = static_cast<float>(window_h);
 
-	//	convert [0-640] -> [-1, 1]
-	float normalized_x = (cursor_x_f * 2 - window_w_f) / window_w_f;
-	//	convert [0-480] -> [1, -1]
-	float normalized_y = (-cursor_y_f * 2 + window_h_f) / window_h_f;
+	//	invert y position
+	//	e.g. [0-480] -> [480-0]
+	cursor_y_f = window_h_f - cursor_y_f;
 
-	InputRelay::clickCallback(normalized_x, normalized_y);
+	InputRelay::clickCallback(cursor_x_f, cursor_y_f);
 }

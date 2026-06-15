@@ -4,6 +4,7 @@
 class InputListener {
 	public:
 		virtual ~InputListener();
+		virtual void windowSizeCallback(float width, float height);
 		virtual void keyCallback(int key, int scanCode, int action, int mods);
 		virtual void clickCallback(float x, float y);
 };

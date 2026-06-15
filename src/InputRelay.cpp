@@ -1,13 +1,32 @@
 #include "InputRelay.h"
 
+InputSource* InputRelay::inputSource = nullptr;
 InputListener* InputRelay::inputListener = nullptr;
+
+void InputRelay::registerSource(InputSource *source) {
+	inputSource = source;
+}
 
 void InputRelay::provideListener(InputListener *listener) {
 	inputListener = listener;
+
+	if (inputListener == nullptr || inputSource == nullptr) {
+		return;
+	}
+
+	inputSource->onListenerChanged();
 }
 
 bool InputRelay::isListener(InputListener *listener) {
 	return listener == inputListener;
+}
+
+void InputRelay::windowSizeCallback(float width, float height) {
+	if (inputListener == nullptr) {
+		return;
+	}
+
+	inputListener->windowSizeCallback(width, height);
 }
 
 void InputRelay::keyCallback(int key, int scanCode, int action, int mods) {

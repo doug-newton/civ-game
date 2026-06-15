@@ -5,6 +5,9 @@
 #include "MainMenuMessage.h"
 #include "Button.h"
 #include <vector>
+#include <glm/glm.hpp>
+#include <memory>
+#include "Shader.h"
 
 class MainMenuState: public GameState {
 
@@ -12,10 +15,14 @@ class MainMenuState: public GameState {
 
 		MainMenuState(Game *game);
 		void loop() override;
-		void clickCallback(float x, float y);
+		void windowSizeCallback(float width, float height);
+		void clickCallback(float x, float y) override;
 		void onMessage(MainMenuMessage message);
 
 	private:
+
+		std::shared_ptr<Shader> shader;
+		glm::mat4 projection;
 
 		std::vector<Button> buttons;
 

@@ -6,6 +6,7 @@
 PlayState::PlayState(Game *game)
 	:
 		GameState(game),
+		projection(1.0f),
 		model(1.0f),
 		color(1.0f, 0.0f, 1.0f)
 {
@@ -20,6 +21,7 @@ void PlayState::loop() {
 		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::PLAIN_QUAD);
 	}
 	shader->bind();
+	shader->setUniform("projection", projection);
 	shader->setUniform("model", model);
 	shader->setUniform("color", color);
 	vao->render();

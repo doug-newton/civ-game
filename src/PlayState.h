@@ -6,6 +6,7 @@
 #include "Shader.h"
 #include "Vao.h"
 #include "ResourceProvider.h"
+#include <glm/glm.hpp>
 
 class PlayState : public GameState {
 
@@ -18,6 +19,7 @@ class PlayState : public GameState {
 	private:
 
 		std::shared_ptr<Shader> shader;
+		glm::mat4 projection;
 		std::shared_ptr<Vao> vao;
 		glm::mat4 model;
 		glm::vec3 color;
