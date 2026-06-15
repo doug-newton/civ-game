@@ -20,10 +20,17 @@ void PlayState::loop() {
 	if (vao == nullptr) {
 		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::PLAIN_QUAD);
 	}
+
+	camera.update();
+
 	shader->bind();
 	shader->setUniform("projection", projection);
 	shader->setUniform("model", model);
 	shader->setUniform("color", color);
+
+	glm::mat4 view = camera.createViewMatrix();
+	shader->setUniform("view", view);
+
 	vao->render();
 }
 
@@ -31,4 +38,6 @@ void PlayState::keyCallback(int key, int scanCode, int action, int mods) {
 	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
 		setGameState(GameStateEnum::MAIN_MENU_STATE);
 	}
+
+	camera.keyCallback(key, scanCode, action, mods);
 }

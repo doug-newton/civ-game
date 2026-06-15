@@ -7,6 +7,7 @@
 #include "Vao.h"
 #include "ResourceProvider.h"
 #include <glm/glm.hpp>
+#include "Camera.h"
 
 class PlayState : public GameState {
 
@@ -23,6 +24,8 @@ class PlayState : public GameState {
 		std::shared_ptr<Vao> vao;
 		glm::mat4 model;
 		glm::vec3 color;
+
+		Camera camera;
 
 };
 
