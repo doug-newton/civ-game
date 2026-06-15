@@ -12,3 +12,7 @@ void InputListener::windowSizeCallback(float width, float heigth) { }
 void InputListener::keyCallback(int key, int scanCode, int action, int mods) { }
 
 void InputListener::clickCallback(float x, float y) { }
+
+void InputListener::scrollCallback(double xOffset, double yOffset) { }
+
+void InputListener::cursorPosCallback(double x, double y) { }

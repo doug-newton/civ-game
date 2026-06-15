@@ -38,6 +38,7 @@ void MainMenuState::loop() {
 	}
 	shader->bind();
 	shader->setUniform("projection", projection);
+	shader->setUniform("view", glm::mat4(1.0f));
 	for (auto it = buttons.begin(); it != buttons.end(); ++it) {
 		(*it).render();
 	}
