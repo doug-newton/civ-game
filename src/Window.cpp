@@ -129,7 +129,7 @@ void Window::keyCallback(int key, int scanCode, int action, int mods) {
 }
 
 void Window::mouseButtonCallback(int button, int action, int mods) {
-	//	only considering left mouse button clicks for now
+	//	only consider left mouse button clicks for now
 
 	if (button != GLFW_MOUSE_BUTTON_LEFT) {
 		return;
@@ -139,9 +139,6 @@ void Window::mouseButtonCallback(int button, int action, int mods) {
 		return;
 	}
 
-	//	get cursor position
-	//	e.g. [0-640], [0-480] from top left to bottom right
-
 	double cursor_x = 0.0;
 	double cursor_y = 0.0;
 
@@ -149,21 +146,6 @@ void Window::mouseButtonCallback(int button, int action, int mods) {
 
 	float cursor_x_f = static_cast<float>(cursor_x);
 	float cursor_y_f = static_cast<float>(cursor_y);
-
-	//	get window size
-	//	e.g. 640, 480
-
-	int window_w = 1;
-	int window_h = 1;
-
-	glfwGetWindowSize(window, &window_w, &window_h);
-
-	float window_w_f = static_cast<float>(window_w);
-	float window_h_f = static_cast<float>(window_h);
-
-	//	invert y position
-	//	e.g. [0-480] -> [480-0]
-	cursor_y_f = window_h_f - cursor_y_f;
 
 	InputRelay::clickCallback(cursor_x_f, cursor_y_f);
 }
