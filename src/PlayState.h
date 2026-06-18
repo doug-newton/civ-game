@@ -8,6 +8,7 @@
 #include "ResourceProvider.h"
 #include <glm/glm.hpp>
 #include "Camera.h"
+#include "Texture.h"
 
 class PlayState : public GameState {
 
@@ -26,8 +27,8 @@ class PlayState : public GameState {
 		std::shared_ptr<Shader> shader;
 		glm::mat4 projection;
 		std::shared_ptr<Vao> vao;
+		std::shared_ptr<Texture> texture;
 		glm::mat4 model;
-		glm::vec3 color;
 
 		Camera camera;
 

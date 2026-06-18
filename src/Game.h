@@ -10,6 +10,7 @@
 #include "ResourceProvider.h"
 #include "ShaderManager.h"
 #include "VaoManager.h"
+#include "TextureManager.h"
 
 class Game {
 
@@ -34,6 +35,7 @@ class Game {
 
 		ShaderManager shaderManager;
 		VaoManager vaoManager;
+		TextureManager textureManager;
 
 };
 

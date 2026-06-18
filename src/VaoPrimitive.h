@@ -3,7 +3,8 @@
 
 enum class VaoPrimitive {
 	PLAIN_QUAD,
-	COLORFUL_QUAD
+	COLORFUL_QUAD,
+	TEXTURED_QUAD
 };
 
 #endif

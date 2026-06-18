@@ -7,18 +7,20 @@ PlayState::PlayState(Game *game)
 	:
 		GameState(game),
 		projection(1.0f),
-		model(1.0f),
-		color(1.0f, 0.0f, 1.0f)
+		model(1.0f)
 {
 	model = glm::translate(model, glm::vec3(0.19f, 0.10f, 0.00f));
 }
 
 void PlayState::loop() {
 	if (shader == nullptr) {
-		shader = ResourceProvider::getShaderManager().getShader("single-color");
+		shader = ResourceProvider::getShaderManager().getShader("texture");
 	}
 	if (vao == nullptr) {
-		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::PLAIN_QUAD);
+		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::TEXTURED_QUAD);
+	}
+	if (texture == nullptr) {
+		texture = ResourceProvider::getTextureManager().getTexture("test");
 	}
 
 	camera.update();
@@ -26,7 +28,7 @@ void PlayState::loop() {
 	shader->bind();
 	shader->setUniform("projection", projection);
 	shader->setUniform("model", model);
-	shader->setUniform("color", color);
+	shader->setUniformTexture("textureUnit", texture->getID());
 
 	glm::mat4 view = camera.createViewMatrix();
 	shader->setUniform("view", view);

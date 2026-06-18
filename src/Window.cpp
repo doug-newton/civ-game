@@ -27,7 +27,9 @@ Window::Window(const char *title, int width, int height)
 	glfwGetFramebufferSize(window, &frame_buffer_w, &frame_buffer_h);
 	glViewport(0, 0, frame_buffer_w, frame_buffer_h);
 
-	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
 	glfwSetWindowUserPointer(window, this);
 

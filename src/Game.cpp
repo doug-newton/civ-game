@@ -19,6 +19,7 @@ Game::Game()
 
 	ResourceProvider::provideShaderManager(&shaderManager);
 	ResourceProvider::provideVaoManager(&vaoManager);
+	ResourceProvider::provideTextureManager(&textureManager);
 }
 
 void Game::run() {

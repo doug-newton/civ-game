@@ -49,6 +49,13 @@ void Shader::setUniform(const std::string& name, const glm::vec3& vec3) noexcept
 	glUniform3fv(location, 1, glm::value_ptr(vec3));
 }
 
+void Shader::setUniformTexture(const std::string& name, GLuint textureID) noexcept(false) {
+	GLuint location = getOrQueryUniformLocation(name);
+	glActiveTexture(GL_TEXTURE0);
+	glBindTexture(GL_TEXTURE_2D, textureID);
+	glUniform1ui(location, 0);
+}
+
 GLuint Shader::getOrQueryUniformLocation(const std::string& name) noexcept(false) {
 	std::map<std::string, GLuint>::iterator uniformEntry = uniforms.find(name);
 
