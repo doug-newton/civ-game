@@ -5,7 +5,7 @@
 #include "GameState.h"
 #include "Shader.h"
 #include "Vao.h"
-#include "ResourceProvider.h"
+#include "GlobalsProvider.h"
 #include <glm/glm.hpp>
 #include "Camera.h"
 #include "Texture.h"

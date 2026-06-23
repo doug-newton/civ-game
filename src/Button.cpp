@@ -1,6 +1,6 @@
 #include "Button.h"
 #include "MainMenuState.h"
-#include "ResourceProvider.h"
+#include "GlobalsProvider.h"
 
 Button::Button(MainMenuState *mainMenu)
 	:
@@ -32,10 +32,10 @@ void Button::onClick() {
 
 void Button::render() {
 	if (shader == nullptr) {
-		shader = ResourceProvider::getShaderManager().getShader("single-color");
+		shader = GlobalsProvider::getShaderManager().getShader("single-color");
 	}
 	if (vao == nullptr) {
-		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::PLAIN_QUAD);
+		vao = GlobalsProvider::getVaoManager().getVao(VaoPrimitive::PLAIN_QUAD);
 	}
 
 	glm::mat4 model(1.0f);

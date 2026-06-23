@@ -1,5 +1,5 @@
-#ifndef RESOURCE_PROVIDER_H
-#define RESOURCE_PROVIDER_H
+#ifndef GLOBALS_PROVIDER_H
+#define GLOBALS_PROVIDER_H
 
 #include <unordered_map>
 #include <memory>
@@ -7,7 +7,7 @@
 #include "VaoManager.h"
 #include "TextureManager.h"
 
-class ResourceProvider {
+class GlobalsProvider {
 
 	public:
 

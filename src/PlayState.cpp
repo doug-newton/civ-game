@@ -14,13 +14,13 @@ PlayState::PlayState(Game *game)
 
 void PlayState::loop() {
 	if (shader == nullptr) {
-		shader = ResourceProvider::getShaderManager().getShader("texture");
+		shader = GlobalsProvider::getShaderManager().getShader("texture");
 	}
 	if (vao == nullptr) {
-		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::TEXTURED_QUAD);
+		vao = GlobalsProvider::getVaoManager().getVao(VaoPrimitive::TEXTURED_QUAD);
 	}
 	if (texture == nullptr) {
-		texture = ResourceProvider::getTextureManager().getTexture("test");
+		texture = GlobalsProvider::getTextureManager().getTexture("test");
 	}
 
 	camera.update();

@@ -7,7 +7,7 @@
 
 #include "Window.h"
 #include "GameState.h"
-#include "ResourceProvider.h"
+#include "GlobalsProvider.h"
 #include "ShaderManager.h"
 #include "VaoManager.h"
 #include "TextureManager.h"

@@ -1,6 +1,6 @@
 #include "MainMenuState.h"
 #include "glad_and_glfw.h"
-#include "ResourceProvider.h"
+#include "GlobalsProvider.h"
 
 MainMenuState::MainMenuState(Game *game)
 	:
@@ -34,7 +34,7 @@ MainMenuState::MainMenuState(Game *game)
 
 void MainMenuState::loop() {
 	if (shader == nullptr) {
-		shader = ResourceProvider::getShaderManager().getShader("single-color");
+		shader = GlobalsProvider::getShaderManager().getShader("single-color");
 	}
 	shader->bind();
 	shader->setUniform("projection", projection);
