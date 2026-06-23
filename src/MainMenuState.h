@@ -8,6 +8,7 @@
 #include <glm/glm.hpp>
 #include <memory>
 #include "Shader.h"
+#include "Text.h"
 
 class MainMenuState: public GameState {
 
@@ -27,6 +28,8 @@ class MainMenuState: public GameState {
 		std::vector<Button> buttons;
 
 		Button* findClickedButton(float x, float y);
+
+		Text text;
 
 };
 

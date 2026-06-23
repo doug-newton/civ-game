@@ -2,6 +2,7 @@
 #include "glad_and_glfw.h"
 #include "ShaderFactory.h"
 #include "VaoFactory.h"
+#include "TextureFactory.h"
 
 PlayState::PlayState(Game *game)
 	:
@@ -20,7 +21,8 @@ void PlayState::loop() {
 		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::TEXTURED_QUAD);
 	}
 	if (texture == nullptr) {
-		texture = ResourceProvider::getTextureManager().getTexture("test");
+		//texture = ResourceProvider::getTextureManager().getTexture("test");
+		texture = std::make_shared<Texture>(TextureFactory::loadFont());
 	}
 
 	camera.update();
@@ -42,7 +44,7 @@ void PlayState::windowSizeCallback(float width, float height) {
 
 void PlayState::keyCallback(int key, int scanCode, int action, int mods) {
 	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
-		setGameState(GameStateEnum::MAIN_MENU_STATE);
+		quitGame();
 	}
 
 	camera.keyCallback(key, scanCode, action, mods);

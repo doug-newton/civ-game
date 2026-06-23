@@ -8,6 +8,8 @@ class TextureFactory {
 	public:
 		//	loads texture from a file named /res/textures/[name].png
 		static Texture loadFromFile(const std::string& name);
+
+		static Texture loadFont();
 };
 
 #endif

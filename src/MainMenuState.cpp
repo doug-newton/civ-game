@@ -6,7 +6,8 @@ MainMenuState::MainMenuState(Game *game)
 	:
 		GameState(game),
 		buttons(),
-		projection(1.0f)
+		projection(1.0f),
+		text("hello")
 {
 	buttons.reserve(10);
 
@@ -42,6 +43,8 @@ void MainMenuState::loop() {
 	for (auto it = buttons.begin(); it != buttons.end(); ++it) {
 		(*it).render();
 	}
+
+	text.render();
 }
 
 void MainMenuState::windowSizeCallback(float width, float height) {

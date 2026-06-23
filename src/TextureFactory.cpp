@@ -1,5 +1,7 @@
 #include "TextureFactory.h"
 #include "stb_image.h"
+#include <iostream>
+#include "FontAtlasBuilder.h"
 
 Texture TextureFactory::loadFromFile(const std::string& name) {
 	std::string path("res/textures/" + name + ".png");
@@ -30,4 +32,8 @@ Texture TextureFactory::loadFromFile(const std::string& name) {
 	stbi_image_free(data);
 
 	return result;
+}
+
+Texture TextureFactory::loadFont() {
+	return FontAtlasBuilder::createFontTexture();
 }
