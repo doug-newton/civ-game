@@ -7,6 +7,8 @@
 class Vao {
 	public:
 
+		Vao();
+
 		Vao(
 				GLuint vaoID,
 				GLsizei numElements,
@@ -23,7 +25,8 @@ class Vao {
 		void bind();
 		void unbind();
 
-		void render();
+		void drawElements();
+		void drawElementsInstanced(GLsizei numInstances);
 
 	private:
 

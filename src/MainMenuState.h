@@ -8,6 +8,7 @@
 #include <glm/glm.hpp>
 #include <memory>
 #include "Shader.h"
+#include "Text.h"
 
 class MainMenuState: public GameState {
 
@@ -21,12 +22,16 @@ class MainMenuState: public GameState {
 
 	private:
 
-		std::shared_ptr<Shader> shader;
 		glm::mat4 projection;
+		std::shared_ptr<Shader> buttonShader;
+		std::shared_ptr<Shader> textShader;
 
 		std::vector<Button> buttons;
 
 		Button* findClickedButton(float x, float y);
+
+		Text startButtonText;
+		Text quitButtonText;
 
 };
 

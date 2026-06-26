@@ -1,5 +1,14 @@
 #include "Vao.h"
 
+Vao::Vao()
+	:
+		vaoID(0),
+		numElements(0),
+		numBuffers(0),
+		bufferIDs(nullptr)
+{
+}
+
 Vao::Vao(
 		GLuint vaoID,
 		GLsizei numElements,
@@ -65,7 +74,12 @@ void Vao::unbind() {
 	glBindVertexArray(0);
 }
 
-void Vao::render() {
+void Vao::drawElements() {
 	bind();
 	glDrawElements(GL_TRIANGLES, numElements, GL_UNSIGNED_INT, (GLvoid*)(0));
+}
+
+void Vao::drawElementsInstanced(GLsizei numInstances) {
+	bind();
+	glDrawElementsInstanced(GL_TRIANGLES, numElements, GL_UNSIGNED_INT, nullptr, numInstances);
 }

@@ -33,7 +33,7 @@ void PlayState::loop() {
 	glm::mat4 view = camera.createViewMatrix();
 	shader->setUniform("view", view);
 
-	vao->render();
+	vao->drawElements();
 }
 
 void PlayState::windowSizeCallback(float width, float height) {

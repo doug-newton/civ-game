@@ -9,8 +9,10 @@
 class TextureManager {
 	public:
 		std::shared_ptr<Texture> getTexture(const std::string& name);
+		std::shared_ptr<Texture> getTextureFromFunction(Texture (*function)());
 	private:
-		std::unordered_map<std::string, std::shared_ptr<Texture>> textures;
+		std::unordered_map<std::string, std::shared_ptr<Texture>> fileLoadedTextures;
+		std::unordered_map<Texture(*)(), std::shared_ptr<Texture>> functionLoadedTextures;
 };
 
 #endif

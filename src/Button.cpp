@@ -46,7 +46,7 @@ void Button::render() {
 	shader->setUniform("model", model);
 	shader->setUniform("color", color);
 
-	vao->render();
+	vao->drawElements();
 }
 
 void Button::setPosition(float x, float y) {
