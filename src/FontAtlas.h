@@ -8,10 +8,10 @@ class FontAtlas {
 
 	public:
 
-		static Texture createFontTexture();
-
 		static const float WIDTH_TO_HEIGHT_RATIO;
 		static const float HEIGHT_TO_WIDTH_RATIO;
+
+		static Texture createFontTexture();
 
 		static void getGlyphPosition(char c, int *row, int *col);
 		static void getGlyphPosition(char c, float *row, float *col);
