@@ -22,12 +22,12 @@ class Text {
 
 	private:
 		bool isInit;
-		glm::vec3 position;
 
+		glm::vec3 position;
 		glm::vec2 size;
 		glm::vec2 charSize;
-
 		std::string text;
+
 		Vao vao;
 		GLuint instanceBufferID;
 		std::shared_ptr<Shader> shader;
