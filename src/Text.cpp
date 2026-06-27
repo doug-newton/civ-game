@@ -29,6 +29,10 @@ void Text::render() {
 void Text::setPosition(float x, float y) {
 	position.x = x;
 	position.y = y;
+
+	if (isInit) {
+		loadTextIntoInstanceBuffer();
+	}
 }
 
 void Text::setCharWidth(float w) {
@@ -36,6 +40,10 @@ void Text::setCharWidth(float w) {
 	charSize.y = w * FontAtlas::WIDTH_TO_HEIGHT_RATIO;
 	size.x = text.size() * w;
 	size.y = charSize.y;
+
+	if (isInit) {
+		loadTextIntoInstanceBuffer();
+	}
 }
 
 void Text::setCharHeight(float h) {
@@ -43,6 +51,10 @@ void Text::setCharHeight(float h) {
 	charSize.y = h;
 	size.x = text.size() * charSize.x;
 	size.y = h;
+
+	if (isInit) {
+		loadTextIntoInstanceBuffer();
+	}
 }
 
 void Text::setText(const std::string& value) {
