@@ -21,8 +21,9 @@ class MainMenuState: public GameState {
 
 	private:
 
-		std::shared_ptr<Shader> shader;
 		glm::mat4 projection;
+		std::shared_ptr<Shader> buttonShader;
+		std::shared_ptr<Shader> textShader;
 
 		std::vector<Button> buttons;
 

@@ -20,7 +20,7 @@ void PlayState::loop() {
 		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::TEXTURED_QUAD);
 	}
 	if (texture == nullptr) {
-		texture = ResourceProvider::getTextureManager().getTexture("test");
+		texture = ResourceProvider::getTextureManager().loadFromFile("test");
 	}
 
 	camera.update();
@@ -33,7 +33,7 @@ void PlayState::loop() {
 	glm::mat4 view = camera.createViewMatrix();
 	shader->setUniform("view", view);
 
-	vao->render();
+	vao->drawElements();
 }
 
 void PlayState::windowSizeCallback(float width, float height) {

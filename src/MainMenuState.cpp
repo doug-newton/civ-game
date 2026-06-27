@@ -4,20 +4,20 @@
 
 MainMenuState::MainMenuState(Game *game)
 	:
-		GameState(game),
-		buttons(),
-		projection(1.0f)
+		GameState(game)
 {
 	buttons.reserve(10);
 
 	Button startButton(this);
 	startButton.setMessage(MainMenuMessage::START_GAME);
+	startButton.setText("Start");
 	startButton.setPosition(320.0f, 200.0f);
 	startButton.setSize(320.0f, 60.0f);
 	startButton.setColor(0.0f, 1.0f, 0.0f);
 
 	Button quitButton(this);
 	quitButton.setMessage(MainMenuMessage::QUIT_GAME);
+	quitButton.setText("Quit");
 	quitButton.setPosition(320.0f, 280.0f);
 	quitButton.setSize(320.0f, 60.0f);
 	quitButton.setColor(1.0f, 0.0f, 0.0f);
@@ -33,12 +33,20 @@ MainMenuState::MainMenuState(Game *game)
 }
 
 void MainMenuState::loop() {
-	if (shader == nullptr) {
-		shader = ResourceProvider::getShaderManager().getShader("single-color");
+	if (buttonShader == nullptr) {
+		buttonShader = ResourceProvider::getShaderManager().getShader("single-color");
 	}
-	shader->bind();
-	shader->setUniform("projection", projection);
-	shader->setUniform("view", glm::mat4(1.0f));
+	buttonShader->bind();
+	buttonShader->setUniform("projection", projection);
+	buttonShader->setUniform("view", glm::mat4(1.0f));
+
+	if (textShader == nullptr) {
+		textShader = ResourceProvider::getShaderManager().getShader("text");
+	}
+	textShader->bind();
+	textShader->setUniform("projection", projection);
+	textShader->setUniform("view", glm::mat4(1.0f));
+
 	for (auto it = buttons.begin(); it != buttons.end(); ++it) {
 		(*it).render();
 	}

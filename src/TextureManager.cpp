@@ -1,12 +1,23 @@
 #include "TextureManager.h"
 #include "TextureFactory.h"
 
-std::shared_ptr<Texture> TextureManager::getTexture(const std::string& name) {
-	auto result = textures.find(name);
+std::shared_ptr<Texture> TextureManager::loadFromFile(const std::string& name) {
+	auto result = fileLoadedTextures.find(name);
 
-	if (result == textures.end()) {
-		textures[name] = std::make_shared<Texture>(TextureFactory::loadFromFile(name));
+	if (result == fileLoadedTextures.end()) {
+		fileLoadedTextures[name] = std::make_shared<Texture>(TextureFactory::loadFromFile(name));
 	}
 
-	return textures[name];
+	return fileLoadedTextures[name];
+}
+
+std::shared_ptr<Texture> TextureManager::createFromFunction(Texture (*function)()) {
+
+	auto result = functionLoadedTextures.find(function);
+
+	if (result == functionLoadedTextures.end()) {
+		functionLoadedTextures[function] = std::make_shared<Texture>(function());
+	}
+
+	return functionLoadedTextures[function];
 }

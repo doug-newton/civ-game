@@ -11,7 +11,6 @@ class VaoManager {
 	public:
 		std::shared_ptr<Vao> getVao(VaoPrimitive key);
 	private:
-		std::unordered_map<VaoPrimitive, Vao(*)()> vaoFunctions;
 		std::unordered_map<VaoPrimitive, std::shared_ptr<Vao>> vaos;
 };
 
