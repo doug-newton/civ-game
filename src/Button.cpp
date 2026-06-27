@@ -18,12 +18,17 @@ Button::Button(Button&& other) noexcept
 		message(other.message),
 		position(other.position),
 		size(other.size),
-		color(other.color)
+		color(other.color),
+		text(std::move(other.text))
 {
 }
 
 void Button::setMessage(MainMenuMessage message) {
 	this->message = message;
+}
+
+void Button::setText(const std::string& value) {
+	text.setText(value);
 }
 
 void Button::onClick() {
@@ -47,16 +52,20 @@ void Button::render() {
 	shader->setUniform("color", color);
 
 	vao->drawElements();
+
+	text.render();
 }
 
 void Button::setPosition(float x, float y) {
 	position.x = x;
 	position.y = y;
+	text.setPosition(x, y);
 }
 
 void Button::setSize(float w, float h) {
 	size.x = w;
 	size.y = h;
+	text.setCharHeight(h * 0.65f);
 }
 
 void Button::setColor(float r, float g, float b) {

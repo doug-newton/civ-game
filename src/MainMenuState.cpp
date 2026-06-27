@@ -10,12 +10,14 @@ MainMenuState::MainMenuState(Game *game)
 
 	Button startButton(this);
 	startButton.setMessage(MainMenuMessage::START_GAME);
+	startButton.setText("Start");
 	startButton.setPosition(320.0f, 200.0f);
 	startButton.setSize(320.0f, 60.0f);
 	startButton.setColor(0.0f, 1.0f, 0.0f);
 
 	Button quitButton(this);
 	quitButton.setMessage(MainMenuMessage::QUIT_GAME);
+	quitButton.setText("Quit");
 	quitButton.setPosition(320.0f, 280.0f);
 	quitButton.setSize(320.0f, 60.0f);
 	quitButton.setColor(1.0f, 0.0f, 0.0f);
@@ -28,14 +30,6 @@ MainMenuState::MainMenuState(Game *game)
 		 480.0f, 0.0f,
 		-1.0f, 1.0f
 	);
-
-	startButtonText.setText("start");
-	startButtonText.setCharHeight(40.0f);
-	startButtonText.setPosition(320.0f, 200.0f);
-
-	quitButtonText.setText("quit");
-	quitButtonText.setCharHeight(40.0f);
-	quitButtonText.setPosition(320.0f, 280.0f);
 }
 
 void MainMenuState::loop() {
@@ -56,9 +50,6 @@ void MainMenuState::loop() {
 	for (auto it = buttons.begin(); it != buttons.end(); ++it) {
 		(*it).render();
 	}
-
-	startButtonText.render();
-	quitButtonText.render();
 }
 
 void MainMenuState::windowSizeCallback(float width, float height) {

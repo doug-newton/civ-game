@@ -30,9 +30,6 @@ class MainMenuState: public GameState {
 
 		Button* findClickedButton(float x, float y);
 
-		Text startButtonText;
-		Text quitButtonText;
-
 };
 
 #endif

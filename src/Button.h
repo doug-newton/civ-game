@@ -8,6 +8,8 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <memory>
+#include "Text.h"
+#include <string>
 
 class MainMenuState;
 
@@ -20,6 +22,7 @@ class Button {
 		Button(Button&& other) noexcept;
 
 		void setMessage(MainMenuMessage message);
+		void setText(const std::string& value);
 		void onClick();
 		void render();
 		void setPosition(float x, float y);
@@ -37,6 +40,7 @@ class Button {
 		std::shared_ptr<Shader> shader;
 		std::shared_ptr<Vao> vao;
 
+		Text text;
 };
 
 #endif
