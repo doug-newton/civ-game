@@ -6,7 +6,6 @@
 Text::Text()
 	:
 		isInit(false),
-		position(0.0f, 0.0f, 0.0f),
 		charSize(32.0f, 32.0f * FontAtlas::WIDTH_TO_HEIGHT_RATIO),
 		text("text"),
 		instanceBufferID(0)
@@ -27,8 +26,7 @@ void Text::render() {
 }
 
 void Text::setPosition(float x, float y) {
-	position.x = x;
-	position.y = y;
+	LayoutRect::setPosition(x, y);
 
 	if (isInit) {
 		loadTextIntoInstanceBuffer();
@@ -38,8 +36,8 @@ void Text::setPosition(float x, float y) {
 void Text::setCharWidth(float w) {
 	charSize.x = w;
 	charSize.y = w * FontAtlas::WIDTH_TO_HEIGHT_RATIO;
-	size.x = text.size() * w;
-	size.y = charSize.y;
+
+	setSize(text.size() * w, charSize.y);
 
 	if (isInit) {
 		loadTextIntoInstanceBuffer();
@@ -49,8 +47,8 @@ void Text::setCharWidth(float w) {
 void Text::setCharHeight(float h) {
 	charSize.x = h * FontAtlas::HEIGHT_TO_WIDTH_RATIO;
 	charSize.y = h;
-	size.x = text.size() * charSize.x;
-	size.y = h;
+
+	setSize(text.size() * charSize.x, h);
 
 	if (isInit) {
 		loadTextIntoInstanceBuffer();
@@ -59,7 +57,9 @@ void Text::setCharHeight(float h) {
 
 void Text::setText(const std::string& value) {
 	text = value;
-	size.x = text.size() * charSize.x;
+
+	glm::vec3 size = getSize();
+	setSize(text.size() * charSize.x, size.y);
 
 	if (isInit) {
 		loadTextIntoInstanceBuffer();
@@ -149,6 +149,8 @@ Vao Text::createVao() {
 }
 
 void Text::loadTextIntoInstanceBuffer() {
+	glm::vec3 position = getPosition();
+
 	int len = text.size();
 
 	//	6 floats per char
