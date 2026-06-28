@@ -8,12 +8,20 @@
 class LayoutRect {
 
 	public:
-		void recalculateChildren();
+		LayoutRect();
+
+		LayoutRect(LayoutRect&& other) noexcept;
+		LayoutRect& operator=(LayoutRect&& other);
+
+		LayoutRect(const LayoutRect& other) = delete;
+		LayoutRect& operator=(const LayoutRect& other) = delete;
+
+		void rearrangeAttachments();
 
 		void setPosition(float x, float y);
 		void setSize(float x, float y);
-		glm::vec2 getPosition();
-		glm::vec2 getSize();
+		glm::vec3 getPosition();
+		glm::vec3 getSize();
 
 		void addChildAttachment(
 			AlignmentType parentXAlignment,
@@ -23,9 +31,11 @@ class LayoutRect {
 			AlignmentType childYAlignment
 		);
 
+		void clearAttachments();
+
 	protected:
-		glm::vec2 position;
-		glm::vec2 size;
+		glm::vec3 position;
+		glm::vec3 size;
 
 	private:
 		std::vector<Attachment> attachments;
