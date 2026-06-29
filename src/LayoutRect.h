@@ -18,8 +18,8 @@ class LayoutRect {
 
 		void rearrangeAttachments();
 
-		virtual void setPosition(float x, float y);
-		virtual void setSize(float x, float y);
+		void setPosition(float x, float y);
+		void setSize(float x, float y);
 		glm::vec3 getPosition();
 		glm::vec3 getSize();
 
@@ -33,10 +33,11 @@ class LayoutRect {
 
 		void clearAttachments();
 
-	private:
+	protected:
 		glm::vec3 position;
 		glm::vec3 size;
 
+	private:
 		std::vector<Attachment> attachments;
 };
 

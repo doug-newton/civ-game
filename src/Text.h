@@ -8,15 +8,14 @@
 #include <string>
 #include <memory>
 #include <glm/glm.hpp>
-#include "LayoutRect.h"
 
-class Text: public LayoutRect {
+class Text {
 
 	public:
 		Text();
 
 		void render();
-		void setPosition(float x, float y) override;
+		void setPosition(float x, float y);
 		void setCharWidth(float w);
 		void setCharHeight(float h);
 		void setText(const std::string& value);
@@ -24,6 +23,8 @@ class Text: public LayoutRect {
 	private:
 		bool isInit;
 
+		glm::vec3 position;
+		glm::vec2 size;
 		glm::vec2 charSize;
 		std::string text;
 

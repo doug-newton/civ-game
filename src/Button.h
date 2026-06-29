@@ -10,11 +10,10 @@
 #include <memory>
 #include "Text.h"
 #include <string>
-#include "LayoutRect.h"
 
 class MainMenuState;
 
-class Button: public LayoutRect {
+class Button {
 
 	public:
 
@@ -26,15 +25,17 @@ class Button: public LayoutRect {
 		void setText(const std::string& value);
 		void onClick();
 		void render();
+		void setPosition(float x, float y);
+		void setSize(float w, float h);
 		void setColor(float r, float g, float b);
 		void getAABB(float *top, float *right, float *bottom, float *left);
-
-		void createAttachments();
 
 	private:
 
 		MainMenuState *mainMenu;
 		MainMenuMessage message;
+		glm::vec3 position;
+		glm::vec3 size;
 		glm::vec3 color;
 		std::shared_ptr<Shader> shader;
 		std::shared_ptr<Vao> vao;

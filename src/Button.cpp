@@ -4,23 +4,23 @@
 
 Button::Button(MainMenuState *mainMenu)
 	:
-		LayoutRect(),
 		mainMenu(mainMenu),
 		message(MainMenuMessage::NO_MESSAGE),
+		position(0.0f, 0.0f, 0.0f),
+		size(1.0f, 1.0f, 1.0f),
 		color(1.0f, 1.0f, 1.0f)
 {
-	createAttachments();
 }
 
 Button::Button(Button&& other) noexcept
 	:
-		LayoutRect(std::move(other)),
 		mainMenu(other.mainMenu),
 		message(other.message),
+		position(other.position),
+		size(other.size),
 		color(other.color),
 		text(std::move(other.text))
 {
-	createAttachments();
 }
 
 void Button::setMessage(MainMenuMessage message) {
@@ -44,8 +44,8 @@ void Button::render() {
 	}
 
 	glm::mat4 model(1.0f);
-	model = glm::translate(model, getPosition());
-	model = glm::scale(model, getSize());
+	model = glm::translate(model, position);
+	model = glm::scale(model, size);
 
 	shader->bind();
 	shader->setUniform("model", model);
@@ -56,6 +56,18 @@ void Button::render() {
 	text.render();
 }
 
+void Button::setPosition(float x, float y) {
+	position.x = x;
+	position.y = y;
+	text.setPosition(x, y);
+}
+
+void Button::setSize(float w, float h) {
+	size.x = w;
+	size.y = h;
+	text.setCharHeight(h * 0.65f);
+}
+
 void Button::setColor(float r, float g, float b) {
 	color.r = r;
 	color.g = g;
@@ -63,21 +75,8 @@ void Button::setColor(float r, float g, float b) {
 }
 
 void Button::getAABB(float *top, float *right, float *bottom, float *left) {
-	glm::vec3 position = getPosition();
-	glm::vec3 size = getSize();
-
 	*top = position.y + size.y/2;
 	*right = position.x + size.x/2;
 	*bottom = position.y - size.y/2;
 	*left = position.x - size.x/2;
-}
-
-void Button::createAttachments() {
-	addChildAttachment(
-		AlignmentType::CENTER,
-		AlignmentType::CENTER,
-		&text,
-		AlignmentType::CENTER,
-		AlignmentType::CENTER
-	);
 }
