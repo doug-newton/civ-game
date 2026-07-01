@@ -10,6 +10,9 @@ Button::Button(MainMenuState *mainMenu)
 		size(1.0f, 1.0f, 1.0f),
 		color(1.0f, 1.0f, 1.0f)
 {
+	createAttachments();
+	setLayoutRectPosition(position.x, position.y);
+	setLayoutRectSize(size.x, size.y);
 }
 
 Button::Button(Button&& other) noexcept
@@ -21,6 +24,25 @@ Button::Button(Button&& other) noexcept
 		color(other.color),
 		text(std::move(other.text))
 {
+	createAttachments();
+	setLayoutRectPosition(position.x, position.y);
+	setLayoutRectSize(size.x, size.y);
+}
+
+void Button::onLayoutSetPosition(float x, float y) {
+}
+
+void Button::onLayoutSetSize(float x, float y) {
+}
+
+void Button::createAttachments() {
+	attach(
+		AlignmentType::CENTER,
+		AlignmentType::CENTER,
+		&text,
+		AlignmentType::CENTER,
+		AlignmentType::CENTER
+	);
 }
 
 void Button::setMessage(MainMenuMessage message) {
@@ -59,13 +81,13 @@ void Button::render() {
 void Button::setPosition(float x, float y) {
 	position.x = x;
 	position.y = y;
-	text.setPosition(x, y);
+	setLayoutRectPosition(x, y);
 }
 
 void Button::setSize(float w, float h) {
 	size.x = w;
 	size.y = h;
-	text.setCharHeight(h * 0.65f);
+	setLayoutRectSize(w, h);
 }
 
 void Button::setColor(float r, float g, float b) {

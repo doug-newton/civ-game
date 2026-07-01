@@ -10,16 +10,19 @@
 #include <memory>
 #include "Text.h"
 #include <string>
+#include "LayoutRectUser.h"
 
 class MainMenuState;
 
-class Button {
+class Button: public LayoutRectUser {
 
 	public:
 
 		Button(MainMenuState *mainMenu);
-
 		Button(Button&& other) noexcept;
+
+		void onLayoutSetPosition(float x, float y) override;
+		void onLayoutSetSize(float x, float y) override;
 
 		void setMessage(MainMenuMessage message);
 		void setText(const std::string& value);
@@ -31,6 +34,8 @@ class Button {
 		void getAABB(float *top, float *right, float *bottom, float *left);
 
 	private:
+
+		void createAttachments();
 
 		MainMenuState *mainMenu;
 		MainMenuMessage message;
