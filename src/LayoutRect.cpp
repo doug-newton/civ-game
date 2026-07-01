@@ -1,10 +1,20 @@
 #include "LayoutRect.h"
+#include "LayoutRectUser.h"
 
 LayoutRect::LayoutRect()
 	:
 		position(0.0f, 0.0f, 0.0f),
-		size(1.0f, 1.0f, 1.0f)
+		size(1.0f, 1.0f, 1.0f),
+		user(nullptr)
 {}
+
+LayoutRect::LayoutRect(LayoutRectUser *user)
+	:
+		position(0.0f, 0.0f, 0.0f),
+		size(1.0f, 1.0f, 1.0f),
+		user(user)
+{
+}
 
 LayoutRect::LayoutRect(LayoutRect&& other) noexcept
 	:
@@ -36,7 +46,9 @@ void LayoutRect::setSize(float x, float y) {
 
 	size.x = x;
 	size.y = y;
+
 	rearrangeAttachments();
+	notifyUserSetSize(x, y);
 }
 
 void LayoutRect::setPosition(float x, float y) {
@@ -46,7 +58,9 @@ void LayoutRect::setPosition(float x, float y) {
 
 	position.x = x;
 	position.y = y;
+
 	rearrangeAttachments();
+	notifyUserSetPosition(x, y);
 }
 
 glm::vec3 LayoutRect::getPosition() {
@@ -57,7 +71,7 @@ glm::vec3 LayoutRect::getSize() {
 	return size;
 }
 
-void LayoutRect::addChildAttachment(
+void LayoutRect::attach(
 	AlignmentType parentXAlignment,
 	AlignmentType parentYAlignment,
 	LayoutRect *childRect,
@@ -77,4 +91,20 @@ void LayoutRect::addChildAttachment(
 
 void LayoutRect::clearAttachments() {
 	attachments.clear();
+}
+
+void LayoutRect::setUser(LayoutRectUser *user) {
+	this->user = user;
+}
+
+void LayoutRect::notifyUserSetPosition(float x, float y) {
+	if (user != nullptr) {
+		user->onLayoutSetPosition(x, y);
+	}
+}
+
+void LayoutRect::notifyUserSetSize(float x, float y) {
+	if (user != nullptr) {
+		user->onLayoutSetSize(x, y);
+	}
 }

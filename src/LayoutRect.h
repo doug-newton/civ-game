@@ -5,10 +5,13 @@
 #include <vector>
 #include "Attachment.h"
 
+class LayoutRectUser;
+
 class LayoutRect {
 
 	public:
 		LayoutRect();
+		LayoutRect(LayoutRectUser *user);
 
 		LayoutRect(LayoutRect&& other) noexcept;
 		LayoutRect& operator=(LayoutRect&& other);
@@ -23,7 +26,7 @@ class LayoutRect {
 		glm::vec3 getPosition();
 		glm::vec3 getSize();
 
-		void addChildAttachment(
+		void attach(
 			AlignmentType parentXAlignment,
 			AlignmentType parentYAlignment,
 			LayoutRect *childRect,
@@ -33,12 +36,18 @@ class LayoutRect {
 
 		void clearAttachments();
 
+		void setUser(LayoutRectUser *user);
+
 	protected:
 		glm::vec3 position;
 		glm::vec3 size;
 
 	private:
+		LayoutRectUser *user;
 		std::vector<Attachment> attachments;
+
+		void notifyUserSetPosition(float x, float y);
+		void notifyUserSetSize(float x, float y);
 };
 
 #endif
