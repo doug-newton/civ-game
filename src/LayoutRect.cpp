@@ -33,22 +33,8 @@ LayoutRect& LayoutRect::operator=(LayoutRect&& other)
 	return *this;
 }
 
-void LayoutRect::rearrangeAttachments() {
-	for (auto it = attachments.begin(); it != attachments.end(); ++it) {
-		(*it).arrange();
-	}
-}
-
-void LayoutRect::setSize(float x, float y) {
-	if (size.x == x && size.y == y) {
-		return;
-	}
-
-	size.x = x;
-	size.y = y;
-
-	rearrangeAttachments();
-	notifyUserSetSize(x, y);
+void LayoutRect::setUser(LayoutRectUser *user) {
+	this->user = user;
 }
 
 void LayoutRect::setPosition(float x, float y) {
@@ -59,25 +45,43 @@ void LayoutRect::setPosition(float x, float y) {
 	position.x = x;
 	position.y = y;
 
-	rearrangeAttachments();
-	notifyUserSetPosition(x, y);
+	applyAlignments();
+
+	if (user != nullptr) {
+		user->onLayoutSetPosition(x, y);
+	}
 }
 
 glm::vec3 LayoutRect::getPosition() {
 	return position;
 }
 
+void LayoutRect::setSize(float x, float y) {
+	if (size.x == x && size.y == y) {
+		return;
+	}
+
+	size.x = x;
+	size.y = y;
+
+	applyAlignments();
+
+	if (user != nullptr) {
+		user->onLayoutSetSize(x, y);
+	}
+}
+
 glm::vec3 LayoutRect::getSize() {
 	return size;
 }
 
-void LayoutRect::attach(
+void LayoutRect::align(
 	Align parentAlign,
 	LayoutRect *childRect,
 	Align childAlign
 )
 {
-	attachments.emplace_back(
+	alignments.emplace_back(
 		this,
 		parentAlign,
 		childRect,
@@ -85,22 +89,12 @@ void LayoutRect::attach(
 	);
 }
 
-void LayoutRect::clearAttachments() {
-	attachments.clear();
-}
-
-void LayoutRect::setUser(LayoutRectUser *user) {
-	this->user = user;
-}
-
-void LayoutRect::notifyUserSetPosition(float x, float y) {
-	if (user != nullptr) {
-		user->onLayoutSetPosition(x, y);
+void LayoutRect::applyAlignments() {
+	for (auto it = alignments.begin(); it != alignments.end(); ++it) {
+		(*it).apply();
 	}
 }
 
-void LayoutRect::notifyUserSetSize(float x, float y) {
-	if (user != nullptr) {
-		user->onLayoutSetSize(x, y);
-	}
+void LayoutRect::deleteAlignments() {
+	alignments.clear();
 }

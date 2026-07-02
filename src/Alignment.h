@@ -1,5 +1,5 @@
-#ifndef ATTACHMENT_H
-#define ATTACHMENT_H
+#ifndef ALIGNMENT_H
+#define ALIGNMENT_H
 
 class LayoutRect;
 
@@ -51,17 +51,17 @@ enum class Align {
  */
 
 
-class Attachment {
+class Alignment {
 
 	public:
-		Attachment(
+		Alignment(
 			LayoutRect *parentRect,
 			Align parentAlign,
 			LayoutRect *childRect,
 			Align childAlign
 		);
 
-		void arrange();
+		void apply();
 
 	private:
 		LayoutRect *parentRect;

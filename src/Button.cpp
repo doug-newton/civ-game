@@ -36,7 +36,7 @@ void Button::onLayoutSetSize(float x, float y) {
 }
 
 void Button::createAttachments() {
-	attach(
+	align(
 		&text,
 		Align::CENTER,
 		Align::CENTER
