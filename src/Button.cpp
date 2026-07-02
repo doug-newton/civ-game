@@ -10,7 +10,7 @@ Button::Button(MainMenuState *mainMenu)
 		size(1.0f, 1.0f, 1.0f),
 		color(1.0f, 1.0f, 1.0f)
 {
-	createAttachments();
+	createLayout();
 	setLayoutRectPosition(position.x, position.y);
 	setLayoutRectSize(size.x, size.y);
 }
@@ -24,7 +24,7 @@ Button::Button(Button&& other) noexcept
 		color(other.color),
 		text(std::move(other.text))
 {
-	createAttachments();
+	createLayout();
 	setLayoutRectPosition(position.x, position.y);
 	setLayoutRectSize(size.x, size.y);
 }
@@ -35,11 +35,19 @@ void Button::onLayoutSetPosition(float x, float y) {
 void Button::onLayoutSetSize(float x, float y) {
 }
 
-void Button::createAttachments() {
+void Button::createLayout() {
 	align(
 		&text,
 		Align::CENTER,
 		Align::CENTER
+	);
+
+	constrain(
+		&text,
+		ConstraintDim::HEIGHT,
+		ConstraintMethod::EXACT,
+		ConstraintFactorType::FRACTION,
+		0.65f
 	);
 }
 

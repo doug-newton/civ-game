@@ -65,6 +65,7 @@ void LayoutRect::setSize(float x, float y) {
 	size.y = y;
 
 	applyAlignments();
+	applyConstraints();
 
 	if (user != nullptr) {
 		user->onLayoutSetSize(x, y);
@@ -97,4 +98,31 @@ void LayoutRect::applyAlignments() {
 
 void LayoutRect::deleteAlignments() {
 	alignments.clear();
+}
+
+void LayoutRect::constrain(
+	LayoutRect *child,
+	ConstraintDim dim,
+	ConstraintMethod method,
+	ConstraintFactorType factorType,
+	float factor
+) {
+	constraints.emplace_back(
+		this,
+		child,
+		dim,
+		method,
+		factorType,
+		factor
+	);
+}
+
+void LayoutRect::applyConstraints() {
+	for (auto it = constraints.begin(); it != constraints.end(); ++it) {
+		(*it).apply();
+	}
+}
+
+void LayoutRect::deleteConstraints() {
+	constraints.clear();
 }

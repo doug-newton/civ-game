@@ -17,7 +17,9 @@ void Text::onLayoutSetPosition(float x, float y) {
 	setPosition(x, y);
 }
 
-void Text::onLayoutSetSize(float x, float y) { }
+void Text::onLayoutSetSize(float x, float y) {
+	setCharHeight(y);
+}
 
 void Text::render() {
 	if (!isInit) {

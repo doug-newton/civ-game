@@ -18,6 +18,14 @@ class LayoutRectUser {
 			Align childAlign
 		);
 
+		void constrain(
+			LayoutRectUser *child,
+			ConstraintDim dim,
+			ConstraintMethod method,
+			ConstraintFactorType factorType,
+			float factor
+		);
+
 		void setLayoutRectPosition(float x, float y);
 		void setLayoutRectSize(float w, float h);
 
