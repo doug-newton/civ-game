@@ -12,7 +12,7 @@ class LayoutRectUser {
 		virtual void onLayoutSetSize(float w, float h) = 0;
 
 	protected:
-		void attach(
+		void align(
 			LayoutRectUser *child,
 			Align parentAlign,
 			Align childAlign

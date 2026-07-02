@@ -3,7 +3,7 @@
 
 #include <glm/glm.hpp>
 #include <vector>
-#include "Attachment.h"
+#include "Alignment.h"
 
 class LayoutRectUser;
 
@@ -19,22 +19,21 @@ class LayoutRect {
 		LayoutRect(const LayoutRect& other) = delete;
 		LayoutRect& operator=(const LayoutRect& other) = delete;
 
-		void rearrangeAttachments();
+		void setUser(LayoutRectUser *user);
 
 		void setPosition(float x, float y);
-		void setSize(float x, float y);
 		glm::vec3 getPosition();
+
+		void setSize(float x, float y);
 		glm::vec3 getSize();
 
-		void attach(
+		void align(
 			Align parentAlign,
 			LayoutRect *childRect,
 			Align childAlign
 		);
-
-		void clearAttachments();
-
-		void setUser(LayoutRectUser *user);
+		void applyAlignments();
+		void deleteAlignments();
 
 	protected:
 		glm::vec3 position;
@@ -42,10 +41,7 @@ class LayoutRect {
 
 	private:
 		LayoutRectUser *user;
-		std::vector<Attachment> attachments;
-
-		void notifyUserSetPosition(float x, float y);
-		void notifyUserSetSize(float x, float y);
+		std::vector<Alignment> alignments;
 };
 
 #endif

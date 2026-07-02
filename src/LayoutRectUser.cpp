@@ -13,12 +13,12 @@ LayoutRectUser::LayoutRectUser(LayoutRectUser&& other)
 	layoutRect.setUser(this);
 }
 
-void LayoutRectUser::attach(
+void LayoutRectUser::align(
 	LayoutRectUser *child,
 	Align parentAlign,
 	Align childAlign
 ) {
-	layoutRect.attach(
+	layoutRect.align(
 		parentAlign,
 		&child->layoutRect,
 		childAlign

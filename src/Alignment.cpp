@@ -1,7 +1,7 @@
-#include "Attachment.h"
+#include "Alignment.h"
 #include "LayoutRect.h"
 
-Attachment::Attachment(
+Alignment::Alignment(
 	LayoutRect *parentRect,
 	Align parentAlign,
 	LayoutRect *childRect,
@@ -15,7 +15,7 @@ Attachment::Attachment(
 {
 }
 
-void Attachment::arrange() {
+void Alignment::apply() {
 	//	default = child's current position (no effect)
 	glm::vec2 dest = childRect->getPosition();
 
