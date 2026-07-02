@@ -3,15 +3,15 @@
 
 LayoutRect::LayoutRect()
 	:
-		position(0.0f, 0.0f, 0.0f),
-		size(1.0f, 1.0f, 1.0f),
+		position(0.0f, 0.0f),
+		size(1.0f, 1.0f),
 		user(nullptr)
 {}
 
 LayoutRect::LayoutRect(LayoutRectUser *user)
 	:
-		position(0.0f, 0.0f, 0.0f),
-		size(1.0f, 1.0f, 1.0f),
+		position(0.0f, 0.0f),
+		size(1.0f, 1.0f),
 		user(user)
 {
 }
@@ -52,7 +52,7 @@ void LayoutRect::setPosition(float x, float y) {
 	}
 }
 
-glm::vec3 LayoutRect::getPosition() {
+glm::vec2 LayoutRect::getPosition() {
 	return position;
 }
 
@@ -71,7 +71,7 @@ void LayoutRect::setSize(float x, float y) {
 	}
 }
 
-glm::vec3 LayoutRect::getSize() {
+glm::vec2 LayoutRect::getSize() {
 	return size;
 }
 
