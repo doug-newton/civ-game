@@ -27,11 +27,9 @@ class LayoutRect {
 		glm::vec3 getSize();
 
 		void attach(
-			AlignmentType parentXAlignment,
-			AlignmentType parentYAlignment,
+			Align parentAlign,
 			LayoutRect *childRect,
-			AlignmentType childXAlignment,
-			AlignmentType childYAlignment
+			Align childAlign
 		);
 
 		void clearAttachments();
