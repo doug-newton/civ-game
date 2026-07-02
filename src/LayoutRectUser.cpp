@@ -32,3 +32,20 @@ void LayoutRectUser::setLayoutRectPosition(float x, float y) {
 void LayoutRectUser::setLayoutRectSize(float w, float h) {
 	layoutRect.setSize(w, h);
 }
+
+void LayoutRectUser::constrain(
+	LayoutRectUser *child,
+	ConstraintDim dim,
+	ConstraintMethod method,
+	ConstraintFactorType factorType,
+	float factor
+) {
+	layoutRect.constrain(
+		&child->layoutRect,
+		dim,
+		method,
+		factorType,
+		factor
+	);
+}
+

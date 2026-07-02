@@ -35,7 +35,7 @@ class Button: public LayoutRectUser {
 
 	private:
 
-		void createAttachments();
+		void createLayout();
 
 		MainMenuState *mainMenu;
 		MainMenuMessage message;

@@ -4,6 +4,7 @@
 #include <glm/glm.hpp>
 #include <vector>
 #include "Alignment.h"
+#include "Constraint.h"
 
 class LayoutRectUser;
 
@@ -35,6 +36,16 @@ class LayoutRect {
 		void applyAlignments();
 		void deleteAlignments();
 
+		void constrain(
+			LayoutRect *child,
+			ConstraintDim dim,
+			ConstraintMethod method,
+			ConstraintFactorType factorType,
+			float factor
+		);
+		void applyConstraints();
+		void deleteConstraints();
+
 	protected:
 		glm::vec2 position;
 		glm::vec2 size;
@@ -42,6 +53,7 @@ class LayoutRect {
 	private:
 		LayoutRectUser *user;
 		std::vector<Alignment> alignments;
+		std::vector<Constraint> constraints;
 };
 
 #endif
