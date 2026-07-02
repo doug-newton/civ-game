@@ -22,10 +22,10 @@ class LayoutRect {
 		void setUser(LayoutRectUser *user);
 
 		void setPosition(float x, float y);
-		glm::vec3 getPosition();
+		glm::vec2 getPosition();
 
 		void setSize(float x, float y);
-		glm::vec3 getSize();
+		glm::vec2 getSize();
 
 		void align(
 			Align parentAlign,
@@ -36,8 +36,8 @@ class LayoutRect {
 		void deleteAlignments();
 
 	protected:
-		glm::vec3 position;
-		glm::vec3 size;
+		glm::vec2 position;
+		glm::vec2 size;
 
 	private:
 		LayoutRectUser *user;
