@@ -72,20 +72,16 @@ glm::vec3 LayoutRect::getSize() {
 }
 
 void LayoutRect::attach(
-	AlignmentType parentXAlignment,
-	AlignmentType parentYAlignment,
+	Align parentAlign,
 	LayoutRect *childRect,
-	AlignmentType childXAlignment,
-	AlignmentType childYAlignment
+	Align childAlign
 )
 {
 	attachments.emplace_back(
 		this,
-		parentXAlignment,
-		parentYAlignment,
+		parentAlign,
 		childRect,
-		childXAlignment,
-		childYAlignment
+		childAlign
 	);
 }
 

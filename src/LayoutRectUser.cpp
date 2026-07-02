@@ -14,18 +14,14 @@ LayoutRectUser::LayoutRectUser(LayoutRectUser&& other)
 }
 
 void LayoutRectUser::attach(
-	AlignmentType parentXAlignment,
-	AlignmentType parentYAlignment,
 	LayoutRectUser *child,
-	AlignmentType childXAlignment,
-	AlignmentType childYAlignment
+	Align parentAlign,
+	Align childAlign
 ) {
 	layoutRect.attach(
-		parentXAlignment,
-		parentYAlignment,
+		parentAlign,
 		&child->layoutRect,
-		childXAlignment,
-		childYAlignment
+		childAlign
 	);
 }
 

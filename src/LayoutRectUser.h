@@ -13,11 +13,9 @@ class LayoutRectUser {
 
 	protected:
 		void attach(
-			AlignmentType parentXAlignment,
-			AlignmentType parentYAlignment,
 			LayoutRectUser *child,
-			AlignmentType childXAlignment,
-			AlignmentType childYAlignment
+			Align parentAlign,
+			Align childAlign
 		);
 
 		void setLayoutRectPosition(float x, float y);
