@@ -47,6 +47,8 @@ void Text::setCharWidth(float w) {
 	size.x = text.size() * w;
 	size.y = charSize.y;
 
+	setLayoutRectSize(size.x, size.y);
+
 	if (isInit) {
 		loadTextIntoInstanceBuffer();
 	}
@@ -58,6 +60,8 @@ void Text::setCharHeight(float h) {
 	size.x = text.size() * charSize.x;
 	size.y = h;
 
+	setLayoutRectSize(size.x, size.y);
+
 	if (isInit) {
 		loadTextIntoInstanceBuffer();
 	}
@@ -66,6 +70,9 @@ void Text::setCharHeight(float h) {
 void Text::setText(const std::string& value) {
 	text = value;
 	size.x = text.size() * charSize.x;
+	size.y = charSize.y;
+
+	setLayoutRectSize(size.x, size.y);
 
 	if (isInit) {
 		loadTextIntoInstanceBuffer();
