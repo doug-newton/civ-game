@@ -10,6 +10,9 @@ Button::Button(MainMenuState *mainMenu)
 		size(1.0f, 1.0f, 1.0f),
 		color(1.0f, 1.0f, 1.0f)
 {
+	createLayout();
+	setLayoutRectPosition(position.x, position.y);
+	setLayoutRectSize(size.x, size.y);
 }
 
 Button::Button(Button&& other) noexcept
@@ -21,6 +24,37 @@ Button::Button(Button&& other) noexcept
 		color(other.color),
 		text(std::move(other.text))
 {
+	createLayout();
+	setLayoutRectPosition(position.x, position.y);
+	setLayoutRectSize(size.x, size.y);
+}
+
+void Button::onLayoutSetPosition(float x, float y) {
+	setPosition(x, y);
+}
+
+void Button::onLayoutSetSize(float x, float y) {
+	setSize(x, y);
+}
+
+void Button::createLayout() {
+	align(
+		&text,
+		Align::CENTER,
+		Align::CENTER
+	);
+
+	constrain(
+		&text,
+		Constrain::HEIGHT_EXACT_FRACTION,
+		0.60f
+	);
+
+	constrainSelf(
+		&text,
+		Constrain::WIDTH_MIN_MARGIN_FRACTION,
+		0.10f
+	);
 }
 
 void Button::setMessage(MainMenuMessage message) {
@@ -59,13 +93,13 @@ void Button::render() {
 void Button::setPosition(float x, float y) {
 	position.x = x;
 	position.y = y;
-	text.setPosition(x, y);
+	setLayoutRectPosition(x, y);
 }
 
 void Button::setSize(float w, float h) {
 	size.x = w;
 	size.y = h;
-	text.setCharHeight(h * 0.65f);
+	setLayoutRectSize(w, h);
 }
 
 void Button::setColor(float r, float g, float b) {

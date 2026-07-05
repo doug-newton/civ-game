@@ -8,11 +8,15 @@
 #include <string>
 #include <memory>
 #include <glm/glm.hpp>
+#include "LayoutRectUser.h"
 
-class Text {
+class Text: public LayoutRectUser {
 
 	public:
 		Text();
+
+		void onLayoutSetPosition(float x, float y) override;
+		void onLayoutSetSize(float x, float y) override;
 
 		void render();
 		void setPosition(float x, float y);
