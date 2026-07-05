@@ -10,7 +10,7 @@ MainMenuState::MainMenuState(Game *game)
 
 	Button startButton(this);
 	startButton.setMessage(MainMenuMessage::START_GAME);
-	startButton.setText("Start");
+	startButton.setText("Start a New Game");
 	startButton.setPosition(320.0f, 200.0f);
 	startButton.setSize(320.0f, 60.0f);
 	startButton.setColor(0.0f, 1.0f, 0.0f);

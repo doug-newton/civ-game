@@ -19,7 +19,8 @@ enum class ConstraintMethod {
 
 enum class ConstraintFactorType {
 	FRACTION,
-	PIXELS
+	PIXELS,
+	MARGIN_FRACTION
 };
 
 class Constraint {
@@ -38,6 +39,7 @@ class Constraint {
 
 	private:
 
+		float calculateTarget(float reference);
 		void constrain(float& current, float reference);
 
 		LayoutRect *parent;

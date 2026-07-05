@@ -45,10 +45,11 @@ void LayoutRect::setPosition(float x, float y) {
 	position.x = x;
 	position.y = y;
 
+	applyParentAlignments();
 	applyAlignments();
 
 	if (user != nullptr) {
-		user->onLayoutSetPosition(x, y);
+		user->onLayoutSetPosition(position.x, position.y);
 	}
 }
 
@@ -64,11 +65,13 @@ void LayoutRect::setSize(float x, float y) {
 	size.x = x;
 	size.y = y;
 
+	applyParentAlignments();
+	applyParentConstraints();
 	applyAlignments();
 	applyConstraints();
 
 	if (user != nullptr) {
-		user->onLayoutSetSize(x, y);
+		user->onLayoutSetSize(size.x, size.y);
 	}
 }
 
@@ -88,6 +91,9 @@ void LayoutRect::align(
 		childRect,
 		childAlign
 	);
+
+	Alignment *alignment = &alignments[alignments.size() - 1];
+	childRect->addParentAlignment(alignment);
 }
 
 void LayoutRect::applyAlignments() {
@@ -115,6 +121,9 @@ void LayoutRect::constrain(
 		factorType,
 		factor
 	);
+
+	Constraint *constraint = &constraints[constraints.size() - 1];
+	child->addParentConstraint(constraint);
 }
 
 void LayoutRect::applyConstraints() {
@@ -125,4 +134,24 @@ void LayoutRect::applyConstraints() {
 
 void LayoutRect::deleteConstraints() {
 	constraints.clear();
+}
+
+void LayoutRect::addParentAlignment(Alignment *alignment) {
+	parentAlignments.push_back(alignment);
+}
+
+void LayoutRect::addParentConstraint(Constraint *constraint) {
+	parentConstraints.push_back(constraint);
+}
+
+void LayoutRect::applyParentAlignments() {
+	for (auto it = parentAlignments.begin(); it != parentAlignments.end(); ++it) {
+		(*it)->apply();
+	}
+}
+
+void LayoutRect::applyParentConstraints() {
+	for (auto it = parentConstraints.begin(); it != parentConstraints.end(); ++it) {
+		(*it)->apply();
+	}
 }
