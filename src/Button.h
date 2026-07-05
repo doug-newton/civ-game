@@ -1,7 +1,6 @@
 #ifndef BUTTON_H
 #define BUTTON_H
 
-#include "MainMenuMessage.h"
 #include "Shader.h"
 #include "Vao.h"
 #include <glm/glm.hpp>
@@ -11,20 +10,18 @@
 #include "Text.h"
 #include <string>
 #include "LayoutRectUser.h"
-
-class MainMenuState;
+#include <functional>
 
 class Button: public LayoutRectUser {
 
 	public:
 
-		Button(MainMenuState *mainMenu);
+		Button(std::function<void()> callback);
 		Button(Button&& other) noexcept;
 
 		void onLayoutSetPosition(float x, float y) override;
 		void onLayoutSetSize(float x, float y) override;
 
-		void setMessage(MainMenuMessage message);
 		void setText(const std::string& value);
 		void onClick();
 		void render();
@@ -37,8 +34,7 @@ class Button: public LayoutRectUser {
 
 		void createLayout();
 
-		MainMenuState *mainMenu;
-		MainMenuMessage message;
+		std::function<void()> callback;
 		glm::vec3 position;
 		glm::vec3 size;
 		glm::vec3 color;

@@ -1,11 +1,9 @@
 #include "Button.h"
-#include "MainMenuState.h"
 #include "ResourceProvider.h"
 
-Button::Button(MainMenuState *mainMenu)
+Button::Button(std::function<void()> callback)
 	:
-		mainMenu(mainMenu),
-		message(MainMenuMessage::NO_MESSAGE),
+		callback(callback),
 		position(0.0f, 0.0f, 0.0f),
 		size(1.0f, 1.0f, 1.0f),
 		color(1.0f, 1.0f, 1.0f)
@@ -17,8 +15,7 @@ Button::Button(MainMenuState *mainMenu)
 
 Button::Button(Button&& other) noexcept
 	:
-		mainMenu(other.mainMenu),
-		message(other.message),
+		callback(other.callback),
 		position(other.position),
 		size(other.size),
 		color(other.color),
@@ -57,16 +54,12 @@ void Button::createLayout() {
 	);
 }
 
-void Button::setMessage(MainMenuMessage message) {
-	this->message = message;
-}
-
 void Button::setText(const std::string& value) {
 	text.setText(value);
 }
 
 void Button::onClick() {
-	mainMenu->onMessage(message);
+	callback();
 }
 
 void Button::render() {

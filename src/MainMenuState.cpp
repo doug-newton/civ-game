@@ -8,15 +8,17 @@ MainMenuState::MainMenuState(Game *game)
 {
 	buttons.reserve(10);
 
-	Button startButton(this);
-	startButton.setMessage(MainMenuMessage::START_GAME);
+	Button startButton([this] {
+		this->setGameState(GameStateEnum::PLAY_STATE);
+	});
 	startButton.setText("Start a New Game");
 	startButton.setPosition(320.0f, 200.0f);
 	startButton.setSize(320.0f, 60.0f);
 	startButton.setColor(0.0f, 1.0f, 0.0f);
 
-	Button quitButton(this);
-	quitButton.setMessage(MainMenuMessage::QUIT_GAME);
+	Button quitButton([this] {
+		this->quitGame();
+	});
 	quitButton.setText("Quit");
 	quitButton.setPosition(320.0f, 280.0f);
 	quitButton.setSize(320.0f, 60.0f);
@@ -65,20 +67,6 @@ void MainMenuState::clickCallback(float x, float y) {
 
 	if (clickedButton != nullptr) {
 		clickedButton->onClick();
-	}
-}
-
-void MainMenuState::onMessage(MainMenuMessage message) {
-	switch (message) {
-		case MainMenuMessage::START_GAME:
-			setGameState(GameStateEnum::PLAY_STATE);
-			break;
-		case MainMenuMessage::QUIT_GAME:
-			quitGame();
-			break;
-		case MainMenuMessage::NO_MESSAGE:
-		default:
-			break;
 	}
 }
 

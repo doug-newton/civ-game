@@ -2,7 +2,6 @@
 #define MAIN_MENU_STATE_H
 
 #include "GameState.h"
-#include "MainMenuMessage.h"
 #include "Button.h"
 #include <vector>
 #include <glm/glm.hpp>
@@ -17,7 +16,6 @@ class MainMenuState: public GameState {
 		void loop() override;
 		void windowSizeCallback(float width, float height);
 		void clickCallback(float x, float y) override;
-		void onMessage(MainMenuMessage message);
 
 	private:
 
