@@ -21,16 +21,12 @@ class LayoutRectUser {
 
 		void constrain(
 			LayoutRectUser *child,
-			ConstraintDim dim,
-			ConstraintMethod method,
-			ConstraintFactorType factorType,
+			Constrain constraintType,
 			float factor
 		);
 		void constrainSelf(
 			LayoutRectUser *parent,
-			ConstraintDim dim,
-			ConstraintMethod method,
-			ConstraintFactorType factorType,
+			Constrain constraintType,
 			float factor
 		);
 

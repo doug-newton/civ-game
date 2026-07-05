@@ -35,32 +35,24 @@ void LayoutRectUser::setLayoutRectSize(float w, float h) {
 
 void LayoutRectUser::constrain(
 	LayoutRectUser *child,
-	ConstraintDim dim,
-	ConstraintMethod method,
-	ConstraintFactorType factorType,
+	Constrain constraintType,
 	float factor
 ) {
 	layoutRect.constrain(
 		&child->layoutRect,
-		dim,
-		method,
-		factorType,
+		constraintType,
 		factor
 	);
 }
 
 void LayoutRectUser::constrainSelf(
 	LayoutRectUser *parent,
-	ConstraintDim dim,
-	ConstraintMethod method,
-	ConstraintFactorType factorType,
+	Constrain constraintType,
 	float factor
 ) {
 	parent->constrain(
 		this,
-		dim,
-		method,
-		factorType,
+		constraintType,
 		factor
 	);
 }

@@ -38,9 +38,7 @@ class LayoutRect {
 
 		void constrain(
 			LayoutRect *child,
-			ConstraintDim dim,
-			ConstraintMethod method,
-			ConstraintFactorType factorType,
+			Constrain constraintType,
 			float factor
 		);
 		void applyConstraints();
