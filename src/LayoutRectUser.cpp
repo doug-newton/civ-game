@@ -49,3 +49,18 @@ void LayoutRectUser::constrain(
 	);
 }
 
+void LayoutRectUser::constrainSelf(
+	LayoutRectUser *parent,
+	ConstraintDim dim,
+	ConstraintMethod method,
+	ConstraintFactorType factorType,
+	float factor
+) {
+	parent->constrain(
+		this,
+		dim,
+		method,
+		factorType,
+		factor
+	);
+}

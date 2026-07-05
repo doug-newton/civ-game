@@ -25,14 +25,14 @@ void Constraint::apply() {
 
 	switch (dim) {
 		case ConstraintDim::WIDTH:
-			constrain(childSize.x, parentSize.x);
+			constrain(childSize.x, calculateTarget(parentSize.x));
 			break;
 		case ConstraintDim::HEIGHT:
-			constrain(childSize.y, parentSize.y);
+			constrain(childSize.y, calculateTarget(parentSize.y));
 			break;
 		case ConstraintDim::WIDTH_HEIGHT:
-			constrain(childSize.x, parentSize.x);
-			constrain(childSize.y, parentSize.y);
+			constrain(childSize.x, calculateTarget(parentSize.x));
+			constrain(childSize.y, calculateTarget(parentSize.y));
 			break;
 		default:
 			break;
@@ -41,16 +41,21 @@ void Constraint::apply() {
 	child->setSize(childSize.x, childSize.y);
 }
 
-void Constraint::constrain(float& current, float reference) {
-	float target = reference;
-
+float Constraint::calculateTarget(float reference) {
 	if (factorType == ConstraintFactorType::FRACTION) {
-		target = reference * factor;
+		return reference * factor;
 	}
 	else if (factorType == ConstraintFactorType::PIXELS) {
-		target = reference + factor;
+		return reference + factor;
+	}
+	else if (factorType == ConstraintFactorType::MARGIN_FRACTION) {
+		return reference / (1 - factor);
 	}
 
+	return reference;
+}
+
+void Constraint::constrain(float& current, float target) {
 	if (method == ConstraintMethod::EXACT) {
 		current = target;
 	}

@@ -54,6 +54,13 @@ class LayoutRect {
 		LayoutRectUser *user;
 		std::vector<Alignment> alignments;
 		std::vector<Constraint> constraints;
+
+		void addParentAlignment(Alignment* alignment);
+		void addParentConstraint(Constraint* constraint);
+		void applyParentAlignments();
+		void applyParentConstraints();
+		std::vector<Alignment*> parentAlignments;
+		std::vector<Constraint*> parentConstraints;
 };
 
 #endif

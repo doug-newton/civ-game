@@ -30,9 +30,11 @@ Button::Button(Button&& other) noexcept
 }
 
 void Button::onLayoutSetPosition(float x, float y) {
+	setPosition(x, y);
 }
 
 void Button::onLayoutSetSize(float x, float y) {
+	setSize(x, y);
 }
 
 void Button::createLayout() {
@@ -47,7 +49,15 @@ void Button::createLayout() {
 		ConstraintDim::HEIGHT,
 		ConstraintMethod::EXACT,
 		ConstraintFactorType::FRACTION,
-		0.65f
+		0.60f
+	);
+
+	constrainSelf(
+		&text,
+		ConstraintDim::WIDTH,
+		ConstraintMethod::MIN,
+		ConstraintFactorType::MARGIN_FRACTION,
+		0.10f
 	);
 }
 

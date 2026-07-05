@@ -8,6 +8,7 @@ class LayoutRectUser {
 		LayoutRectUser();
 		LayoutRectUser(LayoutRectUser&& other);
 
+		//	react to position and size requests from the layout system
 		virtual void onLayoutSetPosition(float x, float y) = 0;
 		virtual void onLayoutSetSize(float w, float h) = 0;
 
@@ -25,7 +26,15 @@ class LayoutRectUser {
 			ConstraintFactorType factorType,
 			float factor
 		);
+		void constrainSelf(
+			LayoutRectUser *parent,
+			ConstraintDim dim,
+			ConstraintMethod method,
+			ConstraintFactorType factorType,
+			float factor
+		);
 
+		//	update the layout system
 		void setLayoutRectPosition(float x, float y);
 		void setLayoutRectSize(float w, float h);
 
