@@ -108,17 +108,13 @@ void LayoutRect::deleteAlignments() {
 
 void LayoutRect::constrain(
 	LayoutRect *child,
-	ConstraintDim dim,
-	ConstraintMethod method,
-	ConstraintFactorType factorType,
+	Constrain constraintType,
 	float factor
 ) {
 	constraints.emplace_back(
 		this,
 		child,
-		dim,
-		method,
-		factorType,
+		constraintType,
 		factor
 	);
 

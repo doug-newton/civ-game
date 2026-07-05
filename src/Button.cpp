@@ -46,17 +46,13 @@ void Button::createLayout() {
 
 	constrain(
 		&text,
-		ConstraintDim::HEIGHT,
-		ConstraintMethod::EXACT,
-		ConstraintFactorType::FRACTION,
+		Constrain::HEIGHT_EXACT_FRACTION,
 		0.60f
 	);
 
 	constrainSelf(
 		&text,
-		ConstraintDim::WIDTH,
-		ConstraintMethod::MIN,
-		ConstraintFactorType::MARGIN_FRACTION,
+		Constrain::WIDTH_MIN_MARGIN_FRACTION,
 		0.10f
 	);
 }
