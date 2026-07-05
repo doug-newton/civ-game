@@ -2,6 +2,9 @@ TARGET_EXEC := civ_game
 SRC_DIR := ./src
 BUILD_DIR := ./build
 
+CXXFLAGS += -g
+LDFLAGS += -g
+
 LDFLAGS += -ldl -lglfw
 
 SRC := $(shell find $(SRC_DIR) -name '*.cpp' -or -name '*.c')
