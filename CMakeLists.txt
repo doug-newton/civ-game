@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.22..)
+cmake_minimum_required(VERSION 3.23)
 
 include(FetchContent)
 
@@ -25,19 +25,63 @@ FetchContent_Declare(
 	URL https://github.com/g-truc/glm/releases/download/1.0.1/glm-1.0.1-light.zip
 	URL_HASH SHA256=9a995de4da09723bd33ef194e6b79818950e5a8f2e154792f02e4615277cfb8d
 	DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+	SOURCE_DIR "${CMAKE_BINARY_DIR}/_deps/glm_container/glm"
 )
+
+## ----------------------------------------------------
 
 FetchContent_MakeAvailable(glfw glm)
 
 add_executable(CivGame)
 
-target_link_libraries(CivGame
-	PRIVATE
-	glfw
-	glm::glm
+add_library(glm_lib INTERFACE)
+
+target_include_directories(glm_lib INTERFACE 
+	"${CMAKE_BINARY_DIR}/_deps/glm_container"
 )
 
-target_sources(CivGame
+target_link_libraries(CivGame
+	PRIVATE
+	glad
+	glfw
+	stb
+	glm_lib
+)
+
+add_library(glad)
+
+target_sources(glad
+	PRIVATE
+		src/glad/glad.c
+	PUBLIC
+		FILE_SET glad_header
+		TYPE HEADERS
+		BASE_DIRS
+			src/glad
+		FILES
+			src/glad/glad.h
+)
+
+add_library(stb)
+
+target_sources(stb
+	PRIVATE
+		src/stb/stb_image.cpp
+	PUBLIC
+		FILE_SET stb_header
+		TYPE HEADERS
+		BASE_DIRS
+			src/stb
+		FILES
+			src/stb/stb_image.cpp)
+
+target_include_directories(CivGame
+	PRIVATE
+	src/
+)
+
+target_sources(
+CivGame
 	PRIVATE
 	src/Alignment.cpp
 	src/Alignment.h
@@ -95,13 +139,6 @@ target_sources(CivGame
 	src/Window.h
 	src/files.cpp
 	src/files.h
-	src/glad
-	src/glad/KHR
-	src/glad/KHR/khrplatform.h
-	src/glad/glad.c
-	src/glad/glad.h
 	src/glad_and_glfw.h
 	src/main.cpp
-	src/stb_image.cpp
-	src/stb_image.h
 )
