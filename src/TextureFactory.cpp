@@ -1,5 +1,5 @@
 #include "TextureFactory.h"
-#include "stb_image.h"
+#include <stb/stb_image.h>
 
 Texture TextureFactory::loadFromFile(const std::string& name) {
 	std::string path("res/textures/" + name + ".png");
