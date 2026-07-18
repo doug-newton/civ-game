@@ -3,6 +3,9 @@ include(FetchContent)
 
 project(CivGame)
 
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED YES)
+
 #---------------------------------------------
 # GLAD and STB - use local 3rd party sources |
 #---------------------------------------------
