@@ -59,6 +59,10 @@ target_include_directories(glm_root INTERFACE "${CMAKE_BINARY_DIR}/_deps/glm")
 
 add_executable(civ_game)
 
+if(${CMAKE_CXX_COMPILER_ID} STREQUAL GNU)
+	target_compile_options(civ_game PRIVATE -pedantic-errors)
+endif()
+
 # We don't need 'glm' - only 'glm_root', since we're using GLM as a header-only library.
 target_link_libraries(civ_game glad stb glfw glm_root)
 
