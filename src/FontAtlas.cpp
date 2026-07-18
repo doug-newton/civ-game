@@ -1,11 +1,6 @@
 #include "FontAtlas.h"
 #include "Texture.h"
 
-//	13 divided by 8
-const float FontAtlas::WIDTH_TO_HEIGHT_RATIO = 1.625;
-//	8 divided by 13
-const float FontAtlas::HEIGHT_TO_WIDTH_RATIO = 0.615385;
-
 void FontAtlas::getGlyphPosition(char c, int *row, int *col) {
 	*row = c / glyphsPerColumn;
 	*col = c % glyphsPerColumn;
@@ -92,16 +87,6 @@ void FontAtlas::createPixels(unsigned char source[13], unsigned char *dest) {
 		}
 	}
 }
-
-int FontAtlas::glyphsPerRow = 8;
-int FontAtlas::glyphsPerColumn = 16;
-
-int FontAtlas::glyphPixelWidth = 8;
-int FontAtlas::glyphPixelHeight = 13;
-
-int FontAtlas::numberGlyphCount = 10;
-int FontAtlas::uppercaseGlyphCount = 26;
-int FontAtlas::lowercaseGlyphCount = 26;
 
 //	from the OpenGL Red Book
 

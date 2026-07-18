@@ -1,6 +1,7 @@
 #include "ShaderFactory.h"
 #include "glad_and_glfw.h"
 #include "files.h"
+#include <vector>
 
 Shader ShaderFactory::loadFromFiles(const std::string& stem) noexcept(false) {
 	GLuint shaderProgramID;
@@ -43,13 +44,13 @@ GLuint ShaderFactory::compileShader(GLenum type, const GLchar* source) noexcept(
 	GLint infoLogLength;
 	glGetShaderiv(shaderID, GL_INFO_LOG_LENGTH, &infoLogLength);
 
-	GLchar infoLog[infoLogLength];
-	glGetShaderInfoLog(shaderID, infoLogLength, nullptr, infoLog);
+	std::vector<GLchar> infoLog(infoLogLength);
+	glGetShaderInfoLog(shaderID, infoLogLength, nullptr, infoLog.data());
 
 	glDeleteShader(shaderID);
 
 	std::stringstream error;
-	error << "shader compilation failed: " << infoLog;
+	error << "shader compilation failed: " << infoLog.data();
 
 	throw std::runtime_error(error.str());
 }
@@ -67,13 +68,13 @@ void ShaderFactory::linkProgram(GLuint shaderProgramID) noexcept(false) {
 	GLint infoLogLength;
 	glGetProgramiv(shaderProgramID, GL_INFO_LOG_LENGTH, &infoLogLength);
 
-	GLchar infoLog[infoLogLength];
-	glGetProgramInfoLog(shaderProgramID, infoLogLength, nullptr, infoLog);  
+	std::vector<GLchar> infoLog(infoLogLength);
+	glGetProgramInfoLog(shaderProgramID, infoLogLength, nullptr, infoLog.data());  
 
 	glDeleteShader(shaderProgramID);
 
 	std::stringstream error;
-	error << "shader linking failed: " << infoLog;
+	error << "shader linking failed: " << infoLog.data();
 
 	throw std::runtime_error(error.str());
 }
