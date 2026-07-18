@@ -3,9 +3,6 @@ include(FetchContent)
 
 project(CivGame)
 
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED YES)
-
 #---------------------------------------------
 # GLAD and STB - use local 3rd party sources |
 #---------------------------------------------
@@ -61,6 +58,13 @@ add_library(glm_root INTERFACE)
 target_include_directories(glm_root INTERFACE "${CMAKE_BINARY_DIR}/_deps/glm")
 
 add_executable(civ_game)
+
+set_target_properties(civ_game
+	PROPERTIES
+		CXX_STANDARD 17
+		CXX_STANDARD_REQUIRED YES
+		CXX_EXTENSIONS OFF
+)
 
 if(${CMAKE_CXX_COMPILER_ID} STREQUAL GNU)
 	target_compile_options(civ_game PRIVATE -pedantic-errors)
