@@ -73,64 +73,36 @@ endif()
 # We don't need 'glm' - only 'glm_root', since we're using GLM as a header-only library.
 target_link_libraries(civ_game glad stb glfw glm_root)
 
+target_include_directories(civ_game PRIVATE src/)
+
 target_sources(civ_game
 	PRIVATE
 		src/Alignment.cpp
-		src/Alignment.h
 		src/Button.cpp
-		src/Button.h
 		src/Camera.cpp
-		src/Camera.h
 		src/Constraint.cpp
-		src/Constraint.h
 		src/FontAtlas.cpp
-		src/FontAtlas.h
 		src/GLFWInstance.cpp
-		src/GLFWInstance.h
 		src/Game.cpp
-		src/Game.h
 		src/GameState.cpp
-		src/GameState.h
 		src/InputListener.cpp
-		src/InputListener.h
 		src/InputRelay.cpp
-		src/InputRelay.h
-		src/InputSource.h
 		src/LayoutRect.cpp
-		src/LayoutRect.h
 		src/LayoutRectUser.cpp
-		src/LayoutRectUser.h
 		src/MainMenuState.cpp
-		src/MainMenuState.h
 		src/PlayState.cpp
-		src/PlayState.h
 		src/ResourceProvider.cpp
-		src/ResourceProvider.h
 		src/Shader.cpp
-		src/Shader.h
 		src/ShaderFactory.cpp
-		src/ShaderFactory.h
 		src/ShaderManager.cpp
-		src/ShaderManager.h
 		src/Text.cpp
-		src/Text.h
 		src/Texture.cpp
-		src/Texture.h
 		src/TextureFactory.cpp
-		src/TextureFactory.h
 		src/TextureManager.cpp
-		src/TextureManager.h
 		src/Vao.cpp
-		src/Vao.h
 		src/VaoFactory.cpp
-		src/VaoFactory.h
 		src/VaoManager.cpp
-		src/VaoManager.h
-		src/VaoPrimitive.h
 		src/Window.cpp
-		src/Window.h
 		src/files.cpp
-		src/files.h
-		src/glad_and_glfw.h
 		src/main.cpp
 )
