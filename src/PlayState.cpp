@@ -2,41 +2,43 @@
 #include "glad_and_glfw.h"
 #include "ShaderFactory.h"
 #include "VaoFactory.h"
+#include "ResourceProvider.h"
 
 PlayState::PlayState(Game *game)
 	:
 		GameState(game),
 		projection(1.0f),
-		model(1.0f)
+		villagerPool(10)
 {
-	model = glm::translate(model, glm::vec3(0.19f, 0.10f, 0.00f));
+	projection = glm::ortho(
+		-320.0f,  320.0f,
+		 240.0f, -240.0f,
+		-1.0f, 1.0f
+	);
 }
 
 void PlayState::loop() {
 	if (shader == nullptr) {
 		shader = ResourceProvider::getShaderManager().getShader("texture");
 	}
-	if (vao == nullptr) {
-		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::TEXTURED_QUAD);
-	}
-	if (texture == nullptr) {
-		texture = ResourceProvider::getTextureManager().loadFromFile("test");
-	}
 
 	camera.update();
 
 	shader->bind();
 	shader->setUniform("projection", projection);
-	shader->setUniform("model", model);
-	shader->setUniformTexture("textureUnit", texture->getID());
 
 	glm::mat4 view = camera.createViewMatrix();
 	shader->setUniform("view", view);
 
-	vao->drawElements();
+	villagerRenderingSystem.renderVillagers(villagerPool.getVillagers());
 }
 
 void PlayState::windowSizeCallback(float width, float height) {
+	projection = glm::ortho(
+		-width/2,   width/2,
+		 height/2, -height/2,
+		-1.0f, 1.0f
+	);
 	camera.windowSizeCallback(width, height);
 }
 

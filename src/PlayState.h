@@ -4,11 +4,11 @@
 #include <memory>
 #include "GameState.h"
 #include "Shader.h"
-#include "Vao.h"
-#include "ResourceProvider.h"
 #include <glm/glm.hpp>
 #include "Camera.h"
-#include "Texture.h"
+#include "Villager.h"
+#include "VillagerRenderingSystem.h"
+#include "VillagerPool.h"
 
 class PlayState : public GameState {
 
@@ -26,12 +26,12 @@ class PlayState : public GameState {
 
 		std::shared_ptr<Shader> shader;
 		glm::mat4 projection;
-		std::shared_ptr<Vao> vao;
-		std::shared_ptr<Texture> texture;
 		glm::mat4 model;
 
 		Camera camera;
 
+		VillagerPool villagerPool;
+		VillagerRenderingSystem villagerRenderingSystem;
 };
 
 #endif

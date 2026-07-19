@@ -5,8 +5,8 @@ Camera::Camera()
 		position(0.0f, 0.0f, 0.0f),
 		zoom(1.0f, 1.0f, 1.0f),
 		minZoomLevel(0.05f),
-		moveSpeed(0.001f),
-		zoomSpeed(0.01f),
+		moveSpeed(0.1f),
+		zoomSpeed(0.1f),
 		gutterSize(50.0f),
 		movingLeft(false),
 		movingRight(false),
@@ -33,10 +33,10 @@ void Camera::update() {
 		position.x -= moveSpeed;
 	}
 	if (movingUp) {
-		position.y -= moveSpeed;
+		position.y += moveSpeed;
 	}
 	if (movingDown) {
-		position.y += moveSpeed;
+		position.y -= moveSpeed;
 	}
 }
 

@@ -4,7 +4,7 @@
 Texture TextureFactory::loadFromFile(const std::string& name) {
 	std::string path("res/textures/" + name + ".png");
 
-	stbi_set_flip_vertically_on_load(true);
+	stbi_set_flip_vertically_on_load(false);
 
 	int width, height, num_channels;
 	unsigned char *data = stbi_load(path.c_str(), &width, &height, &num_channels, 0);
