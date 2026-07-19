@@ -37,12 +37,12 @@ void InputRelay::keyCallback(int key, int scanCode, int action, int mods) {
 	inputListener->keyCallback(key, scanCode, action, mods);
 }
 
-void InputRelay::clickCallback(float x, float y) {
+void InputRelay::clickCallback(int button, int action, int mods, float x, float y) {
 	if (inputListener == nullptr) {
 		return;
 	}
 
-	inputListener->clickCallback(x, y);
+	inputListener->clickCallback(button, action, mods, x, y);
 }
 
 void InputRelay::scrollCallback(double xOffset, double yOffset) {

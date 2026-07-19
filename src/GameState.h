@@ -18,9 +18,6 @@ class GameState: public InputListener {
 
 		virtual void loop() = 0;
 
-		void keyCallback(int key, int scanCode, int action, int mods) override;
-		void clickCallback(float x, float y) override;
-
 	protected:
 
 		void setGameState(GameStateEnum e);

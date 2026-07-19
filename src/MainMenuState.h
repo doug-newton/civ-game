@@ -15,7 +15,7 @@ class MainMenuState: public GameState {
 		MainMenuState(Game *game);
 		void loop() override;
 		void windowSizeCallback(float width, float height);
-		void clickCallback(float x, float y) override;
+		void clickCallback(int button, int action, int mods, float x, float y) override;
 
 	private:
 

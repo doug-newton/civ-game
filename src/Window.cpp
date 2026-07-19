@@ -131,16 +131,6 @@ void Window::keyCallback(int key, int scanCode, int action, int mods) {
 }
 
 void Window::mouseButtonCallback(int button, int action, int mods) {
-	//	only consider left mouse button clicks for now
-
-	if (button != GLFW_MOUSE_BUTTON_LEFT) {
-		return;
-	}
-
-	if (action != GLFW_PRESS) {
-		return;
-	}
-
 	double cursor_x = 0.0;
 	double cursor_y = 0.0;
 
@@ -149,7 +139,7 @@ void Window::mouseButtonCallback(int button, int action, int mods) {
 	float cursor_x_f = static_cast<float>(cursor_x);
 	float cursor_y_f = static_cast<float>(cursor_y);
 
-	InputRelay::clickCallback(cursor_x_f, cursor_y_f);
+	InputRelay::clickCallback(button, action, mods, cursor_x_f, cursor_y_f);
 }
 
 void Window::scrollCallback(double xOffset, double yOffset) {

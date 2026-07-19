@@ -62,7 +62,15 @@ void MainMenuState::windowSizeCallback(float width, float height) {
 	);
 }
 
-void MainMenuState::clickCallback(float x, float y) {
+void MainMenuState::clickCallback(int button, int action, int mods, float x, float y) {
+	if (button != GLFW_MOUSE_BUTTON_LEFT) {
+		return;
+	}
+
+	if (action != GLFW_PRESS) {
+		return;
+	}
+
 	Button *clickedButton = findClickedButton(x, y);
 
 	if (clickedButton != nullptr) {
