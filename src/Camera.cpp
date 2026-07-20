@@ -2,6 +2,7 @@
 
 Camera::Camera()
 	:
+		locked(false),
 		position(0.0f, 0.0f, 0.0f),
 		zoom(1.0f, 1.0f, 1.0f),
 		minZoomLevel(0.05f),
@@ -26,6 +27,8 @@ Camera::Camera()
 }
 
 void Camera::update() {
+	if (locked) return;
+
 	if (movingLeft) {
 		position.x += moveSpeed;
 	}
@@ -116,6 +119,8 @@ void Camera::scrollCallback(double xOffset, double yOffset) {
 }
 
 void Camera::cursorPosCallback(double x, double y) {
+	if (locked) return;
+
 	float xPos = static_cast<float>(x);
 	float yPos = static_cast<float>(y);
 
@@ -199,4 +204,8 @@ glm::mat4 Camera::createViewMatrix() {
 	view = glm::translate(view, position);
 	view = glm::scale(view, zoom);
 	return view;
+}
+
+void Camera::setLocked(bool value) {
+	locked = value;
 }

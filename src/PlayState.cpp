@@ -46,6 +46,8 @@ void PlayState::loop() {
 	dragBoxShader->setUniform("view", view);
 
 	villagerSelectionSystem.renderDragBox();
+
+	camera.setLocked(villagerSelectionSystem.isDragging());
 }
 
 void PlayState::windowSizeCallback(float width, float height) {
@@ -75,6 +77,8 @@ void PlayState::scrollCallback(double xOffset, double yOffset) {
 }
 
 void PlayState::cursorPosCallback(double x, double y) {
+	camera.cursorPosCallback(x, y);
+
 	float fx = static_cast<float>(x);
 	float fy = static_cast<float>(y);
 

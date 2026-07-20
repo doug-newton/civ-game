@@ -17,7 +17,11 @@ class Camera: public InputListener {
 		void cursorPosCallback(double x, double y) override;
 		glm::mat4 createViewMatrix();
 
+		void setLocked(bool value);
+
 	private:
+		bool locked;
+
 		glm::vec3 position;
 		glm::vec3 zoom;
 
