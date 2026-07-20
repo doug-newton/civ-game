@@ -10,7 +10,7 @@ Vao VaoFactory::createPrimitive(VaoPrimitive type) {
 	auto functionResult = functionLookup.find(type);
 
 	if (functionResult == functionLookup.end()) {
-		return Vao { 0, 0, {} };
+		return Vao { 0, 0, 0, {} };
 	}
 
 	return (*functionResult).second();
@@ -20,6 +20,8 @@ Vao VaoFactory::colorfulQuad() {
 	GLuint vaoID;
 	glGenVertexArrays(1, &vaoID);
 	glBindVertexArray(vaoID);
+
+	GLsizei num_components = 5;
 
 	GLfloat vertices[] = {
 		-0.5f, -0.5f, 1.0f, 0.0f, 0.0f,
@@ -55,6 +57,7 @@ Vao VaoFactory::colorfulQuad() {
 
 	Vao vao = {
 		vaoID,
+		static_cast<GLsizei>(sizeof(vertices)/sizeof(GLfloat))/num_components,
 		sizeof(elements)/sizeof(GLuint),
 		{vboID, eboID}
 	};
@@ -66,6 +69,8 @@ Vao VaoFactory::plainQuad() {
 	GLuint vaoID;
 	glGenVertexArrays(1, &vaoID);
 	glBindVertexArray(vaoID);
+
+	GLsizei num_components = 2;
 
 	GLfloat vertices[] = {
 		-0.5f, -0.5f,
@@ -96,8 +101,11 @@ Vao VaoFactory::plainQuad() {
 
 	glBindVertexArray(0);
 
+	GLsizei numVertices = static_cast<GLsizei>(sizeof(vertices)/sizeof(GLfloat))/num_components;
+
 	Vao vao = {
 		vaoID,
+		numVertices,
 		sizeof(elements)/sizeof(GLuint),
 		{vboID, eboID}
 	};
@@ -109,6 +117,8 @@ Vao VaoFactory::texturedQuad() {
 	GLuint vaoID;
 	glGenVertexArrays(1, &vaoID);
 	glBindVertexArray(vaoID);
+
+	GLsizei num_components = 4;
 
 	GLfloat vertices[] = {
 		-0.5f, -0.5f, 0.0f, 0.0f,
@@ -144,6 +154,7 @@ Vao VaoFactory::texturedQuad() {
 
 	Vao vao = {
 		vaoID,
+		static_cast<GLsizei>(sizeof(vertices)/sizeof(GLfloat))/num_components,
 		sizeof(elements)/sizeof(GLuint),
 		{vboID, eboID}
 	};

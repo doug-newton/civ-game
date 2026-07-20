@@ -24,19 +24,28 @@ PlayState::PlayState(Game *game)
 }
 
 void PlayState::loop() {
-	if (shader == nullptr) {
-		shader = ResourceProvider::getShaderManager().getShader("texture");
+	if (textureShader == nullptr) {
+		textureShader = ResourceProvider::getShaderManager().getShader("texture");
+	}
+	if (dragBoxShader == nullptr) {
+		dragBoxShader = ResourceProvider::getShaderManager().getShader("single-color");
 	}
 
 	camera.update();
 
-	shader->bind();
-	shader->setUniform("projection", projection);
-
 	glm::mat4 view = camera.createViewMatrix();
-	shader->setUniform("view", view);
+
+	textureShader->bind();
+	textureShader->setUniform("projection", projection);
+	textureShader->setUniform("view", view);
 
 	villagerRenderingSystem.renderVillagers(villagerPool.getVillagers());
+
+	dragBoxShader->bind();
+	dragBoxShader->setUniform("projection", projection);
+	dragBoxShader->setUniform("view", view);
+
+	villagerSelectionSystem.renderDragBox();
 }
 
 void PlayState::windowSizeCallback(float width, float height) {
@@ -66,22 +75,33 @@ void PlayState::scrollCallback(double xOffset, double yOffset) {
 }
 
 void PlayState::cursorPosCallback(double x, double y) {
-	camera.cursorPosCallback(x, y);
+	float fx = static_cast<float>(x);
+	float fy = static_cast<float>(y);
+
+	glm::vec2 world_click = getWorldPosition(fx, fy);
+
+	villagerSelectionSystem.onMouseMove(world_click.x, world_click.y);
 }
 
 void PlayState::clickCallback(int button, int action, int mods, float x, float y) {
-	/*
-	 * Convert the screen cursor position to NDC [-1, +1].
-	 * Then, reverse the transformation from world to screen
-	 * to get to the position in the world.
-	 */
-	glm::vec4 world_click(x, y, 0.0f, 1.0f);
-	world_click = windowProjection * world_click;
-	glm::mat4 worldToScreen = projection * camera.createViewMatrix();
-	world_click = glm::inverse(worldToScreen) * world_click;
+	glm::vec2 world_click = getWorldPosition(x, y);
 
 	villagerSelectionSystem.onClick(
 		villagerPool.getVillagers(),
 		button, action, mods, world_click.x, world_click.y
 	);
+}
+
+glm::vec2 PlayState::getWorldPosition(float screenX, float screenY) {
+	/*
+	 * Convert the screen cursor position to NDC [-1, +1].
+	 * Then, reverse the transformation from world to screen
+	 * to get to the position in the world.
+	 */
+	glm::vec4 world_click(screenX, screenY, 0.0f, 1.0f);
+	world_click = windowProjection * world_click;
+	glm::mat4 worldToScreen = projection * camera.createViewMatrix();
+	world_click = glm::inverse(worldToScreen) * world_click;
+
+	return glm::vec2(world_click);
 }

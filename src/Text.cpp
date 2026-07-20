@@ -158,6 +158,7 @@ Vao Text::createVao() {
 
 	return {
 		vaoID,
+		sizeof(vertices)/sizeof(GLfloat),
 		sizeof(elements)/sizeof(GLuint),
 		{vboID, eboID, instanceBufferID}
 	};

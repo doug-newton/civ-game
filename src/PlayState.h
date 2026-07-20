@@ -26,7 +26,10 @@ class PlayState : public GameState {
 
 	private:
 
-		std::shared_ptr<Shader> shader;
+		glm::vec2 getWorldPosition(float screenX, float screenY);
+
+		std::shared_ptr<Shader> textureShader;
+		std::shared_ptr<Shader> dragBoxShader;
 		glm::mat4 projection;
 		glm::mat4 windowProjection;
 		glm::mat4 model;

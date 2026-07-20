@@ -3,6 +3,7 @@
 Vao::Vao()
 	:
 		vaoID(0),
+		numVertices(0),
 		numElements(0),
 		numBuffers(0),
 		bufferIDs(nullptr)
@@ -11,11 +12,13 @@ Vao::Vao()
 
 Vao::Vao(
 		GLuint vaoID,
+		GLsizei numVertices,
 		GLsizei numElements,
 		std::initializer_list<GLuint> bufferIDs
 		)
 	:
 		vaoID(vaoID),
+		numVertices(numVertices),
 		numElements(numElements),
 		numBuffers(bufferIDs.size()),
 		bufferIDs(new GLuint[bufferIDs.size()])
@@ -30,11 +33,13 @@ Vao::Vao(
 Vao::Vao(Vao&& other) noexcept
 	:
 		vaoID(other.vaoID),
+		numVertices(other.numVertices),
 		numElements(other.numElements),
 		numBuffers(other.numBuffers),
 		bufferIDs(other.bufferIDs)
 {
 	other.vaoID = 0;
+	other.numVertices = 0;
 	other.numElements = 0;
 	other.numBuffers = 0;
 	other.bufferIDs = nullptr;
@@ -48,11 +53,13 @@ Vao& Vao::operator=(Vao&& other) {
 	delete[] bufferIDs;
 
 	vaoID = other.vaoID;
+	numVertices = other.numVertices;
 	numElements = other.numElements;
 	numBuffers = other.numBuffers;
 	bufferIDs = other.bufferIDs;
 
 	other.vaoID = 0;
+	other.numVertices = 0;
 	other.numElements = 0;
 	other.numBuffers = 0;
 	other.bufferIDs = nullptr;
@@ -77,6 +84,16 @@ void Vao::unbind() {
 void Vao::drawElements() {
 	bind();
 	glDrawElements(GL_TRIANGLES, numElements, GL_UNSIGNED_INT, (GLvoid*)(0));
+}
+
+void Vao::drawElementsLineLoop() {
+	bind();
+	glDrawElements(GL_LINE_LOOP, numElements, GL_UNSIGNED_INT, (GLvoid*)(0));
+}
+
+void Vao::drawArraysLineLoop() {
+	bind();
+	glDrawArrays(GL_LINE_LOOP, 0, numVertices);
 }
 
 void Vao::drawElementsInstanced(GLsizei numInstances) {

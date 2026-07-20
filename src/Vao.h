@@ -11,6 +11,7 @@ class Vao {
 
 		Vao(
 				GLuint vaoID,
+				GLsizei numVertices,
 				GLsizei numElements,
 				std::initializer_list<GLuint> bufferIDList);
 
@@ -26,11 +27,14 @@ class Vao {
 		void unbind();
 
 		void drawElements();
+		void drawElementsLineLoop();
+		void drawArraysLineLoop();
 		void drawElementsInstanced(GLsizei numInstances);
 
 	private:
 
 		GLuint vaoID;
+		GLsizei numVertices;
 		GLsizei numElements;
 		GLsizei numBuffers;
 		GLuint *bufferIDs;
