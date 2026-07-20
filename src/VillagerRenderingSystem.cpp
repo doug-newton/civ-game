@@ -4,14 +4,8 @@
 #include <glm/gtc/type_ptr.hpp>
 
 void VillagerRenderingSystem::renderVillagers(std::vector<Villager>& villagers) {
-	if (shader == nullptr) {
-		shader = ResourceProvider::getShaderManager().getShader("texture");
-	}
-	if (vao == nullptr) {
-		vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::TEXTURED_QUAD);
-	}
-	if (texture == nullptr) {
-		texture = ResourceProvider::getTextureManager().loadFromFile("villager");
+	if (!isInit) {
+		init();
 	}
 
 	for (Villager& villager: villagers) {
@@ -22,8 +16,26 @@ void VillagerRenderingSystem::renderVillagers(std::vector<Villager>& villagers) 
 
 		shader->bind();
 		shader->setUniform("model", model);
-		shader->setUniformTexture("textureUnit", texture->getID());
+
+		GLuint spriteID =
+			villager.selected * selectedSpriteID
+			+
+			!villager.selected * unselectedSpriteID;
+
+		shader->setUniformTexture("textureUnit", spriteID);
 
 		vao->drawElements();
 	}
+}
+
+void VillagerRenderingSystem::init() {
+	shader = ResourceProvider::getShaderManager().getShader("texture");
+	vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::TEXTURED_QUAD);
+	villagerSprite = ResourceProvider::getTextureManager().loadFromFile("villager");
+	selectedVillagerSprite = ResourceProvider::getTextureManager().loadFromFile("selected-villager");
+
+	unselectedSpriteID = villagerSprite->getID();
+	selectedSpriteID = selectedVillagerSprite->getID();
+
+	isInit = true;
 }

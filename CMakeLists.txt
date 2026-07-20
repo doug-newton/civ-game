@@ -104,6 +104,7 @@ target_sources(civ_game
 		src/VaoManager.cpp
 		src/VillagerPool.cpp
 		src/VillagerRenderingSystem.cpp
+		src/VillagerSelectionSystem.cpp
 		src/Window.cpp
 		src/files.cpp
 		src/main.cpp

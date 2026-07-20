@@ -7,8 +7,9 @@
 #include <glm/glm.hpp>
 #include "Camera.h"
 #include "Villager.h"
-#include "VillagerRenderingSystem.h"
 #include "VillagerPool.h"
+#include "VillagerRenderingSystem.h"
+#include "VillagerSelectionSystem.h"
 
 class PlayState : public GameState {
 
@@ -21,17 +22,20 @@ class PlayState : public GameState {
 		void keyCallback(int key, int scanCode, int action, int mods) override;
 		void scrollCallback(double xOffset, double yOffset) override;
 		void cursorPosCallback(double x, double y) override;
+		void clickCallback(int button, int action, int mods, float x, float y) override;
 
 	private:
 
 		std::shared_ptr<Shader> shader;
 		glm::mat4 projection;
+		glm::mat4 windowProjection;
 		glm::mat4 model;
 
 		Camera camera;
 
 		VillagerPool villagerPool;
 		VillagerRenderingSystem villagerRenderingSystem;
+		VillagerSelectionSystem villagerSelectionSystem;
 };
 
 #endif
