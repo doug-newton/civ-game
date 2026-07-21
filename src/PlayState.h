@@ -16,7 +16,7 @@ class PlayState : public GameState {
 	public:
 
 		PlayState(Game *game);
-		void loop() override;
+		void loop(float delta) override;
 
 		void windowSizeCallback(float width, float height) override;
 		void keyCallback(int key, int scanCode, int action, int mods) override;

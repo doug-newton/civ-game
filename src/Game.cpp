@@ -8,10 +8,11 @@
 
 Game::Game()
 	:
-		running(true),
 		window("GLFW Window", 640, 480),
 		gameStates(),
-		currentGameState(nullptr)
+		currentGameState(nullptr),
+		running(true),
+		oldTime(0.0f)
 {
 	gameStates[GameStateEnum::MAIN_MENU_STATE] = std::make_unique<MainMenuState>(this);
 	gameStates[GameStateEnum::PLAY_STATE] = std::make_unique<PlayState>(this);
@@ -24,10 +25,14 @@ Game::Game()
 
 void Game::run() {
 	while (!window.shouldClose() && running) {
+		float currentTime = static_cast<float>(glfwGetTime());
+		float delta = currentTime - oldTime;
+		oldTime = currentTime;
+
 		window.pollEvents();
 		window.clearBuffers();
 
-		currentGameState->loop();
+		currentGameState->loop(delta);
 
 		window.swapBuffers();
 	}

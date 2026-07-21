@@ -23,7 +23,7 @@ PlayState::PlayState(Game *game)
 	);
 }
 
-void PlayState::loop() {
+void PlayState::loop(float delta) {
 	if (textureShader == nullptr) {
 		textureShader = ResourceProvider::getShaderManager().getShader("texture");
 	}
@@ -31,7 +31,7 @@ void PlayState::loop() {
 		dragBoxShader = ResourceProvider::getShaderManager().getShader("single-color");
 	}
 
-	camera.update();
+	camera.update(delta);
 
 	glm::mat4 view = camera.createViewMatrix();
 

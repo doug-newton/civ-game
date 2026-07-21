@@ -16,7 +16,7 @@ class GameState: public InputListener {
 
 		GameState(Game *game);
 
-		virtual void loop() = 0;
+		virtual void loop(float delta) = 0;
 
 	protected:
 

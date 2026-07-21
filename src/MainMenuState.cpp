@@ -34,7 +34,7 @@ MainMenuState::MainMenuState(Game *game)
 	);
 }
 
-void MainMenuState::loop() {
+void MainMenuState::loop(float delta) {
 	if (buttonShader == nullptr) {
 		buttonShader = ResourceProvider::getShaderManager().getShader("single-color");
 	}

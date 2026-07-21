@@ -9,7 +9,7 @@ class Camera: public InputListener {
 	public:
 
 		Camera();
-		void update();
+		void update(float delta);
 
 		void windowSizeCallback(float width, float height) override;
 		void keyCallback(int key, int scanCode, int action, int mods) override;

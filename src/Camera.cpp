@@ -6,7 +6,7 @@ Camera::Camera()
 		position(0.0f, 0.0f, 0.0f),
 		zoom(1.0f, 1.0f, 1.0f),
 		minZoomLevel(0.05f),
-		moveSpeed(0.1f),
+		moveSpeed(100.0f),
 		zoomSpeed(0.1f),
 		gutterSize(50.0f),
 		movingLeft(false),
@@ -26,20 +26,20 @@ Camera::Camera()
 {
 }
 
-void Camera::update() {
+void Camera::update(float delta) {
 	if (locked) return;
 
 	if (movingLeft) {
-		position.x += moveSpeed;
+		position.x += moveSpeed * delta;
 	}
 	if (movingRight) {
-		position.x -= moveSpeed;
+		position.x -= moveSpeed * delta;
 	}
 	if (movingUp) {
-		position.y += moveSpeed;
+		position.y += moveSpeed * delta;
 	}
 	if (movingDown) {
-		position.y -= moveSpeed;
+		position.y -= moveSpeed * delta;
 	}
 }
 

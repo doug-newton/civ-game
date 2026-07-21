@@ -25,17 +25,17 @@ class Game {
 
 	private:
 
-		bool running;
-
 		Window window;
-
-		std::unordered_map<GameStateEnum, std::unique_ptr<GameState>> gameStates;
-
-		GameState *currentGameState;
 
 		ShaderManager shaderManager;
 		VaoManager vaoManager;
 		TextureManager textureManager;
+
+		std::unordered_map<GameStateEnum, std::unique_ptr<GameState>> gameStates;
+		GameState *currentGameState;
+
+		bool running;
+		float oldTime;
 
 };
 
