@@ -8,6 +8,7 @@
 #include "Camera.h"
 #include "Villager.h"
 #include "VillagerPool.h"
+#include "VillagerMovementSystem.h"
 #include "VillagerRenderingSystem.h"
 #include "VillagerSelectionSystem.h"
 
@@ -37,6 +38,8 @@ class PlayState : public GameState {
 		Camera camera;
 
 		VillagerPool villagerPool;
+
+		VillagerMovementSystem villagerMovementSystem;
 		VillagerRenderingSystem villagerRenderingSystem;
 		VillagerSelectionSystem villagerSelectionSystem;
 };

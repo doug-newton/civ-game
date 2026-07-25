@@ -14,6 +14,12 @@ VillagerPool::VillagerPool(int numVillagers)
 
 		villager.position.x = rx * villager.size.x;
 		villager.position.y = ry * villager.size.y;
+
+		int vx = rand() % 3 - 1;
+		int vy = rand() % 3 - 1;
+
+		villager.velocity.x = vx * 15.0f;
+		villager.velocity.y = vy * 15.0f;
 	}
 }
 

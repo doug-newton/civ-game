@@ -6,6 +6,7 @@
 struct Villager {
 	glm::vec3 position;
 	glm::vec3 size { 16.0f, 32.0f, 1.0f };
+	glm::vec3 velocity { 0.0f, 0.0f, 0.0f };
 	bool selected { false };
 };
 

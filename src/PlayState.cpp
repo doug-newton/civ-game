@@ -31,6 +31,8 @@ void PlayState::loop(float delta) {
 		dragBoxShader = ResourceProvider::getShaderManager().getShader("single-color");
 	}
 
+	villagerMovementSystem.updatePositions(villagerPool.getVillagers(), delta);
+
 	camera.update(delta);
 
 	glm::mat4 view = camera.createViewMatrix();
