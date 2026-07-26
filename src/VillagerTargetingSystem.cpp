@@ -16,6 +16,8 @@ void VillagerTargetingSystem::onClick(
 	for (Villager& villager: villagers) {
 		if (villager.selected) {
 			villager.moving = true;
+			villager.aimed = false;
+
 			villager.target.x = x;
 			villager.target.y = y;
 		}
