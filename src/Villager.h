@@ -8,6 +8,10 @@ struct Villager {
 	glm::vec3 size { 16.0f, 32.0f, 1.0f };
 	glm::vec3 velocity { 0.0f, 0.0f, 0.0f };
 	bool selected { false };
+
+	float speed { 32.0f };
+	bool moving { false };
+	glm::vec3 target { 0.0f, 0.0f, 0.0f };
 };
 
 #endif

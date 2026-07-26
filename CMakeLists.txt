@@ -106,6 +106,7 @@ target_sources(civ_game
 		src/VillagerPool.cpp
 		src/VillagerRenderingSystem.cpp
 		src/VillagerSelectionSystem.cpp
+		src/VillagerTargetingSystem.cpp
 		src/Window.cpp
 		src/files.cpp
 		src/main.cpp

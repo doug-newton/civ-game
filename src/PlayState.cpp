@@ -96,6 +96,11 @@ void PlayState::clickCallback(int button, int action, int mods, float x, float y
 		villagerPool.getVillagers(),
 		button, action, mods, world_click.x, world_click.y
 	);
+
+	villagerTargetingSystem.onClick(
+		villagerPool.getVillagers(),
+		button, action, mods, world_click.x, world_click.y
+	);
 }
 
 glm::vec2 PlayState::getWorldPosition(float screenX, float screenY) {

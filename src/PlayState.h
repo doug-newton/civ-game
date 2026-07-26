@@ -11,6 +11,7 @@
 #include "VillagerMovementSystem.h"
 #include "VillagerRenderingSystem.h"
 #include "VillagerSelectionSystem.h"
+#include "VillagerTargetingSystem.h"
 
 class PlayState : public GameState {
 
@@ -42,6 +43,7 @@ class PlayState : public GameState {
 		VillagerMovementSystem villagerMovementSystem;
 		VillagerRenderingSystem villagerRenderingSystem;
 		VillagerSelectionSystem villagerSelectionSystem;
+		VillagerTargetingSystem villagerTargetingSystem;
 };
 
 #endif
