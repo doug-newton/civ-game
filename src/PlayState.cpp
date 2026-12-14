@@ -8,7 +8,7 @@ PlayState::PlayState(Game *game)
 	:
 		GameState(game),
 		projection(1.0f),
-		villagerPool(10)
+		villagerPool(1)
 {
 	projection = glm::ortho(
 		-320.0f,  320.0f,
@@ -30,6 +30,9 @@ void PlayState::loop(float delta) {
 	if (dragBoxShader == nullptr) {
 		dragBoxShader = ResourceProvider::getShaderManager().getShader("single-color");
 	}
+	if (villagerShader == nullptr) {
+		villagerShader = ResourceProvider::getShaderManager().getShader("villager");
+	}
 
 	villagerMovementSystem.updatePositions(villagerPool.getVillagers(), delta);
 
@@ -41,7 +44,11 @@ void PlayState::loop(float delta) {
 	textureShader->setUniform("projection", projection);
 	textureShader->setUniform("view", view);
 
-	villagerRenderingSystem.renderVillagers(villagerPool.getVillagers());
+	villagerShader->bind();
+	villagerShader->setUniform("projection", projection);
+	villagerShader->setUniform("view", view);
+
+	villagerRenderingSystem.renderVillagers(villagerPool.getVillagers(), delta);
 
 	dragBoxShader->bind();
 	dragBoxShader->setUniform("projection", projection);

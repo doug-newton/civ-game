@@ -16,7 +16,7 @@ Game::Game()
 {
 	gameStates[GameStateEnum::MAIN_MENU_STATE] = std::make_unique<MainMenuState>(this);
 	gameStates[GameStateEnum::PLAY_STATE] = std::make_unique<PlayState>(this);
-	setGameState(GameStateEnum::MAIN_MENU_STATE);
+	setGameState(GameStateEnum::PLAY_STATE);
 
 	ResourceProvider::provideShaderManager(&shaderManager);
 	ResourceProvider::provideVaoManager(&vaoManager);

@@ -11,18 +11,34 @@
 
 class VillagerRenderingSystem {
 	public:
-		void renderVillagers(std::vector<Villager>& villagers);
+		void renderVillagers(std::vector<Villager>& villagers, float delta);
 
 	private:
 		void init();
 		bool isInit { false };
-		std::shared_ptr<Shader> shader;
-		std::shared_ptr<Texture> villagerSprite;
-		std::shared_ptr<Texture> selectedVillagerSprite;
-		std::shared_ptr<Vao> vao;
 
-		GLuint unselectedSpriteID { 0 };
-		GLuint selectedSpriteID { 0 };
+		std::shared_ptr<Shader> shader;
+		Vao spritesheetVao;
+		std::shared_ptr<Texture> spritesheet;
+
+		GLuint spritesheetID { 0 };
+
+		float frameTickRate { 0.1f };
+		float frameTick { 0.0f };
+		int frame { 0 };
+
+		Vao createSpritesheetVao();
+		GLuint instanceBufferID;
+};
+
+//	data for the instanced VBO
+
+struct VillagerInstanceData {
+	GLfloat x;
+	GLfloat y;
+	GLfloat w;
+	GLfloat h;
+	GLuint spriteIndex;
 };
 
 #endif

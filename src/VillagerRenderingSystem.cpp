@@ -3,39 +3,115 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-void VillagerRenderingSystem::renderVillagers(std::vector<Villager>& villagers) {
+void VillagerRenderingSystem::renderVillagers(std::vector<Villager>& villagers, float delta) {
 	if (!isInit) {
 		init();
 	}
 
-	for (Villager& villager: villagers) {
-
-		glm::mat4 model(1.0f);
-		model = glm::translate(model, villager.position);
-		model = glm::scale(model, villager.size);
-
-		shader->bind();
-		shader->setUniform("model", model);
-
-		GLuint spriteID =
-			villager.selected * selectedSpriteID
-			+
-			!villager.selected * unselectedSpriteID;
-
-		shader->setUniformTexture("textureUnit", spriteID);
-
-		vao->drawElements();
+	frameTick += delta;
+	while (frameTick >= frameTickRate) {
+		frameTick -= frameTickRate;
+		frame ++;
+		frame %= 8; // 8 frames per directed animation
 	}
+
+	std::vector<VillagerInstanceData> buffer;
+	buffer.reserve(villagers.size());
+
+	for (Villager& villager: villagers) {
+		GLuint sprite_index = villager.animation * 128 + villager.direction * 8 + frame;
+
+		buffer.push_back({
+			villager.position.x,
+			villager.position.y,
+			villager.size.x,
+			villager.size.y,
+			sprite_index
+		});
+	}
+
+	glBindBuffer(GL_ARRAY_BUFFER, instanceBufferID);
+	glBufferSubData(GL_ARRAY_BUFFER, 0, buffer.size() * sizeof(VillagerInstanceData), buffer.data());
+
+	shader->bind();
+	shader->setUniformTexture("textureUnit", spritesheet->getID());
+
+	spritesheetVao.bind();
+	spritesheetVao.drawElementsInstanced(buffer.size());
 }
 
 void VillagerRenderingSystem::init() {
-	shader = ResourceProvider::getShaderManager().getShader("texture");
-	vao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::TEXTURED_QUAD);
-	villagerSprite = ResourceProvider::getTextureManager().loadFromFile("villager");
-	selectedVillagerSprite = ResourceProvider::getTextureManager().loadFromFile("selected-villager");
+	shader = ResourceProvider::getShaderManager().getShader("villager");
+	glm::mat4 model(1.0f);
+	shader->setUniform("model", model);
 
-	unselectedSpriteID = villagerSprite->getID();
-	selectedSpriteID = selectedVillagerSprite->getID();
+	spritesheet = ResourceProvider::getTextureManager().loadFromFile("spritesheet");
+	spritesheetID = spritesheet->getID();
+
+	spritesheetVao = createSpritesheetVao();
 
 	isInit = true;
+}
+
+Vao VillagerRenderingSystem::createSpritesheetVao() {
+	GLuint vaoID;
+	glGenVertexArrays(1, &vaoID);
+	glBindVertexArray(vaoID);
+
+	GLfloat vertices[] = {
+		-0.5f, -0.5f, 0.0f, 0.0f,
+		 0.5f, -0.5f, 1.0f, 0.0f,
+		 0.5f,  0.5f, 1.0f, 1.0f,
+		-0.5f,  0.5f, 0.0f, 1.0f,
+	};
+
+	GLuint vboID;
+
+	glGenBuffers(1, &vboID);
+	glBindBuffer(GL_ARRAY_BUFFER, vboID);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+	//	positions
+	glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(GLfloat), (GLvoid*)0);
+	glEnableVertexAttribArray(0);
+
+	//	uv coords
+	glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(GLfloat), (GLvoid*)(2*sizeof(GLfloat)));
+	glEnableVertexAttribArray(1);
+
+	GLuint elements[] = {
+		0, 1, 2,
+		2, 3, 0
+	};
+
+	GLuint eboID;
+	glGenBuffers(1, &eboID);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, eboID);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(elements), elements, GL_STATIC_DRAW);
+
+	int maxVillagers = 500;
+
+	glGenBuffers(1, &instanceBufferID);
+	glBindBuffer(GL_ARRAY_BUFFER, instanceBufferID);
+	glBufferData(GL_ARRAY_BUFFER, maxVillagers * sizeof(VillagerInstanceData), nullptr, GL_STREAM_DRAW);
+
+	//	x, y, w, h
+	glVertexAttribPointer(2, 4, GL_FLOAT, GL_FALSE, sizeof(VillagerInstanceData), (GLvoid*)0);
+	glVertexAttribDivisor(2, 1);
+	glEnableVertexAttribArray(2);
+
+	//	sprite_index
+	//glVertexAttribPointer(3, 1, GL_UNSIGNED_INT, GL_FALSE, sizeof(VillagerInstanceData), (GLvoid*)(4*sizeof(GLfloat)));
+	glVertexAttribIPointer(3, 1, GL_UNSIGNED_INT, sizeof(VillagerInstanceData), (GLvoid*)(4*sizeof(GLfloat)));
+	glVertexAttribDivisor(3, 1);
+	glEnableVertexAttribArray(3);
+
+	glBindVertexArray(0);
+
+	return {
+		vaoID,
+		sizeof(vertices)/sizeof(GLfloat),
+		sizeof(elements)/sizeof(GLuint),
+		{vboID, eboID, instanceBufferID}
+	};
 }

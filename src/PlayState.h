@@ -32,6 +32,8 @@ class PlayState : public GameState {
 
 		std::shared_ptr<Shader> textureShader;
 		std::shared_ptr<Shader> dragBoxShader;
+		std::shared_ptr<Shader> villagerShader;
+
 		glm::mat4 projection;
 		glm::mat4 windowProjection;
 		glm::mat4 model;
