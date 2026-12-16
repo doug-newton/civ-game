@@ -2,6 +2,7 @@
 #define WINDOW_H
 
 #include "InputSource.h"
+#include "InputState.h"
 
 struct GLFWwindow;
 
@@ -35,6 +36,8 @@ class Window: public InputSource {
 		void cursorPosCallback(double x, double y);
 
 		GLFWwindow *window;
+
+		InputState input;
 
 };
 

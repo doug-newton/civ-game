@@ -21,7 +21,7 @@ class PlayState : public GameState {
 		void loop(float delta) override;
 
 		void windowSizeCallback(float width, float height) override;
-		void keyCallback(int key, int scanCode, int action, int mods) override;
+		void keyCallback(const InputState& input) override;
 		void scrollCallback(double xOffset, double yOffset) override;
 		void cursorPosCallback(double x, double y) override;
 		void clickCallback(int button, int action, int mods, float x, float y) override;

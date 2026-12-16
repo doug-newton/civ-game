@@ -52,15 +52,50 @@ void Window::onListenerChanged() {
 
 	float width_f = static_cast<float>(width);
 	float height_f = static_cast<float>(height);
-	InputRelay::windowSizeCallback(width_f, height_f);
+
+	//	InputRelay::windowSizeCallback(width_f, height_f);
 }
 
 bool Window::shouldClose() {
 	return glfwWindowShouldClose(window);
 }
 
+namespace {
+	struct KeyMapping {
+		Keyboard key;
+		int glfwKey;
+	};
+	constexpr KeyMapping keyMappings[] = {
+		{ Keyboard::ESCAPE, GLFW_KEY_ESCAPE },
+		{ Keyboard::W, GLFW_KEY_W },
+		{ Keyboard::A, GLFW_KEY_A },
+		{ Keyboard::S, GLFW_KEY_S },
+		{ Keyboard::D, GLFW_KEY_D },
+		{ Keyboard::LEFT, GLFW_KEY_LEFT },
+		{ Keyboard::RIGHT, GLFW_KEY_RIGHT },
+		{ Keyboard::UP, GLFW_KEY_UP },
+		{ Keyboard::DOWN, GLFW_KEY_DOWN }
+	};
+};
+
 void Window::pollEvents() {
 	glfwPollEvents();
+
+	std::bitset<std::size_t(Keyboard::COUNT)> keyboardState;
+
+	for (const KeyMapping& mapping: keyMappings) {
+		bool down = glfwGetKey(window, mapping.glfwKey) == GLFW_PRESS;
+		//	it's been pressed if not down before and down now
+		bool pressed = !input.keyDown[std::size_t(mapping.key)] && down;
+		//	it's been released if not down now and was down before
+		bool released = !down && input.keyDown[std::size_t(mapping.key)];
+
+		input.keyDown[std::size_t(mapping.key)] = down;
+		input.keyPressed[std::size_t(mapping.key)] = pressed;
+		input.keyReleased[std::size_t(mapping.key)] = released;
+	}
+
+	InputRelay::process(input);
 }
 
 void Window::clearBuffers() {
@@ -123,11 +158,13 @@ void Window::windowSizeCallback(int width, int height) {
 	glfwGetFramebufferSize(window, &frame_buffer_w, &frame_buffer_h);
 	glViewport(0, 0, frame_buffer_w, frame_buffer_h);
 
-	InputRelay::windowSizeCallback(width_f, height_f);
+	InputRelay::process(input);
+	//	InputRelay::windowSizeCallback(width_f, height_f);
 }
 
 void Window::keyCallback(int key, int scanCode, int action, int mods) {
-	InputRelay::keyCallback(key, scanCode, action, mods);
+	InputRelay::process(input);
+	//	InputRelay::keyCallback(key, scanCode, action, mods);
 }
 
 void Window::mouseButtonCallback(int button, int action, int mods) {
@@ -139,13 +176,16 @@ void Window::mouseButtonCallback(int button, int action, int mods) {
 	float cursor_x_f = static_cast<float>(cursor_x);
 	float cursor_y_f = static_cast<float>(cursor_y);
 
-	InputRelay::clickCallback(button, action, mods, cursor_x_f, cursor_y_f);
+	InputRelay::process(input);
+	//	InputRelay::clickCallback(button, action, mods, cursor_x_f, cursor_y_f);
 }
 
 void Window::scrollCallback(double xOffset, double yOffset) {
-	InputRelay::scrollCallback(xOffset, yOffset);
+	InputRelay::process(input);
+	//	InputRelay::scrollCallback(xOffset, yOffset);
 }
 
 void Window::cursorPosCallback(double x, double y) {
-	InputRelay::cursorPosCallback(x, y);
+	InputRelay::process(input);
+	//	InputRelay::cursorPosCallback(x, y);
 }

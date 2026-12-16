@@ -87,6 +87,7 @@ target_sources(civ_game
 		src/GameState.cpp
 		src/InputListener.cpp
 		src/InputRelay.cpp
+		src/InputState.cpp
 		src/LayoutRect.cpp
 		src/LayoutRectUser.cpp
 		src/MainMenuState.cpp

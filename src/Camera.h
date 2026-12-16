@@ -12,7 +12,7 @@ class Camera: public InputListener {
 		void update(float delta);
 
 		void windowSizeCallback(float width, float height) override;
-		void keyCallback(int key, int scanCode, int action, int mods) override;
+		void keyCallback(const InputState& input) override;
 		void scrollCallback(double xOffset, double yOffset) override;
 		void cursorPosCallback(double x, double y) override;
 		glm::mat4 createViewMatrix();

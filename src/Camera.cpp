@@ -48,58 +48,50 @@ void Camera::windowSizeCallback(float width, float height) {
 	windowHeight = height;
 }
 
-void Camera::keyCallback(int key, int scanCode, int action, int mods) {
-	if (action == GLFW_PRESS) {
-		switch (key) {
-			case GLFW_KEY_LEFT:
-			case GLFW_KEY_A:
-				leftPressed = movingLeft = true;
-				movingRight = false;
-				break;
-			case GLFW_KEY_RIGHT:
-			case GLFW_KEY_D:
-				rightPressed = movingRight = true;
-				movingLeft = false;
-				break;
-			case GLFW_KEY_UP:
-			case GLFW_KEY_W:
-				upPressed = movingUp = true;
-				movingDown = false;
-				break;
-			case GLFW_KEY_DOWN:
-			case GLFW_KEY_S:
-				downPressed = movingDown = true;
-				movingUp = false;
-				break;
-			default:
-				break;
-		}
+void Camera::keyCallback(const InputState& input) {
+
+	//	KEY PRESSED
+
+	if (input.keyWasPressed(Keyboard::W) || input.keyWasPressed(Keyboard::UP)) {
+		upPressed = movingUp = true;
+		movingDown = false;
 	}
-	else if (action == GLFW_RELEASE) {
-		switch (key) {
-			case GLFW_KEY_LEFT:
-			case GLFW_KEY_A:
-				leftPressed = movingLeft = false;
-				movingRight = rightPressed;
-				break;
-			case GLFW_KEY_RIGHT:
-			case GLFW_KEY_D:
-				rightPressed = movingRight = false;
-				movingLeft = leftPressed;
-				break;
-			case GLFW_KEY_UP:
-			case GLFW_KEY_W:
-				upPressed = movingUp = false;
-				movingDown = downPressed;
-				break;
-			case GLFW_KEY_DOWN:
-			case GLFW_KEY_S:
-				downPressed = movingDown = false;
-				movingUp = upPressed;
-				break;
-			default:
-				break;
-		}
+
+	if (input.keyWasPressed(Keyboard::A) || input.keyWasPressed(Keyboard::LEFT)) {
+		leftPressed = movingLeft = true;
+		movingRight = false;
+	}
+
+	if (input.keyWasPressed(Keyboard::S) || input.keyWasPressed(Keyboard::DOWN)) {
+		downPressed = movingDown = true;
+		movingUp = false;
+	}
+
+	if (input.keyWasPressed(Keyboard::D) || input.keyWasPressed(Keyboard::RIGHT)) {
+		rightPressed = movingRight = true;
+		movingLeft = false;
+	}
+
+	//	KEY RELEASED
+
+	if (input.keyWasReleased(Keyboard::W) || input.keyWasReleased(Keyboard::UP)) {
+		upPressed = movingUp = false;
+		movingDown = downPressed;
+	}
+
+	if (input.keyWasReleased(Keyboard::A) || input.keyWasReleased(Keyboard::LEFT)) {
+		leftPressed = movingLeft = false;
+		movingRight = rightPressed;
+	}
+
+	if (input.keyWasReleased(Keyboard::S) || input.keyWasReleased(Keyboard::DOWN)) {
+		downPressed = movingDown = false;
+		movingUp = upPressed;
+	}
+
+	if (input.keyWasReleased(Keyboard::D) || input.keyWasReleased(Keyboard::RIGHT)) {
+		rightPressed = movingRight = false;
+		movingLeft = leftPressed;
 	}
 }
 

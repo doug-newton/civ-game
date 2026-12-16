@@ -73,12 +73,12 @@ void PlayState::windowSizeCallback(float width, float height) {
 	camera.windowSizeCallback(width, height);
 }
 
-void PlayState::keyCallback(int key, int scanCode, int action, int mods) {
-	if (key == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
+void PlayState::keyCallback(const InputState& input) {
+	if (input.keyWasPressed(Keyboard::ESCAPE)) {
 		setGameState(GameStateEnum::MAIN_MENU_STATE);
 	}
 
-	camera.keyCallback(key, scanCode, action, mods);
+	camera.keyCallback(input);
 }
 
 void PlayState::scrollCallback(double xOffset, double yOffset) {

@@ -7,9 +7,13 @@ InputListener::~InputListener() {
 	}
 }
 
+void InputListener::process(const InputState& input) {
+	keyCallback(input);
+}
+
 void InputListener::windowSizeCallback(float width, float heigth) { }
 
-void InputListener::keyCallback(int key, int scanCode, int action, int mods) { }
+void InputListener::keyCallback(const InputState& input) { }
 
 void InputListener::clickCallback(int button, int action, int mods, float x, float y) { }
 
