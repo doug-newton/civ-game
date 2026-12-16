@@ -85,13 +85,10 @@ void PlayState::scrollCallback(double xOffset, double yOffset) {
 	camera.scrollCallback(xOffset, yOffset);
 }
 
-void PlayState::cursorPosCallback(double x, double y) {
+void PlayState::cursorPosCallback(float x, float y) {
 	camera.cursorPosCallback(x, y);
 
-	float fx = static_cast<float>(x);
-	float fy = static_cast<float>(y);
-
-	glm::vec2 world_click = getWorldPosition(fx, fy);
+	glm::vec2 world_click = getWorldPosition(x, y);
 
 	villagerSelectionSystem.onMouseMove(world_click.x, world_click.y);
 }

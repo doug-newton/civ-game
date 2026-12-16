@@ -110,11 +110,8 @@ void Camera::scrollCallback(double xOffset, double yOffset) {
 	}
 }
 
-void Camera::cursorPosCallback(double x, double y) {
+void Camera::cursorPosCallback(float x, float y) {
 	if (locked) return;
-
-	float xPos = static_cast<float>(x);
-	float yPos = static_cast<float>(y);
 
 	float leftGutter = gutterSize;
 	float rightGutter = windowWidth - gutterSize;
@@ -127,7 +124,7 @@ void Camera::cursorPosCallback(double x, double y) {
 	//	check left gutter
 
 	//	in bounds of the gutter
-	if (xPos < leftGutter) {
+	if (x < leftGutter) {
 
 		/*
 		 * Only process during entry of the gutter (by checking if
@@ -153,7 +150,7 @@ void Camera::cursorPosCallback(double x, double y) {
 
 	//	check right gutter
 
-	if (xPos > rightGutter) {
+	if (x > rightGutter) {
 		if (!inRightGutter && !movingLeftOrRight) {
 			inRightGutter = true;
 			movingRight = true;
@@ -166,7 +163,7 @@ void Camera::cursorPosCallback(double x, double y) {
 
 	//	check top gutter
 
-	if (yPos < topGutter) {
+	if (y < topGutter) {
 		if (!inTopGutter && !movingUpOrDown) {
 			inTopGutter = true;
 			movingUp = true;
@@ -179,7 +176,7 @@ void Camera::cursorPosCallback(double x, double y) {
 
 	//	check bottom gutter
 
-	if (yPos > bottomGutter) {
+	if (y > bottomGutter) {
 		if (!inBottomGutter && !movingUpOrDown) {
 			inBottomGutter = true;
 			movingDown = true;

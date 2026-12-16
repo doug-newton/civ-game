@@ -19,4 +19,4 @@ void InputListener::clickCallback(int button, int action, int mods, float x, flo
 
 void InputListener::scrollCallback(double xOffset, double yOffset) { }
 
-void InputListener::cursorPosCallback(double x, double y) { }
+void InputListener::cursorPosCallback(float x, float y) { }

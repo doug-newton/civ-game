@@ -23,7 +23,7 @@ class PlayState : public GameState {
 		void windowSizeCallback(float width, float height) override;
 		void keyCallback(const InputState& input) override;
 		void scrollCallback(double xOffset, double yOffset) override;
-		void cursorPosCallback(double x, double y) override;
+		void cursorPosCallback(float x, float y) override;
 		void clickCallback(int button, int action, int mods, float x, float y) override;
 
 	private:

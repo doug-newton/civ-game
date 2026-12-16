@@ -14,7 +14,7 @@ class InputListener {
 		virtual void keyCallback(const InputState& input);
 		virtual void clickCallback(int button, int action, int mods, float x, float y);
 		virtual void scrollCallback(double xOffset, double yOffset);
-		virtual void cursorPosCallback(double x, double y);
+		virtual void cursorPosCallback(float x, float y);
 };
 
 #endif
