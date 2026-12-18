@@ -10,11 +10,11 @@ class InputListener {
 		void process(const InputState& input);
 
 	protected:
-		virtual void windowSizeCallback(float width, float height);
+		virtual void windowSizeCallback(const InputState& input);
 		virtual void keyCallback(const InputState& input);
-		virtual void clickCallback(int button, int action, int mods, float x, float y);
-		virtual void scrollCallback(double xOffset, double yOffset);
-		virtual void cursorPosCallback(float x, float y);
+		virtual void clickCallback(const InputState& input);
+		virtual void scrollCallback(const InputState& input);
+		virtual void cursorPosCallback(const InputState& input);
 };
 
 #endif

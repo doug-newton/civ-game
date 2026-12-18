@@ -54,7 +54,16 @@ void MainMenuState::loop(float delta) {
 	}
 }
 
-void MainMenuState::windowSizeCallback(float width, float height) {
+void MainMenuState::windowSizeCallback(const InputState& input) {
+	if (!input.windowWasResized()) {
+		return;
+	}
+
+	Vec2 windowSize = input.getWindowSize();
+
+	float width = windowSize.x;
+	float height = windowSize.y;
+
 	projection = glm::ortho(
 		 0.0f, width,
 		 height, 0.0f,
@@ -62,16 +71,14 @@ void MainMenuState::windowSizeCallback(float width, float height) {
 	);
 }
 
-void MainMenuState::clickCallback(int button, int action, int mods, float x, float y) {
-	if (button != GLFW_MOUSE_BUTTON_LEFT) {
+void MainMenuState::clickCallback(const InputState& input) {
+	if (!input.mouseWasPressed(Mouse::LEFT)) {
 		return;
 	}
 
-	if (action != GLFW_PRESS) {
-		return;
-	}
+	Vec2 mousePos = input.getMousePosition();
 
-	Button *clickedButton = findClickedButton(x, y);
+	Button *clickedButton = findClickedButton(mousePos.x, mousePos.y);
 
 	if (clickedButton != nullptr) {
 		clickedButton->onClick();

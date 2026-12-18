@@ -7,22 +7,19 @@
 
 void VillagerSelectionSystem::onClick(
 		std::vector<Villager>& villagers,
-		int button,
-		int action,
-		int mods,
-		float x,
-		float y
+		const InputState& input,
+		glm::vec2 world_pos
 ) {
-	if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_PRESS) {
+	if (input.mouseWasPressed(Mouse::LEFT)) {
 		leftButtonDown = true;
-		dragStartPos.x = dragEndPos.x = x;
-		dragStartPos.y = dragEndPos.y = y;
+		dragStartPos.x = dragEndPos.x = world_pos.x;
+		dragStartPos.y = dragEndPos.y = world_pos.y;
 	}
 
-	if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_RELEASE) {
+	if (input.mouseWasReleased(Mouse::LEFT)) {
 
-		bool shiftClick = (mods & GLFW_MOD_SHIFT) == GLFW_MOD_SHIFT;
-		bool ctrlClick = (mods & GLFW_MOD_CONTROL) == GLFW_MOD_CONTROL;
+		bool shiftClick = input.keyIsDown(Keyboard::SHIFT);
+		bool ctrlClick = input.keyIsDown(Keyboard::CTRL);
 
 		if (dragging) {
 			float left;
@@ -71,10 +68,10 @@ void VillagerSelectionSystem::onClick(
 				//	if mods, then leave it unchanged (true && selected = selected)
 				villager.selected = (shiftClick || ctrlClick) && villager.selected;
 
-				if (x < left) continue;
-				if (x > right) continue;
-				if (y < top) continue;
-				if (y > bottom) continue;
+				if (world_pos.x < left) continue;
+				if (world_pos.x > right) continue;
+				if (world_pos.y < top) continue;
+				if (world_pos.y > bottom) continue;
 
 				//	if shift or no mods, then select
 				//	if ctrl, then deselect
@@ -86,13 +83,13 @@ void VillagerSelectionSystem::onClick(
 	}
 }
 
-void VillagerSelectionSystem::onMouseMove(float x, float y) {
+void VillagerSelectionSystem::onMouseMove(glm::vec2 world_pos) {
 	if (!leftButtonDown) {
 		return;
 	}
 
-	dragEndPos.x = x;
-	dragEndPos.y = y;
+	dragEndPos.x = world_pos.x;
+	dragEndPos.y = world_pos.y;
 
 	float drag_min = 3.0f;
 

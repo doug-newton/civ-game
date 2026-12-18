@@ -59,7 +59,15 @@ void PlayState::loop(float delta) {
 	camera.setLocked(villagerSelectionSystem.isDragging());
 }
 
-void PlayState::windowSizeCallback(float width, float height) {
+void PlayState::windowSizeCallback(const InputState& input) {
+	if (!input.windowWasResized()) {
+		return;
+	}
+
+	Vec2 windowSize = input.getWindowSize();
+	float width = windowSize.x;
+	float height = windowSize.y;
+
 	projection = glm::ortho(
 		-width/2,   width/2,
 		 height/2, -height/2,
@@ -70,7 +78,8 @@ void PlayState::windowSizeCallback(float width, float height) {
 		 height, 0.0f,
 		-1.0f, 1.0f
 	);
-	camera.windowSizeCallback(width, height);
+
+	camera.windowSizeCallback(input);
 }
 
 void PlayState::keyCallback(const InputState& input) {
@@ -81,29 +90,31 @@ void PlayState::keyCallback(const InputState& input) {
 	camera.keyCallback(input);
 }
 
-void PlayState::scrollCallback(double xOffset, double yOffset) {
-	camera.scrollCallback(xOffset, yOffset);
+void PlayState::scrollCallback(const InputState& input) {
+	camera.scrollCallback(input);
 }
 
-void PlayState::cursorPosCallback(float x, float y) {
-	camera.cursorPosCallback(x, y);
+void PlayState::cursorPosCallback(const InputState& input) {
+	camera.cursorPosCallback(input);
 
-	glm::vec2 world_click = getWorldPosition(x, y);
-
-	villagerSelectionSystem.onMouseMove(world_click.x, world_click.y);
+	if (input.mouseWasMoved()) {
+		Vec2 screenPos = input.getMousePosition();
+		glm::vec2 world_pos = getWorldPosition(screenPos.x, screenPos.y);
+		villagerSelectionSystem.onMouseMove(world_pos);
+	}
 }
 
-void PlayState::clickCallback(int button, int action, int mods, float x, float y) {
-	glm::vec2 world_click = getWorldPosition(x, y);
+void PlayState::clickCallback(const InputState& input) {
+	Vec2 mousePos = input.getMousePosition();
+
+	glm::vec2 world_pos = getWorldPosition(mousePos.x, mousePos.y);
 
 	villagerSelectionSystem.onClick(
-		villagerPool.getVillagers(),
-		button, action, mods, world_click.x, world_click.y
+		villagerPool.getVillagers(), input, world_pos
 	);
 
 	villagerTargetingSystem.onClick(
-		villagerPool.getVillagers(),
-		button, action, mods, world_click.x, world_click.y
+		villagerPool.getVillagers(), input, world_pos
 	);
 }
 
@@ -113,10 +124,10 @@ glm::vec2 PlayState::getWorldPosition(float screenX, float screenY) {
 	 * Then, reverse the transformation from world to screen
 	 * to get to the position in the world.
 	 */
-	glm::vec4 world_click(screenX, screenY, 0.0f, 1.0f);
-	world_click = windowProjection * world_click;
+	glm::vec4 world_pos(screenX, screenY, 0.0f, 1.0f);
+	world_pos = windowProjection * world_pos;
 	glm::mat4 worldToScreen = projection * camera.createViewMatrix();
-	world_click = glm::inverse(worldToScreen) * world_click;
+	world_pos = glm::inverse(worldToScreen) * world_pos;
 
-	return glm::vec2(world_click);
+	return glm::vec2(world_pos);
 }

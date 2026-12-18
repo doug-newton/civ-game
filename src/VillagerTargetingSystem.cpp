@@ -3,13 +3,10 @@
 
 void VillagerTargetingSystem::onClick(
 		std::vector<Villager>& villagers,
-		int button,
-		int action,
-		int mods,
-		float x,
-		float y
+		const InputState& input,
+		glm::vec2 world_pos
 ) {
-	if (button != GLFW_MOUSE_BUTTON_RIGHT || action != GLFW_RELEASE) {
+	if (!input.mouseWasReleased(Mouse::RIGHT)) {
 		return;
 	}
 
@@ -36,7 +33,7 @@ void VillagerTargetingSystem::onClick(
 			villager.moving = true;
 			villager.aimed = false;
 
-			villager.target = villager.position - average_start_pos + glm::vec3(x, y, 0.0f);
+			villager.target = villager.position - average_start_pos + glm::vec3(world_pos.x, world_pos.y, 0.0f);
 		}
 
 	}

@@ -8,15 +8,19 @@ InputListener::~InputListener() {
 }
 
 void InputListener::process(const InputState& input) {
+	windowSizeCallback(input);
 	keyCallback(input);
+	clickCallback(input);
+	scrollCallback(input);
+	cursorPosCallback(input);
 }
 
-void InputListener::windowSizeCallback(float width, float heigth) { }
+void InputListener::windowSizeCallback(const InputState& input) { }
 
 void InputListener::keyCallback(const InputState& input) { }
 
-void InputListener::clickCallback(int button, int action, int mods, float x, float y) { }
+void InputListener::clickCallback(const InputState& input) { }
 
-void InputListener::scrollCallback(double xOffset, double yOffset) { }
+void InputListener::scrollCallback(const InputState& input) { }
 
-void InputListener::cursorPosCallback(float x, float y) { }
+void InputListener::cursorPosCallback(const InputState& input) { }

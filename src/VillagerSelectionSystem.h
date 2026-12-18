@@ -6,19 +6,17 @@
 #include "Vao.h"
 #include "Shader.h"
 #include <memory>
+#include "InputState.h"
 
 class VillagerSelectionSystem {
 	public:
 		void onClick(
 			std::vector<Villager>& villagers,
-			int button,
-			int action,
-			int mods,
-			float x,
-			float y
+			const InputState& input,
+			glm::vec2 world_pos
 		);
 
-		void onMouseMove(float x, float y);
+		void onMouseMove(glm::vec2 world_pos);
 
 		void renderDragBox();
 

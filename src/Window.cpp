@@ -30,14 +30,17 @@ Window::Window(const char *title, int width, int height)
 	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	glfwSetInputMode(window, GLFW_STICKY_KEYS, GLFW_TRUE);
 
 	glfwSetWindowUserPointer(window, this);
 
 	glfwSetWindowSizeCallback(window, Window::staticWindowSizeCallback);
-	glfwSetKeyCallback(window, Window::staticKeyCallback);
 	glfwSetMouseButtonCallback(window, Window::staticMouseButtonCallback);
 	glfwSetScrollCallback(window, Window::staticScrollCallback);
 	glfwSetCursorPosCallback(window, Window::staticCursorPosCallback);
+
+	input.windowSize = { static_cast<float>(width), static_cast<float>(height) };
+	input.windowResized = true;
 
 	InputRelay::registerSource(this);
 }
@@ -50,10 +53,8 @@ void Window::onListenerChanged() {
 	int width, height;
 	glfwGetWindowSize(window, &width, &height);
 
-	float width_f = static_cast<float>(width);
-	float height_f = static_cast<float>(height);
-
-	//	InputRelay::windowSizeCallback(width_f, height_f);
+	input.windowSize = { static_cast<float>(width), static_cast<float>(height) };
+	input.windowResized = true;
 }
 
 bool Window::shouldClose() {
@@ -66,7 +67,6 @@ namespace {
 		int glfwKey;
 	};
 	constexpr KeyMapping keyMappings[] = {
-		{ Keyboard::ESCAPE, GLFW_KEY_ESCAPE },
 		{ Keyboard::W, GLFW_KEY_W },
 		{ Keyboard::A, GLFW_KEY_A },
 		{ Keyboard::S, GLFW_KEY_S },
@@ -74,7 +74,19 @@ namespace {
 		{ Keyboard::LEFT, GLFW_KEY_LEFT },
 		{ Keyboard::RIGHT, GLFW_KEY_RIGHT },
 		{ Keyboard::UP, GLFW_KEY_UP },
-		{ Keyboard::DOWN, GLFW_KEY_DOWN }
+		{ Keyboard::DOWN, GLFW_KEY_DOWN },
+		{ Keyboard::ESCAPE, GLFW_KEY_ESCAPE },
+		{ Keyboard::CTRL, GLFW_KEY_LEFT_CONTROL },
+		{ Keyboard::SHIFT, GLFW_KEY_LEFT_SHIFT }
+	};
+	struct MouseMapping {
+		Mouse button;
+		int glfwButton;
+	};
+	constexpr MouseMapping mouseMappings[] = {
+		{ Mouse::LEFT, GLFW_MOUSE_BUTTON_LEFT },
+		{ Mouse::RIGHT, GLFW_MOUSE_BUTTON_RIGHT },
+		{ Mouse::MIDDLE, GLFW_MOUSE_BUTTON_MIDDLE },
 	};
 };
 
@@ -96,6 +108,8 @@ void Window::pollEvents() {
 	}
 
 	InputRelay::process(input);
+
+	input.resetChanges();
 }
 
 void Window::clearBuffers() {
@@ -115,14 +129,6 @@ void Window::staticWindowSizeCallback(GLFWwindow *window, int width, int height)
 
 	if (windowInstance != nullptr) {
 		windowInstance->windowSizeCallback(width, height);
-	}
-}
-
-void Window::staticKeyCallback(GLFWwindow *window, int key, int scanCode, int action, int mods) {
-	Window *windowInstance = static_cast<Window*>(glfwGetWindowUserPointer(window));
-
-	if (windowInstance != nullptr) {
-		windowInstance->keyCallback(key, scanCode, action, mods);
 	}
 }
 
@@ -151,41 +157,36 @@ void Window::staticCursorPosCallback(GLFWwindow *window, double x, double y) {
 }
 
 void Window::windowSizeCallback(int width, int height) {
-	float width_f = static_cast<float>(width);
-	float height_f = static_cast<float>(height);
+	input.windowSize = { static_cast<float>(width), static_cast<float>(height) };
+	input.windowResized = true;
 
 	int frame_buffer_w, frame_buffer_h;
 	glfwGetFramebufferSize(window, &frame_buffer_w, &frame_buffer_h);
 	glViewport(0, 0, frame_buffer_w, frame_buffer_h);
-
-	InputRelay::process(input);
-	//	InputRelay::windowSizeCallback(width_f, height_f);
-}
-
-void Window::keyCallback(int key, int scanCode, int action, int mods) {
-	InputRelay::process(input);
-	//	InputRelay::keyCallback(key, scanCode, action, mods);
 }
 
 void Window::mouseButtonCallback(int button, int action, int mods) {
-	double cursor_x = 0.0;
-	double cursor_y = 0.0;
+	bool down = action == GLFW_PRESS;
 
-	glfwGetCursorPos(window, &cursor_x, &cursor_y);
-
-	float cursor_x_f = static_cast<float>(cursor_x);
-	float cursor_y_f = static_cast<float>(cursor_y);
-
-	InputRelay::process(input);
-	//	InputRelay::clickCallback(button, action, mods, cursor_x_f, cursor_y_f);
+	for (const MouseMapping& mapping: mouseMappings) {
+		if (button == mapping.glfwButton) {
+			std::size_t key = std::size_t(mapping.button);
+			input.mouseDown[key] = down;
+			input.mousePressed[key] = down;
+			input.mouseReleased[key] = !down;
+			break;
+		}
+	}
 }
 
 void Window::scrollCallback(double xOffset, double yOffset) {
-	InputRelay::process(input);
-	//	InputRelay::scrollCallback(xOffset, yOffset);
+	input.scrollAmount = { xOffset, yOffset };
+	input.scrolled = true;
 }
 
 void Window::cursorPosCallback(double x, double y) {
-	InputRelay::process(input);
-	//	InputRelay::cursorPosCallback(x, y);
+	Vec2 newPos(static_cast<float>(x), static_cast<float>(y));
+	input.mouseMoved = true;
+	input.mouseDelta = newPos - input.mousePosition;
+	input.mousePosition = newPos;
 }

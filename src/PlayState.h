@@ -20,11 +20,11 @@ class PlayState : public GameState {
 		PlayState(Game *game);
 		void loop(float delta) override;
 
-		void windowSizeCallback(float width, float height) override;
+		void windowSizeCallback(const InputState& input) override;
 		void keyCallback(const InputState& input) override;
-		void scrollCallback(double xOffset, double yOffset) override;
-		void cursorPosCallback(float x, float y) override;
-		void clickCallback(int button, int action, int mods, float x, float y) override;
+		void scrollCallback(const InputState& input) override;
+		void cursorPosCallback(const InputState& input) override;
+		void clickCallback(const InputState& input) override;
 
 	private:
 

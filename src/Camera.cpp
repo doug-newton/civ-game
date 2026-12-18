@@ -43,9 +43,15 @@ void Camera::update(float delta) {
 	}
 }
 
-void Camera::windowSizeCallback(float width, float height) {
-	windowWidth = width;
-	windowHeight = height;
+void Camera::windowSizeCallback(const InputState& input) {
+	if (!input.windowWasResized()) {
+		return;
+	}
+
+	Vec2 windowSize = input.getWindowSize();
+
+	windowWidth = windowSize.x;
+	windowHeight = windowSize.y;
 }
 
 void Camera::keyCallback(const InputState& input) {
@@ -95,8 +101,14 @@ void Camera::keyCallback(const InputState& input) {
 	}
 }
 
-void Camera::scrollCallback(double xOffset, double yOffset) {
-	if (yOffset < 0.0) {
+void Camera::scrollCallback(const InputState& input) {
+	if (!input.hasScrolled()) {
+		return;
+	}
+
+	Vec2D scroll = input.getScrollAmount();
+
+	if (scroll.y < 0.0) {
 		zoom.x -= zoomSpeed;
 		zoom.y -= zoomSpeed;
 		if (zoom.x < minZoomLevel) {
@@ -104,14 +116,19 @@ void Camera::scrollCallback(double xOffset, double yOffset) {
 			zoom.y = minZoomLevel;
 		}
 	}
-	else if (yOffset > 0.0) {
+	else if (scroll.y > 0.0) {
 		zoom.x += zoomSpeed;
 		zoom.y += zoomSpeed;
 	}
 }
 
-void Camera::cursorPosCallback(float x, float y) {
+void Camera::cursorPosCallback(const InputState& input) {
+	if (!input.mouseWasMoved()) return;
 	if (locked) return;
+
+	const Vec2& mousePos = input.getMousePosition();
+	float x = mousePos.x;
+	float y = mousePos.y;
 
 	float leftGutter = gutterSize;
 	float rightGutter = windowWidth - gutterSize;

@@ -3,17 +3,15 @@
 
 #include "Villager.h"
 #include <vector>
+#include "InputState.h"
 
 class VillagerTargetingSystem {
 
 	public:
 		void onClick(
 			std::vector<Villager>& villagers,
-			int button,
-			int action,
-			int mods,
-			float x,
-			float y
+			const InputState& input,
+			glm::vec2 world_pos
 		);
 
 };
