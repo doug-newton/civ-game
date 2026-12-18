@@ -17,7 +17,7 @@ class GameState {
 		GameState(Game *game);
 
 		virtual void update(float delta, const InputState& input) = 0;
-		virtual void updateWindowSize(Vec2 windowSize) = 0;
+		virtual void updateWindowSize(glm::vec2 windowSize) = 0;
 
 	protected:
 

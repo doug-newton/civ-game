@@ -6,9 +6,6 @@
 #include <cstddef>
 #include <glm/vec2.hpp>
 
-using Vec2 = glm::vec2;
-using Vec2D = glm::dvec2;
-
 enum class Mouse: std::uint8_t {
 	LEFT, RIGHT, MIDDLE,
 	COUNT
@@ -38,20 +35,20 @@ struct InputState {
 
 	//	MOUSE POSITION
 
-	Vec2 mousePosition { 0.0f, 0.0f };
+	glm::vec2 mousePosition { 0.0f, 0.0f };
 	bool mouseMoved { false };
-	Vec2 mouseDelta { 0.0f, 0.0f };
+	glm::vec2 mouseDelta { 0.0f, 0.0f };
 
-	const Vec2& getMousePosition() const;
+	const glm::vec2& getMousePosition() const;
 	bool mouseWasMoved() const;
 
 	//	SCROLLING
 
 	bool scrolled { false };
-	Vec2D scrollAmount { 0.0, 0.0 };
+	glm::dvec2 scrollAmount { 0.0, 0.0 };
 
 	bool hasScrolled() const;
-	const Vec2D& getScrollAmount() const;
+	const glm::dvec2& getScrollAmount() const;
 
 	//	KEYBOARD
 
@@ -67,10 +64,10 @@ struct InputState {
 
 	//	WINDOW SIZE
 
-	Vec2 windowSize { 0.0f, 0.0f };
+	glm::vec2 windowSize { 0.0f, 0.0f };
 	bool windowResized { false };
 
-	const Vec2& getWindowSize() const;
+	const glm::vec2& getWindowSize() const;
 	const bool windowWasResized() const;
 
 	//	ALL

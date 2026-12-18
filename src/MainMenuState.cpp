@@ -63,7 +63,7 @@ void MainMenuState::handleWindowResize(const InputState& input) {
 	updateWindowSize(input.getWindowSize());
 }
 
-void MainMenuState::updateWindowSize(Vec2 windowSize) {
+void MainMenuState::updateWindowSize(glm::vec2 windowSize) {
 	projection = glm::ortho(
 		 0.0f, windowSize.x,
 		 windowSize.y, 0.0f,
@@ -76,7 +76,7 @@ void MainMenuState::handleMouseButton(const InputState& input) {
 		return;
 	}
 
-	Vec2 mousePos = input.getMousePosition();
+	glm::vec2 mousePos = input.getMousePosition();
 
 	Button *clickedButton = findClickedButton(mousePos.x, mousePos.y);
 

@@ -13,7 +13,7 @@ class Camera {
 		void handleInput(const InputState& input);
 
 		void handleWindowResize(const InputState& input);
-		void updateWindowSize(Vec2 windowSize);
+		void updateWindowSize(glm::vec2 windowSize);
 		void handleKeyboard(const InputState& input);
 		void handleMouseWheel(const InputState& input);
 		void handleMousePosition(const InputState& input);

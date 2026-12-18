@@ -60,7 +60,7 @@ void Camera::handleWindowResize(const InputState& input) {
 	updateWindowSize(input.getWindowSize());
 }
 
-void Camera::updateWindowSize(Vec2 windowSize) {
+void Camera::updateWindowSize(glm::vec2 windowSize) {
 	windowWidth = windowSize.x;
 	windowHeight = windowSize.y;
 }
@@ -117,7 +117,7 @@ void Camera::handleMouseWheel(const InputState& input) {
 		return;
 	}
 
-	Vec2D scroll = input.getScrollAmount();
+	glm::dvec2 scroll = input.getScrollAmount();
 
 	if (scroll.y < 0.0) {
 		zoom.x -= zoomSpeed;
@@ -137,7 +137,7 @@ void Camera::handleMousePosition(const InputState& input) {
 	if (!input.mouseWasMoved()) return;
 	if (locked) return;
 
-	const Vec2& mousePos = input.getMousePosition();
+	const glm::vec2& mousePos = input.getMousePosition();
 	float x = mousePos.x;
 	float y = mousePos.y;
 

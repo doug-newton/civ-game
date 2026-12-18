@@ -66,7 +66,7 @@ void PlayState::handleWindowResize(const InputState& input) {
 	updateWindowSize(input.getWindowSize());
 }
 
-void PlayState::updateWindowSize(Vec2 windowSize) {
+void PlayState::updateWindowSize(glm::vec2 windowSize) {
 	projection = glm::ortho(
 		-windowSize.x/2,  windowSize.x/2,
 		 windowSize.y/2, -windowSize.y/2,
@@ -92,14 +92,14 @@ void PlayState::handleMouseWheel(const InputState& input) {
 
 void PlayState::handleMousePosition(const InputState& input) {
 	if (input.mouseWasMoved()) {
-		Vec2 screenPos = input.getMousePosition();
+		glm::vec2 screenPos = input.getMousePosition();
 		glm::vec2 world_pos = getWorldPosition(screenPos.x, screenPos.y);
 		villagerSelectionSystem.onMouseMove(world_pos);
 	}
 }
 
 void PlayState::handleMouseButton(const InputState& input) {
-	Vec2 mousePos = input.getMousePosition();
+	glm::vec2 mousePos = input.getMousePosition();
 
 	glm::vec2 world_pos = getWorldPosition(mousePos.x, mousePos.y);
 

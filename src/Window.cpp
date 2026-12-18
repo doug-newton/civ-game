@@ -147,7 +147,7 @@ void Window::staticCursorPosCallback(GLFWwindow *window, double x, double y) {
 	}
 }
 
-Vec2 Window::getSize() {
+glm::vec2 Window::getSize() {
 	return input.windowSize;
 }
 
@@ -180,7 +180,7 @@ void Window::scrollCallback(double xOffset, double yOffset) {
 }
 
 void Window::cursorPosCallback(double x, double y) {
-	Vec2 newPos(static_cast<float>(x), static_cast<float>(y));
+	glm::vec2 newPos(static_cast<float>(x), static_cast<float>(y));
 	input.mouseMoved = true;
 	input.mouseDelta = newPos - input.mousePosition;
 	input.mousePosition = newPos;
