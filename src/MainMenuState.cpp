@@ -34,7 +34,9 @@ MainMenuState::MainMenuState(Game *game)
 	);
 }
 
-void MainMenuState::loop(float delta) {
+void MainMenuState::update(float delta, const InputState& input) {
+	handleInput(input);
+
 	if (buttonShader == nullptr) {
 		buttonShader = ResourceProvider::getShaderManager().getShader("single-color");
 	}
@@ -54,7 +56,12 @@ void MainMenuState::loop(float delta) {
 	}
 }
 
-void MainMenuState::windowSizeCallback(const InputState& input) {
+void MainMenuState::handleInput(const InputState& input) {
+	handleWindowResize(input);
+	handleMouseButton(input);
+}
+
+void MainMenuState::handleWindowResize(const InputState& input) {
 	if (!input.windowWasResized()) {
 		return;
 	}
@@ -71,7 +78,7 @@ void MainMenuState::windowSizeCallback(const InputState& input) {
 	);
 }
 
-void MainMenuState::clickCallback(const InputState& input) {
+void MainMenuState::handleMouseButton(const InputState& input) {
 	if (!input.mouseWasPressed(Mouse::LEFT)) {
 		return;
 	}

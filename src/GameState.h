@@ -1,7 +1,7 @@
 #ifndef GAME_STATE_H
 #define GAME_STATE_H
 
-#include "InputListener.h"
+#include "InputState.h"
 
 enum class GameStateEnum {
 	MAIN_MENU_STATE,
@@ -10,13 +10,13 @@ enum class GameStateEnum {
 
 class Game;
 
-class GameState: public InputListener {
+class GameState {
 
 	public:
 
 		GameState(Game *game);
 
-		virtual void loop(float delta) = 0;
+		virtual void update(float delta, const InputState& input) = 0;
 
 	protected:
 

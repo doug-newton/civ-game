@@ -43,7 +43,14 @@ void Camera::update(float delta) {
 	}
 }
 
-void Camera::windowSizeCallback(const InputState& input) {
+void Camera::handleInput(const InputState& input) {
+	handleWindowResize(input);
+	handleKeyboard(input);
+	handleMouseWheel(input);
+	handleMousePosition(input);
+}
+
+void Camera::handleWindowResize(const InputState& input) {
 	if (!input.windowWasResized()) {
 		return;
 	}
@@ -54,7 +61,7 @@ void Camera::windowSizeCallback(const InputState& input) {
 	windowHeight = windowSize.y;
 }
 
-void Camera::keyCallback(const InputState& input) {
+void Camera::handleKeyboard(const InputState& input) {
 
 	//	KEY PRESSED
 
@@ -101,7 +108,7 @@ void Camera::keyCallback(const InputState& input) {
 	}
 }
 
-void Camera::scrollCallback(const InputState& input) {
+void Camera::handleMouseWheel(const InputState& input) {
 	if (!input.hasScrolled()) {
 		return;
 	}
@@ -122,7 +129,7 @@ void Camera::scrollCallback(const InputState& input) {
 	}
 }
 
-void Camera::cursorPosCallback(const InputState& input) {
+void Camera::handleMousePosition(const InputState& input) {
 	if (!input.mouseWasMoved()) return;
 	if (locked) return;
 

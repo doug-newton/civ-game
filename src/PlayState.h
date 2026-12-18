@@ -18,13 +18,15 @@ class PlayState : public GameState {
 	public:
 
 		PlayState(Game *game);
-		void loop(float delta) override;
 
-		void windowSizeCallback(const InputState& input) override;
-		void keyCallback(const InputState& input) override;
-		void scrollCallback(const InputState& input) override;
-		void cursorPosCallback(const InputState& input) override;
-		void clickCallback(const InputState& input) override;
+		void update(float delta, const InputState& input) override;
+		void handleInput(const InputState& input);
+
+		void handleWindowResize(const InputState& input);
+		void handleKeyboard(const InputState& input);
+		void handleMouseWheel(const InputState& input);
+		void handleMousePosition(const InputState& input);
+		void handleMouseButton(const InputState& input);
 
 	private:
 

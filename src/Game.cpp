@@ -2,7 +2,6 @@
 #include "glad_and_glfw.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
-#include "InputRelay.h"
 #include "MainMenuState.h"
 #include "PlayState.h"
 
@@ -29,12 +28,13 @@ void Game::run() {
 		float delta = currentTime - oldTime;
 		oldTime = currentTime;
 
-		window.pollEvents();
+		const InputState& input = window.pollEvents();
 		window.clearBuffers();
 
-		currentGameState->loop(delta);
+		currentGameState->update(delta, input);
 
 		window.swapBuffers();
+		window.clearEvents();
 	}
 }
 
@@ -46,7 +46,6 @@ void Game::setGameState(GameStateEnum e) {
 	}
 
 	currentGameState = (*result).second.get();
-	InputRelay::provideListener(currentGameState);
 }
 
 void Game::quit() {

@@ -1,7 +1,6 @@
 #include "glad_and_glfw.h"
 #include <stdexcept>
 #include "Window.h"
-#include "InputRelay.h"
 
 Window::Window(const char *title, int width, int height)
 	:
@@ -41,20 +40,10 @@ Window::Window(const char *title, int width, int height)
 
 	input.windowSize = { static_cast<float>(width), static_cast<float>(height) };
 	input.windowResized = true;
-
-	InputRelay::registerSource(this);
 }
 
 Window::~Window() {
 	glfwDestroyWindow(window);
-}
-
-void Window::onListenerChanged() {
-	int width, height;
-	glfwGetWindowSize(window, &width, &height);
-
-	input.windowSize = { static_cast<float>(width), static_cast<float>(height) };
-	input.windowResized = true;
 }
 
 bool Window::shouldClose() {
@@ -90,7 +79,7 @@ namespace {
 	};
 };
 
-void Window::pollEvents() {
+const InputState& Window::pollEvents() {
 	glfwPollEvents();
 
 	std::bitset<std::size_t(Keyboard::COUNT)> keyboardState;
@@ -107,8 +96,10 @@ void Window::pollEvents() {
 		input.keyReleased[std::size_t(mapping.key)] = released;
 	}
 
-	InputRelay::process(input);
+	return input;
+}
 
+void Window::clearEvents() {
 	input.resetChanges();
 }
 

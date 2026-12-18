@@ -1,22 +1,20 @@
 #ifndef WINDOW_H
 #define WINDOW_H
 
-#include "InputSource.h"
 #include "InputState.h"
 
 struct GLFWwindow;
 
-class Window: public InputSource {
+class Window {
 
 	public:
 
 		Window(const char *title, int width, int height);
 		~Window();
 
-		void onListenerChanged() override;
-
 		bool shouldClose();
-		void pollEvents();
+		const InputState& pollEvents();
+		void clearEvents();
 		void clearBuffers();
 		void swapBuffers();
 		void setShouldClose(bool flag);

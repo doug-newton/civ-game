@@ -1,20 +1,22 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
-#include "InputListener.h"
 #include "Shader.h"
 #include <glm/glm.hpp>
+#include "InputState.h"
 
-class Camera: public InputListener {
+class Camera {
 	public:
 
 		Camera();
 		void update(float delta);
+		void handleInput(const InputState& input);
 
-		void windowSizeCallback(const InputState& input) override;
-		void keyCallback(const InputState& input) override;
-		void scrollCallback(const InputState& input) override;
-		void cursorPosCallback(const InputState& input) override;
+		void handleWindowResize(const InputState& input);
+		void handleKeyboard(const InputState& input);
+		void handleMouseWheel(const InputState& input);
+		void handleMousePosition(const InputState& input);
+
 		glm::mat4 createViewMatrix();
 
 		void setLocked(bool value);

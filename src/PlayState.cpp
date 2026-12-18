@@ -23,7 +23,9 @@ PlayState::PlayState(Game *game)
 	);
 }
 
-void PlayState::loop(float delta) {
+void PlayState::update(float delta, const InputState& input) {
+	handleInput(input);
+
 	if (textureShader == nullptr) {
 		textureShader = ResourceProvider::getShaderManager().getShader("texture");
 	}
@@ -59,7 +61,15 @@ void PlayState::loop(float delta) {
 	camera.setLocked(villagerSelectionSystem.isDragging());
 }
 
-void PlayState::windowSizeCallback(const InputState& input) {
+void PlayState::handleInput(const InputState& input) {
+	handleWindowResize(input);
+	handleKeyboard(input);
+	handleMouseButton(input);
+	handleMouseWheel(input);
+	handleMousePosition(input);
+}
+
+void PlayState::handleWindowResize(const InputState& input) {
 	if (!input.windowWasResized()) {
 		return;
 	}
@@ -79,23 +89,23 @@ void PlayState::windowSizeCallback(const InputState& input) {
 		-1.0f, 1.0f
 	);
 
-	camera.windowSizeCallback(input);
+	camera.handleWindowResize(input);
 }
 
-void PlayState::keyCallback(const InputState& input) {
+void PlayState::handleKeyboard(const InputState& input) {
 	if (input.keyWasPressed(Keyboard::ESCAPE)) {
 		setGameState(GameStateEnum::MAIN_MENU_STATE);
 	}
 
-	camera.keyCallback(input);
+	camera.handleKeyboard(input);
 }
 
-void PlayState::scrollCallback(const InputState& input) {
-	camera.scrollCallback(input);
+void PlayState::handleMouseWheel(const InputState& input) {
+	camera.handleMouseWheel(input);
 }
 
-void PlayState::cursorPosCallback(const InputState& input) {
-	camera.cursorPosCallback(input);
+void PlayState::handleMousePosition(const InputState& input) {
+	camera.handleMousePosition(input);
 
 	if (input.mouseWasMoved()) {
 		Vec2 screenPos = input.getMousePosition();
@@ -104,7 +114,7 @@ void PlayState::cursorPosCallback(const InputState& input) {
 	}
 }
 
-void PlayState::clickCallback(const InputState& input) {
+void PlayState::handleMouseButton(const InputState& input) {
 	Vec2 mousePos = input.getMousePosition();
 
 	glm::vec2 world_pos = getWorldPosition(mousePos.x, mousePos.y);

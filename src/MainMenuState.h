@@ -13,9 +13,12 @@ class MainMenuState: public GameState {
 	public:
 
 		MainMenuState(Game *game);
-		void loop(float delta) override;
-		void windowSizeCallback(const InputState& input) override;
-		void clickCallback(const InputState& input) override;
+
+		void update(float delta, const InputState& input) override;
+		void handleInput(const InputState& input);
+
+		void handleWindowResize(const InputState& input);
+		void handleMouseButton(const InputState& input);
 
 	private:
 
