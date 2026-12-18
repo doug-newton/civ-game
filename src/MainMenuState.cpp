@@ -26,12 +26,6 @@ MainMenuState::MainMenuState(Game *game)
 
 	buttons.push_back(std::move(startButton));
 	buttons.push_back(std::move(quitButton));
-
-	projection = glm::ortho(
-		 0.0f, 640.0f,
-		 480.0f, 0.0f,
-		-1.0f, 1.0f
-	);
 }
 
 void MainMenuState::update(float delta, const InputState& input) {
@@ -66,14 +60,13 @@ void MainMenuState::handleWindowResize(const InputState& input) {
 		return;
 	}
 
-	Vec2 windowSize = input.getWindowSize();
+	updateWindowSize(input.getWindowSize());
+}
 
-	float width = windowSize.x;
-	float height = windowSize.y;
-
+void MainMenuState::updateWindowSize(Vec2 windowSize) {
 	projection = glm::ortho(
-		 0.0f, width,
-		 height, 0.0f,
+		 0.0f, windowSize.x,
+		 windowSize.y, 0.0f,
 		-1.0f, 1.0f
 	);
 }

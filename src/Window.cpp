@@ -147,6 +147,10 @@ void Window::staticCursorPosCallback(GLFWwindow *window, double x, double y) {
 	}
 }
 
+Vec2 Window::getSize() {
+	return input.windowSize;
+}
+
 void Window::windowSizeCallback(int width, int height) {
 	input.windowSize = { static_cast<float>(width), static_cast<float>(height) };
 	input.windowResized = true;

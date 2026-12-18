@@ -18,6 +18,7 @@ class MainMenuState: public GameState {
 		void handleInput(const InputState& input);
 
 		void handleWindowResize(const InputState& input);
+		void updateWindowSize(Vec2 windowSize) override;
 		void handleMouseButton(const InputState& input);
 
 	private:

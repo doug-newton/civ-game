@@ -10,17 +10,6 @@ PlayState::PlayState(Game *game)
 		projection(1.0f),
 		villagerPool(1)
 {
-	projection = glm::ortho(
-		-320.0f,  320.0f,
-		 240.0f, -240.0f,
-		-1.0f, 1.0f
-	);
-
-	windowProjection = glm::ortho(
-		 0.0f, 640.0f,
-		 480.0f, 0.0f,
-		-1.0f, 1.0f
-	);
 }
 
 void PlayState::update(float delta, const InputState& input) {
@@ -38,7 +27,7 @@ void PlayState::update(float delta, const InputState& input) {
 
 	villagerMovementSystem.updatePositions(villagerPool.getVillagers(), delta);
 
-	camera.update(delta);
+	camera.update(delta, input);
 
 	glm::mat4 view = camera.createViewMatrix();
 
@@ -74,39 +63,34 @@ void PlayState::handleWindowResize(const InputState& input) {
 		return;
 	}
 
-	Vec2 windowSize = input.getWindowSize();
-	float width = windowSize.x;
-	float height = windowSize.y;
+	updateWindowSize(input.getWindowSize());
+}
 
+void PlayState::updateWindowSize(Vec2 windowSize) {
 	projection = glm::ortho(
-		-width/2,   width/2,
-		 height/2, -height/2,
+		-windowSize.x/2,  windowSize.x/2,
+		 windowSize.y/2, -windowSize.y/2,
 		-1.0f, 1.0f
 	);
 	windowProjection = glm::ortho(
-		 0.0f, width,
-		 height, 0.0f,
+		 0.0f, windowSize.x,
+		 windowSize.y, 0.0f,
 		-1.0f, 1.0f
 	);
 
-	camera.handleWindowResize(input);
+	camera.updateWindowSize(windowSize);
 }
 
 void PlayState::handleKeyboard(const InputState& input) {
 	if (input.keyWasPressed(Keyboard::ESCAPE)) {
 		setGameState(GameStateEnum::MAIN_MENU_STATE);
 	}
-
-	camera.handleKeyboard(input);
 }
 
 void PlayState::handleMouseWheel(const InputState& input) {
-	camera.handleMouseWheel(input);
 }
 
 void PlayState::handleMousePosition(const InputState& input) {
-	camera.handleMousePosition(input);
-
 	if (input.mouseWasMoved()) {
 		Vec2 screenPos = input.getMousePosition();
 		glm::vec2 world_pos = getWorldPosition(screenPos.x, screenPos.y);

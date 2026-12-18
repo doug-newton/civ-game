@@ -23,6 +23,7 @@ class PlayState : public GameState {
 		void handleInput(const InputState& input);
 
 		void handleWindowResize(const InputState& input);
+		void updateWindowSize(Vec2 windowSize) override;
 		void handleKeyboard(const InputState& input);
 		void handleMouseWheel(const InputState& input);
 		void handleMousePosition(const InputState& input);

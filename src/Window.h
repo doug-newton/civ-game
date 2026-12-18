@@ -24,6 +24,8 @@ class Window {
 		static void staticScrollCallback(GLFWwindow *window, double xOffset, double yOffset);
 		static void staticCursorPosCallback(GLFWwindow *window, double x, double y);
 
+		Vec2 getSize();
+
 	private:
 
 		void windowSizeCallback(int width, int height);

@@ -9,10 +9,11 @@ class Camera {
 	public:
 
 		Camera();
-		void update(float delta);
+		void update(float delta, const InputState& input);
 		void handleInput(const InputState& input);
 
 		void handleWindowResize(const InputState& input);
+		void updateWindowSize(Vec2 windowSize);
 		void handleKeyboard(const InputState& input);
 		void handleMouseWheel(const InputState& input);
 		void handleMousePosition(const InputState& input);

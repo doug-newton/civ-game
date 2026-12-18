@@ -26,8 +26,10 @@ Camera::Camera()
 {
 }
 
-void Camera::update(float delta) {
+void Camera::update(float delta, const InputState& input) {
 	if (locked) return;
+
+	handleInput(input);
 
 	if (movingLeft) {
 		position.x += moveSpeed * delta;
@@ -55,8 +57,10 @@ void Camera::handleWindowResize(const InputState& input) {
 		return;
 	}
 
-	Vec2 windowSize = input.getWindowSize();
+	updateWindowSize(input.getWindowSize());
+}
 
+void Camera::updateWindowSize(Vec2 windowSize) {
 	windowWidth = windowSize.x;
 	windowHeight = windowSize.y;
 }
