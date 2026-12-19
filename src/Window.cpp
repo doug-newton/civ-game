@@ -4,7 +4,9 @@
 
 Window::Window(const char *title, int width, int height)
 	:
-		glfwWindow(nullptr)
+		glfwWindow(nullptr),
+		initialWidth(width),
+		initialHeight(height)
 {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -27,8 +29,6 @@ Window::Window(const char *title, int width, int height)
 	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
-	poller.init(this, glfwWindow, width, height);
 }
 
 Window::~Window() {
@@ -55,12 +55,12 @@ void Window::onResize() {
 	setViewportToFramebufferSize();
 }
 
-glm::vec2 Window::getSize() {
-	return poller.getSize();
-}
-
 void Window::setViewportToFramebufferSize() {
 	int frame_buffer_w, frame_buffer_h;
 	glfwGetFramebufferSize(glfwWindow, &frame_buffer_w, &frame_buffer_h);
 	glViewport(0, 0, frame_buffer_w, frame_buffer_h);
+}
+
+void Window::initPoller(InputPoller *poller) {
+	poller->init(glfwWindow, initialWidth, initialHeight);
 }

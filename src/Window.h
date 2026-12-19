@@ -7,8 +7,6 @@ struct GLFWwindow;
 
 class Window {
 
-		//	Window.cpp
-	
 	public:
 
 		Window(const char *title, int width, int height);
@@ -22,19 +20,14 @@ class Window {
 
 		glm::vec2 getSize();
 
+		void initPoller(InputPoller *poller);
+
 	private:
 
 		void setViewportToFramebufferSize();
 
 		GLFWwindow *glfwWindow;
-		InputPoller poller;
-
-		//	Window_Input.cpp
-
-	public:
-		
-		const InputState& pollEvents();
-		void clearEvents();
+		int initialWidth, initialHeight;
 
 };
 

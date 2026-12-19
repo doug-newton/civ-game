@@ -10,13 +10,13 @@ class InputPoller {
 
 	public:
 
-		InputPoller();
+		InputPoller(Window *window);
 
-		void init(Window *window, GLFWwindow *glfwWindow, int width, int height);
+		void init(GLFWwindow *glfwWindow, int width, int height);
 
 		const InputState& pollEvents();
 		void clearEvents();
-		glm::vec2 getSize();
+		glm::vec2 getCurrentWindowSize();
 
 		static void staticWindowSizeCallback(GLFWwindow *glfwWindow, int width, int height);
 		static void staticMouseButtonCallback(GLFWwindow *glfwWindow, int mouse, int action, int mods);

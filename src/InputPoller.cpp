@@ -2,15 +2,15 @@
 #include "InputPoller.h"
 #include "Window.h"
 
-InputPoller::InputPoller()
+InputPoller::InputPoller(Window *window)
 	:
-		window(nullptr),
+		window(window),
 		glfwWindow(nullptr)
 {
+	window->initPoller(this);
 }
 
-void InputPoller::init(Window *window, GLFWwindow *glfwWindow, int width, int height) {
-	this->window = window;
+void InputPoller::init(GLFWwindow *glfwWindow, int width, int height) {
 	this->glfwWindow = glfwWindow;
 
 	glfwSetInputMode(glfwWindow, GLFW_STICKY_KEYS, GLFW_TRUE);
@@ -34,7 +34,7 @@ void InputPoller::clearEvents() {
 	input.resetChanges();
 }
 
-glm::vec2 InputPoller::getSize() {
+glm::vec2 InputPoller::getCurrentWindowSize() {
 	return input.windowSize;
 }
 
