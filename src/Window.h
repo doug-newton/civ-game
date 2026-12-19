@@ -14,6 +14,7 @@ class Window {
 		Window(const char *title, int width, int height);
 		~Window();
 
+		void setViewportToFramebufferSize();
 		bool shouldClose();
 		void clearBuffers();
 		void swapBuffers();

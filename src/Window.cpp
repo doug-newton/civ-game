@@ -22,9 +22,7 @@ Window::Window(const char *title, int width, int height)
 		throw std::runtime_error("GLAD initialisation failed");
 	}
 
-	int frame_buffer_w, frame_buffer_h;
-	glfwGetFramebufferSize(window, &frame_buffer_w, &frame_buffer_h);
-	glViewport(0, 0, frame_buffer_w, frame_buffer_h);
+	setViewportToFramebufferSize();
 
 	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 	glEnable(GL_BLEND);
@@ -44,6 +42,12 @@ Window::Window(const char *title, int width, int height)
 
 Window::~Window() {
 	glfwDestroyWindow(window);
+}
+
+void Window::setViewportToFramebufferSize() {
+	int frame_buffer_w, frame_buffer_h;
+	glfwGetFramebufferSize(window, &frame_buffer_w, &frame_buffer_h);
+	glViewport(0, 0, frame_buffer_w, frame_buffer_h);
 }
 
 bool Window::shouldClose() {

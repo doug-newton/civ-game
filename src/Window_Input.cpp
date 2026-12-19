@@ -47,9 +47,7 @@ void Window::windowSizeCallback(int width, int height) {
 	input.windowSize = { static_cast<float>(width), static_cast<float>(height) };
 	input.windowResized = true;
 
-	int frame_buffer_w, frame_buffer_h;
-	glfwGetFramebufferSize(window, &frame_buffer_w, &frame_buffer_h);
-	glViewport(0, 0, frame_buffer_w, frame_buffer_h);
+	setViewportToFramebufferSize();
 }
 
 void Window::mouseButtonCallback(int button, int action, int mods) {
