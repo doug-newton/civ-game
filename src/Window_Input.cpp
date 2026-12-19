@@ -11,32 +11,32 @@ void Window::clearEvents() {
 	input.resetChanges();
 }
 
-void Window::staticWindowSizeCallback(GLFWwindow *window, int width, int height) {
-	Window *windowInstance = static_cast<Window*>(glfwGetWindowUserPointer(window));
+void Window::staticWindowSizeCallback(GLFWwindow *glfwWindow, int width, int height) {
+	Window *windowInstance = static_cast<Window*>(glfwGetWindowUserPointer(glfwWindow));
 
 	if (windowInstance != nullptr) {
 		windowInstance->windowSizeCallback(width, height);
 	}
 }
 
-void Window::staticMouseButtonCallback(GLFWwindow *window, int button, int action, int mods) {
-	Window *windowInstance = static_cast<Window*>(glfwGetWindowUserPointer(window));
+void Window::staticMouseButtonCallback(GLFWwindow *glfwWindow, int button, int action, int mods) {
+	Window *windowInstance = static_cast<Window*>(glfwGetWindowUserPointer(glfwWindow));
 
 	if (windowInstance != nullptr) {
 		windowInstance->mouseButtonCallback(button, action, mods);
 	}
 }
 
-void Window::staticScrollCallback(GLFWwindow *window, double xOffset, double yOffset) {
-	Window *windowInstance = static_cast<Window*>(glfwGetWindowUserPointer(window));
+void Window::staticScrollCallback(GLFWwindow *glfwWindow, double xOffset, double yOffset) {
+	Window *windowInstance = static_cast<Window*>(glfwGetWindowUserPointer(glfwWindow));
 
 	if (windowInstance != nullptr) {
 		windowInstance->scrollCallback(xOffset, yOffset);
 	}
 }
 
-void Window::staticCursorPosCallback(GLFWwindow *window, double x, double y) {
-	Window *windowInstance = static_cast<Window*>(glfwGetWindowUserPointer(window));
+void Window::staticCursorPosCallback(GLFWwindow *glfwWindow, double x, double y) {
+	Window *windowInstance = static_cast<Window*>(glfwGetWindowUserPointer(glfwWindow));
 
 	if (windowInstance != nullptr) {
 		windowInstance->cursorPosCallback(x, y);
@@ -102,7 +102,7 @@ namespace {
 void Window::scanKeyboard() {
 	for (const KeyboardMapping& mapping: keyboardMapping) {
 
-		bool down = glfwGetKey(window, mapping.glfwKey) == GLFW_PRESS;
+		bool down = glfwGetKey(glfwWindow, mapping.glfwKey) == GLFW_PRESS;
 		bool pressed = !input.keyDown[mapping.lookup] && down;
 		bool released = !down && input.keyDown[mapping.lookup];
 

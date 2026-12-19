@@ -24,7 +24,7 @@ class Window {
 
 	private:
 
-		GLFWwindow *window;
+		GLFWwindow *glfwWindow;
 
 		InputState input;
 
@@ -35,10 +35,10 @@ class Window {
 		const InputState& pollEvents();
 		void clearEvents();
 
-		static void staticWindowSizeCallback(GLFWwindow *window, int width, int height);
-		static void staticMouseButtonCallback(GLFWwindow *window, int mouse, int action, int mods);
-		static void staticScrollCallback(GLFWwindow *window, double xOffset, double yOffset);
-		static void staticCursorPosCallback(GLFWwindow *window, double x, double y);
+		static void staticWindowSizeCallback(GLFWwindow *glfwWindow, int width, int height);
+		static void staticMouseButtonCallback(GLFWwindow *glfwWindow, int mouse, int action, int mods);
+		static void staticScrollCallback(GLFWwindow *glfwWindow, double xOffset, double yOffset);
+		static void staticCursorPosCallback(GLFWwindow *glfwWindow, double x, double y);
 
 	private:
 
