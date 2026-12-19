@@ -27,27 +27,12 @@ Window::Window(const char *title, int width, int height)
 	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-	glfwSetInputMode(glfwWindow, GLFW_STICKY_KEYS, GLFW_TRUE);
 
-	glfwSetWindowUserPointer(glfwWindow, this);
-
-	glfwSetWindowSizeCallback(glfwWindow, Window::staticWindowSizeCallback);
-	glfwSetMouseButtonCallback(glfwWindow, Window::staticMouseButtonCallback);
-	glfwSetScrollCallback(glfwWindow, Window::staticScrollCallback);
-	glfwSetCursorPosCallback(glfwWindow, Window::staticCursorPosCallback);
-
-	input.windowSize = { static_cast<float>(width), static_cast<float>(height) };
-	input.windowResized = true;
+	poller.init(this, glfwWindow, width, height);
 }
 
 Window::~Window() {
 	glfwDestroyWindow(glfwWindow);
-}
-
-void Window::setViewportToFramebufferSize() {
-	int frame_buffer_w, frame_buffer_h;
-	glfwGetFramebufferSize(glfwWindow, &frame_buffer_w, &frame_buffer_h);
-	glViewport(0, 0, frame_buffer_w, frame_buffer_h);
 }
 
 bool Window::shouldClose() {
@@ -66,7 +51,16 @@ void Window::setShouldClose(bool flag) {
 	glfwSetWindowShouldClose(glfwWindow, flag);
 }
 
-glm::vec2 Window::getSize() {
-	return input.windowSize;
+void Window::onResize() {
+	setViewportToFramebufferSize();
 }
 
+glm::vec2 Window::getSize() {
+	return poller.getSize();
+}
+
+void Window::setViewportToFramebufferSize() {
+	int frame_buffer_w, frame_buffer_h;
+	glfwGetFramebufferSize(glfwWindow, &frame_buffer_w, &frame_buffer_h);
+	glViewport(0, 0, frame_buffer_w, frame_buffer_h);
+}
