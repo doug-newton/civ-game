@@ -15,12 +15,11 @@ InputPoller::InputPoller(Window& window)
 
 	instance = this;
 
-	glfwSetInputMode(glfwWindowHandle, GLFW_STICKY_KEYS, GLFW_TRUE);
-
 	glfwSetWindowSizeCallback(glfwWindowHandle, InputPoller::windowSizeCallback);
 	glfwSetMouseButtonCallback(glfwWindowHandle, InputPoller::mouseButtonCallback);
 	glfwSetScrollCallback(glfwWindowHandle, InputPoller::scrollCallback);
 	glfwSetCursorPosCallback(glfwWindowHandle, InputPoller::cursorPosCallback);
+	glfwSetKeyCallback(glfwWindowHandle, InputPoller::keyCallback);
 
 	initInputState();
 }
@@ -31,10 +30,10 @@ InputPoller::~InputPoller() {
 	glfwSetMouseButtonCallback(glfwWindowHandle, nullptr);
 	glfwSetScrollCallback(glfwWindowHandle, nullptr);
 	glfwSetCursorPosCallback(glfwWindowHandle, nullptr);
+	glfwSetKeyCallback(glfwWindowHandle, nullptr);
 }
 
 const InputState& InputPoller::getInput() {
-	scanKeyboard();
 	return input;
 }
 
@@ -62,20 +61,21 @@ void InputPoller::windowSizeCallback(GLFWwindow *glfwWindowHandle, int width, in
 }
 
 void InputPoller::mouseButtonCallback(GLFWwindow *glfwWindowHandle, int button, int action, int mods) {
-	bool down = action == GLFW_PRESS;
-
-	std::size_t mouseLookup { 0 };
+	Mouse mouse = Mouse::COUNT;
 
 	switch (button) {
-		case GLFW_MOUSE_BUTTON_LEFT: mouseLookup = std::size_t(Mouse::LEFT); break;
-		case GLFW_MOUSE_BUTTON_RIGHT: mouseLookup = std::size_t(Mouse::RIGHT); break;
-		case GLFW_MOUSE_BUTTON_MIDDLE: mouseLookup = std::size_t(Mouse::MIDDLE); break;
+		case GLFW_MOUSE_BUTTON_LEFT: mouse = Mouse::LEFT; break;
+		case GLFW_MOUSE_BUTTON_RIGHT: mouse = Mouse::RIGHT; break;
+		case GLFW_MOUSE_BUTTON_MIDDLE: mouse = Mouse::MIDDLE; break;
 		default: return;
 	}
 
-	instance->input.mouseDown[mouseLookup] = down;
-	instance->input.mousePressed[mouseLookup] = down;
-	instance->input.mouseReleased[mouseLookup] = !down;
+	std::size_t lookup = std::size_t(mouse);
+	bool down = action == GLFW_PRESS;
+
+	instance->input.mouseDown[lookup] = down;
+	instance->input.mousePressed[lookup] = down;
+	instance->input.mouseReleased[lookup] = !down;
 }
 
 void InputPoller::scrollCallback(GLFWwindow *glfwWindowHandle, double xOffset, double yOffset) {
@@ -90,35 +90,29 @@ void InputPoller::cursorPosCallback(GLFWwindow *glfwWindowHandle, double x, doub
 	instance->input.mousePosition = newPos;
 }
 
-namespace {
-	struct KeyboardMapping {
-		std::size_t lookup;
-		int glfwKey;
-	};
-	constexpr KeyboardMapping keyboardMapping[] = {
-		{ std::size_t(Keyboard::W), GLFW_KEY_W },
-		{ std::size_t(Keyboard::A), GLFW_KEY_A },
-		{ std::size_t(Keyboard::S), GLFW_KEY_S },
-		{ std::size_t(Keyboard::D), GLFW_KEY_D },
-		{ std::size_t(Keyboard::LEFT), GLFW_KEY_LEFT },
-		{ std::size_t(Keyboard::RIGHT), GLFW_KEY_RIGHT },
-		{ std::size_t(Keyboard::UP), GLFW_KEY_UP },
-		{ std::size_t(Keyboard::DOWN), GLFW_KEY_DOWN },
-		{ std::size_t(Keyboard::ESCAPE), GLFW_KEY_ESCAPE },
-		{ std::size_t(Keyboard::CTRL), GLFW_KEY_LEFT_CONTROL },
-		{ std::size_t(Keyboard::SHIFT), GLFW_KEY_LEFT_SHIFT }
-	};
-};
+void InputPoller::keyCallback(GLFWwindow *glfwWindowHandle, int key, int scancode, int action, int mods) {
+	Keyboard keyboard = Keyboard::COUNT;
 
-void InputPoller::scanKeyboard() {
-	for (const KeyboardMapping& mapping: keyboardMapping) {
-
-		bool down = glfwGetKey(glfwWindowHandle, mapping.glfwKey) == GLFW_PRESS;
-		bool pressed = !input.keyDown[mapping.lookup] && down;
-		bool released = !down && input.keyDown[mapping.lookup];
-
-		input.keyDown[mapping.lookup] = down;
-		input.keyPressed[mapping.lookup] = pressed;
-		input.keyReleased[mapping.lookup] = released;
+	switch (key) {
+		case GLFW_KEY_W: keyboard = Keyboard::W; break;
+		case GLFW_KEY_A: keyboard = Keyboard::A; break;
+		case GLFW_KEY_S: keyboard = Keyboard::S; break;
+		case GLFW_KEY_D: keyboard = Keyboard::D; break;
+		case GLFW_KEY_LEFT: keyboard = Keyboard::LEFT; break;
+		case GLFW_KEY_RIGHT: keyboard = Keyboard::RIGHT; break;
+		case GLFW_KEY_UP: keyboard = Keyboard::UP; break;
+		case GLFW_KEY_DOWN: keyboard = Keyboard::DOWN; break;
+		case GLFW_KEY_ESCAPE: keyboard = Keyboard::ESCAPE; break;
+		case GLFW_KEY_LEFT_CONTROL: keyboard = Keyboard::CTRL; break;
+		case GLFW_KEY_LEFT_SHIFT: keyboard = Keyboard::SHIFT; break;
+		default: return;
 	}
+
+	std::size_t lookup = std::size_t(keyboard);
+
+	// action is either GLFW_PRESS, GLFW_REPEAT, or GLFW_RELEASE
+
+	instance->input.keyDown[lookup] = action != GLFW_RELEASE;
+	instance->input.keyPressed[lookup] = action == GLFW_PRESS;
+	instance->input.keyReleased[lookup] = action == GLFW_RELEASE;
 }

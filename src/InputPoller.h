@@ -26,7 +26,7 @@ class InputPoller {
 		static void mouseButtonCallback(GLFWwindow *glfwWindowHandle, int mouse, int action, int mods);
 		static void scrollCallback(GLFWwindow *glfwWindowHandle, double xOffset, double yOffset);
 		static void cursorPosCallback(GLFWwindow *glfwWindowHandle, double x, double y);
-		void scanKeyboard();
+		static void keyCallback(GLFWwindow *glfwWindowHandle, int key, int scancode, int action, int mods);
 
 		Window& window;
 		GLFWwindow *glfwWindowHandle;
