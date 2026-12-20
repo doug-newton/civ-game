@@ -1,9 +1,10 @@
 #ifndef WINDOW_H
 #define WINDOW_H
 
-#include "InputPoller.h"
+#include <glm/vec2.hpp>
 
 struct GLFWwindow;
+class InputPoller;
 
 class Window {
 
@@ -12,22 +13,20 @@ class Window {
 		Window(const char *title, int width, int height);
 		~Window();
 
+		void pollEvents();
 		bool shouldClose();
 		void clearBuffers();
 		void swapBuffers();
 		void setShouldClose(bool flag);
-		void onResize();
-
 		glm::vec2 getSize();
 
-		void initPoller(InputPoller *poller);
+		friend class InputPoller;
 
 	private:
 
-		void setViewportToFramebufferSize();
+		void updateViewport();
 
-		GLFWwindow *glfwWindow;
-		int initialWidth, initialHeight;
+		GLFWwindow *glfwWindowHandle;
 
 };
 

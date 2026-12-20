@@ -8,7 +8,7 @@
 Game::Game()
 	:
 		window("GLFW Window", 640, 480),
-		poller(&window),
+		poller(window),
 		gameStates(),
 		currentGameState(nullptr),
 		running(true),
@@ -29,8 +29,9 @@ void Game::run() {
 		float delta = currentTime - oldTime;
 		oldTime = currentTime;
 
-		const InputState& input = poller.pollEvents();
+		window.pollEvents();
 		window.clearBuffers();
+		const InputState& input = poller.getInput();
 
 		currentGameState->update(delta, input);
 

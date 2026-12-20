@@ -1,31 +1,31 @@
-#include "glad_and_glfw.h"
 #include "InputPoller.h"
-#include "Window.h"
+#include "glad_and_glfw.h"
 
-InputPoller::InputPoller(Window *window)
+InputPoller::InputPoller(Window& window)
 	:
 		window(window),
-		glfwWindow(nullptr)
+		glfwWindowHandle(window.glfwWindowHandle)
 {
-	window->initPoller(this);
+	glfwSetInputMode(glfwWindowHandle, GLFW_STICKY_KEYS, GLFW_TRUE);
+
+	glfwSetWindowUserPointer(glfwWindowHandle, this);
+	glfwSetWindowSizeCallback(glfwWindowHandle, InputPoller::staticWindowSizeCallback);
+	glfwSetMouseButtonCallback(glfwWindowHandle, InputPoller::staticMouseButtonCallback);
+	glfwSetScrollCallback(glfwWindowHandle, InputPoller::staticScrollCallback);
+	glfwSetCursorPosCallback(glfwWindowHandle, InputPoller::staticCursorPosCallback);
+
+	initInputState();
 }
 
-void InputPoller::init(GLFWwindow *glfwWindow, int width, int height) {
-	this->glfwWindow = glfwWindow;
-
-	glfwSetInputMode(glfwWindow, GLFW_STICKY_KEYS, GLFW_TRUE);
-	glfwSetWindowUserPointer(glfwWindow, this);
-	glfwSetWindowSizeCallback(glfwWindow, InputPoller::staticWindowSizeCallback);
-	glfwSetMouseButtonCallback(glfwWindow, InputPoller::staticMouseButtonCallback);
-	glfwSetScrollCallback(glfwWindow, InputPoller::staticScrollCallback);
-	glfwSetCursorPosCallback(glfwWindow, InputPoller::staticCursorPosCallback);
-
-	input.windowSize = { static_cast<float>(width), static_cast<float>(height) };
-	input.windowResized = true;
+InputPoller::~InputPoller() {
+	glfwSetWindowUserPointer(glfwWindowHandle, nullptr);
+	glfwSetWindowSizeCallback(glfwWindowHandle, nullptr);
+	glfwSetMouseButtonCallback(glfwWindowHandle, nullptr);
+	glfwSetScrollCallback(glfwWindowHandle, nullptr);
+	glfwSetCursorPosCallback(glfwWindowHandle, nullptr);
 }
 
-const InputState& InputPoller::pollEvents() {
-	glfwPollEvents();
+const InputState& InputPoller::getInput() {
 	scanKeyboard();
 	return input;
 }
@@ -38,43 +38,35 @@ glm::vec2 InputPoller::getCurrentWindowSize() {
 	return input.windowSize;
 }
 
-void InputPoller::staticWindowSizeCallback(GLFWwindow *glfwWindow, int width, int height) {
-	InputPoller *pollerInstance = static_cast<InputPoller*>(glfwGetWindowUserPointer(glfwWindow));
+void InputPoller::initInputState() {
+	double mouseX, mouseY;
+	glfwGetCursorPos(glfwWindowHandle, &mouseX, &mouseY);
+	input.mousePosition = { static_cast<float>(mouseX), static_cast<float>(mouseY) };
+
+	input.windowSize = window.getSize();
+	input.windowResized = true;
+}
+
+void InputPoller::staticWindowSizeCallback(GLFWwindow *glfwWindowHandle, int width, int height) {
+	InputPoller *pollerInstance = static_cast<InputPoller*>(glfwGetWindowUserPointer(glfwWindowHandle));
 
 	if (pollerInstance != nullptr) {
 		pollerInstance->windowSizeCallback(width, height);
 	}
 }
 
-void InputPoller::staticMouseButtonCallback(GLFWwindow *glfwWindow, int button, int action, int mods) {
-	InputPoller *pollerInstance = static_cast<InputPoller*>(glfwGetWindowUserPointer(glfwWindow));
+void InputPoller::windowSizeCallback(int width, int height) {
+	input.windowSize = { static_cast<float>(width), static_cast<float>(height) };
+	input.windowResized = true;
+	window.updateViewport();
+}
+
+void InputPoller::staticMouseButtonCallback(GLFWwindow *glfwWindowHandle, int button, int action, int mods) {
+	InputPoller *pollerInstance = static_cast<InputPoller*>(glfwGetWindowUserPointer(glfwWindowHandle));
 
 	if (pollerInstance != nullptr) {
 		pollerInstance->mouseButtonCallback(button, action, mods);
 	}
-}
-
-void InputPoller::staticScrollCallback(GLFWwindow *glfwWindow, double xOffset, double yOffset) {
-	InputPoller *pollerInstance = static_cast<InputPoller*>(glfwGetWindowUserPointer(glfwWindow));
-
-	if (pollerInstance != nullptr) {
-		pollerInstance->scrollCallback(xOffset, yOffset);
-	}
-}
-
-void InputPoller::staticCursorPosCallback(GLFWwindow *glfwWindow, double x, double y) {
-	InputPoller *pollerInstance = static_cast<InputPoller*>(glfwGetWindowUserPointer(glfwWindow));
-
-	if (pollerInstance != nullptr) {
-		pollerInstance->cursorPosCallback(x, y);
-	}
-}
-
-void InputPoller::windowSizeCallback(int width, int height) {
-	input.windowSize = { static_cast<float>(width), static_cast<float>(height) };
-	input.windowResized = true;
-
-	window->onResize();
 }
 
 void InputPoller::mouseButtonCallback(int button, int action, int mods) {
@@ -94,9 +86,25 @@ void InputPoller::mouseButtonCallback(int button, int action, int mods) {
 	input.mouseReleased[mouseLookup] = !down;
 }
 
+void InputPoller::staticScrollCallback(GLFWwindow *glfwWindowHandle, double xOffset, double yOffset) {
+	InputPoller *pollerInstance = static_cast<InputPoller*>(glfwGetWindowUserPointer(glfwWindowHandle));
+
+	if (pollerInstance != nullptr) {
+		pollerInstance->scrollCallback(xOffset, yOffset);
+	}
+}
+
 void InputPoller::scrollCallback(double xOffset, double yOffset) {
 	input.scrollAmount = { xOffset, yOffset };
 	input.scrolled = true;
+}
+
+void InputPoller::staticCursorPosCallback(GLFWwindow *glfwWindowHandle, double x, double y) {
+	InputPoller *pollerInstance = static_cast<InputPoller*>(glfwGetWindowUserPointer(glfwWindowHandle));
+
+	if (pollerInstance != nullptr) {
+		pollerInstance->cursorPosCallback(x, y);
+	}
 }
 
 void InputPoller::cursorPosCallback(double x, double y) {
@@ -129,7 +137,7 @@ namespace {
 void InputPoller::scanKeyboard() {
 	for (const KeyboardMapping& mapping: keyboardMapping) {
 
-		bool down = glfwGetKey(glfwWindow, mapping.glfwKey) == GLFW_PRESS;
+		bool down = glfwGetKey(glfwWindowHandle, mapping.glfwKey) == GLFW_PRESS;
 		bool pressed = !input.keyDown[mapping.lookup] && down;
 		bool released = !down && input.keyDown[mapping.lookup];
 

@@ -4,27 +4,25 @@
 
 Window::Window(const char *title, int width, int height)
 	:
-		glfwWindow(nullptr),
-		initialWidth(width),
-		initialHeight(height)
+		glfwWindowHandle(nullptr)
 {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE);
 
-	glfwWindow = glfwCreateWindow(width, height, title, nullptr, nullptr);
+	glfwWindowHandle = glfwCreateWindow(width, height, title, nullptr, nullptr);
 
-	if (glfwWindow == nullptr) {
+	if (glfwWindowHandle == nullptr) {
 		throw std::runtime_error("GLFWwindow creation failed");
 	}
 
-	glfwMakeContextCurrent(glfwWindow);
+	glfwMakeContextCurrent(glfwWindowHandle);
 
 	if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
 		throw std::runtime_error("GLAD initialisation failed");
 	}
 
-	setViewportToFramebufferSize();
+	updateViewport();
 
 	glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 	glEnable(GL_BLEND);
@@ -32,11 +30,15 @@ Window::Window(const char *title, int width, int height)
 }
 
 Window::~Window() {
-	glfwDestroyWindow(glfwWindow);
+	glfwDestroyWindow(glfwWindowHandle);
+}
+
+void Window::pollEvents() {
+	glfwPollEvents();
 }
 
 bool Window::shouldClose() {
-	return glfwWindowShouldClose(glfwWindow);
+	return glfwWindowShouldClose(glfwWindowHandle);
 }
 
 void Window::clearBuffers() {
@@ -44,23 +46,21 @@ void Window::clearBuffers() {
 }
 
 void Window::swapBuffers() {
-	glfwSwapBuffers(glfwWindow);
+	glfwSwapBuffers(glfwWindowHandle);
 }
 
 void Window::setShouldClose(bool flag) {
-	glfwSetWindowShouldClose(glfwWindow, flag);
+	glfwSetWindowShouldClose(glfwWindowHandle, flag);
 }
 
-void Window::onResize() {
-	setViewportToFramebufferSize();
+glm::vec2 Window::getSize() {
+	int width, height;
+	glfwGetWindowSize(glfwWindowHandle, &width, &height);
+	return { static_cast<float>(width), static_cast<float>(height) };
 }
 
-void Window::setViewportToFramebufferSize() {
+void Window::updateViewport() {
 	int frame_buffer_w, frame_buffer_h;
-	glfwGetFramebufferSize(glfwWindow, &frame_buffer_w, &frame_buffer_h);
+	glfwGetFramebufferSize(glfwWindowHandle, &frame_buffer_w, &frame_buffer_h);
 	glViewport(0, 0, frame_buffer_w, frame_buffer_h);
-}
-
-void Window::initPoller(InputPoller *poller) {
-	poller->init(glfwWindow, initialWidth, initialHeight);
 }
