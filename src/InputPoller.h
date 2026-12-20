@@ -16,7 +16,6 @@ class InputPoller {
 
 		const InputState& getInput();
 		void clearEvents();
-		glm::vec2 getCurrentWindowSize();
 
 	private:
 

@@ -41,10 +41,6 @@ void InputPoller::clearEvents() {
 	input.resetChanges();
 }
 
-glm::vec2 InputPoller::getCurrentWindowSize() {
-	return input.windowSize;
-}
-
 void InputPoller::initInputState() {
 	double mouseX, mouseY;
 	glfwGetCursorPos(glfwWindowHandle, &mouseX, &mouseY);

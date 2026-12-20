@@ -48,7 +48,7 @@ void Game::setGameState(GameStateEnum e) {
 	}
 
 	currentGameState = (*result).second.get();
-	currentGameState->updateWindowSize(poller.getCurrentWindowSize());
+	currentGameState->updateWindowSize(window.getSize());
 }
 
 void Game::quit() {
