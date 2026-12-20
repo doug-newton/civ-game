@@ -6,6 +6,7 @@
 #include <unordered_map>
 
 #include "Window.h"
+#include "InputPoller.h"
 #include "GameState.h"
 #include "ResourceProvider.h"
 #include "ShaderManager.h"
@@ -26,6 +27,7 @@ class Game {
 	private:
 
 		Window window;
+		InputPoller poller;
 
 		ShaderManager shaderManager;
 		VaoManager vaoManager;

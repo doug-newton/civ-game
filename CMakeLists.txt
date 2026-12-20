@@ -85,6 +85,7 @@ target_sources(civ_game
 		src/GLFWInstance.cpp
 		src/Game.cpp
 		src/GameState.cpp
+		src/InputPoller.cpp
 		src/InputState.cpp
 		src/LayoutRect.cpp
 		src/LayoutRectUser.cpp
