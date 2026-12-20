@@ -22,18 +22,10 @@ class InputPoller {
 
 		void initInputState();
 
-		static void staticWindowSizeCallback(GLFWwindow *glfwWindowHandle, int width, int height);
-		void windowSizeCallback(int width, int height);
-
-		static void staticMouseButtonCallback(GLFWwindow *glfwWindowHandle, int mouse, int action, int mods);
-		void mouseButtonCallback(int button, int action, int mods);
-
-		static void staticScrollCallback(GLFWwindow *glfwWindowHandle, double xOffset, double yOffset);
-		void scrollCallback(double xOffset, double yOffset);
-
-		static void staticCursorPosCallback(GLFWwindow *glfwWindowHandle, double x, double y);
-		void cursorPosCallback(double x, double y);
-
+		static void windowSizeCallback(GLFWwindow *glfwWindowHandle, int width, int height);
+		static void mouseButtonCallback(GLFWwindow *glfwWindowHandle, int mouse, int action, int mods);
+		static void scrollCallback(GLFWwindow *glfwWindowHandle, double xOffset, double yOffset);
+		static void cursorPosCallback(GLFWwindow *glfwWindowHandle, double x, double y);
 		void scanKeyboard();
 
 		Window& window;
@@ -41,6 +33,7 @@ class InputPoller {
 
 		InputState input;
 
+		static InputPoller *instance;
 };
 
 #endif
