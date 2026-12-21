@@ -67,7 +67,9 @@ set_target_properties(civ_game
 )
 
 if(${CMAKE_CXX_COMPILER_ID} STREQUAL GNU)
-	target_compile_options(civ_game PRIVATE -pedantic-errors)
+	target_compile_options(civ_game PRIVATE -Wall -Wextra -pedantic-errors)
+elseif(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
+	target_compile_options(civ_game PRIVATE /W4)
 endif()
 
 # We don't need 'glm' - only 'glm_root', since we're using GLM as a header-only library.
