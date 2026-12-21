@@ -6,6 +6,7 @@
 class LayoutRectUser {
 	public:
 		LayoutRectUser();
+		virtual ~LayoutRectUser() = default;
 		LayoutRectUser(LayoutRectUser&& other);
 
 		//	react to position and size requests from the layout system
