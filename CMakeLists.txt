@@ -67,7 +67,7 @@ set_target_properties(civ_game
 )
 
 if(${CMAKE_CXX_COMPILER_ID} STREQUAL GNU)
-	target_compile_options(civ_game PRIVATE -Wall -Wextra -pedantic-errors)
+	target_compile_options(civ_game PRIVATE -Wall -Wextra -Wnon-virtual-dtor -pedantic-errors)
 elseif(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
 	target_compile_options(civ_game PRIVATE /W4)
 endif()
