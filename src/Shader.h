@@ -24,15 +24,15 @@ class Shader {
 		void bind();
 		void unbind();
 
-		void setUniform(const std::string& name, const glm::mat4& matrix) noexcept(false);
-		void setUniform(const std::string& name, const glm::vec3& vec3) noexcept(false);
-		void setUniformTexture(const std::string& name, GLuint textureID) noexcept(false);
+		void setUniform(const std::string& name, const glm::mat4& matrix);
+		void setUniform(const std::string& name, const glm::vec3& vec3);
+		void setUniformTexture(const std::string& name, GLuint textureID);
 
 	private:
 		GLuint programID;
-		std::map<std::string, GLuint> uniforms;
+		std::map<std::string, GLint> uniforms;
 
-		GLuint getOrQueryUniformLocation(const std::string& name) noexcept(false);
+		GLint getOrQueryUniformLocation(const std::string& name);
 };
 
 #endif
