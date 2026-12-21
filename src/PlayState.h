@@ -25,7 +25,6 @@ class PlayState : public GameState {
 		void handleWindowResize(const InputState& input);
 		void updateWindowSize(glm::vec2 windowSize) override;
 		void handleKeyboard(const InputState& input);
-		void handleMouseWheel(const InputState& input);
 		void handleMousePosition(const InputState& input);
 		void handleMouseButton(const InputState& input);
 
