@@ -16,7 +16,7 @@ bool InputState::mouseWasReleased(Mouse button) const {
 
 //	MOUSE POSITION
 
-const glm::vec2& InputState::getMousePosition() const {
+glm::vec2 InputState::getMousePosition() const {
 	return mousePosition;
 }
 
@@ -30,7 +30,7 @@ bool InputState::hasScrolled() const {
 	return scrolled;
 }
 
-const glm::dvec2& InputState::getScrollAmount() const {
+glm::dvec2 InputState::getScrollAmount() const {
 	return scrollAmount;
 }
 
@@ -50,11 +50,11 @@ bool InputState::keyWasReleased(Keyboard key) const {
 
 //	WINDOW SIZE
 
-const glm::vec2& InputState::getWindowSize() const {
+glm::vec2 InputState::getWindowSize() const {
 	return windowSize;
 }
 
-const bool InputState::windowWasResized() const {
+bool InputState::windowWasResized() const {
 	return windowResized;
 }
 

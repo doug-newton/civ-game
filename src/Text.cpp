@@ -99,6 +99,8 @@ Vao Text::createVao() {
 	glGenVertexArrays(1, &vaoID);
 	glBindVertexArray(vaoID);
 
+	GLsizei num_components = 4;
+
 	GLfloat vertices[] = {
 		-0.5f, -0.5f, 0.0f, 0.0f,
 		 0.5f, -0.5f, 1.0f, 0.0f,
@@ -124,8 +126,6 @@ Vao Text::createVao() {
 		0, 1, 2,
 		2, 3, 0
 	};
-
-	GLsizei numElements = sizeof(elements)/sizeof(GLuint);
 
 	//	element buffer to iterate through base positions and uv coords
 
@@ -156,10 +156,13 @@ Vao Text::createVao() {
 
 	glBindVertexArray(0);
 
+	GLsizei numVertices = static_cast<GLsizei>(sizeof(vertices)/sizeof(GLfloat))/sizeof(num_components);
+	GLsizei numElements = sizeof(elements)/sizeof(GLuint);
+
 	return {
 		vaoID,
-		sizeof(vertices)/sizeof(GLfloat),
-		sizeof(elements)/sizeof(GLuint),
+		numVertices,
+		numElements,
 		{vboID, eboID, instanceBufferID}
 	};
 }

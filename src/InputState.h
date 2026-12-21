@@ -6,6 +6,8 @@
 #include <cstddef>
 #include <glm/vec2.hpp>
 
+class InputPoller;
+
 enum class Mouse: std::uint8_t {
 	LEFT, RIGHT, MIDDLE,
 	COUNT
@@ -21,58 +23,74 @@ enum class Keyboard: std::uint8_t {
 
 struct InputState {
 
-	//	MOUSE BUTTONS
+	public:
 
-	std::bitset<std::size_t(Mouse::COUNT)>
-		mouseDown,
-		mousePressed,
-		mouseReleased
-		;
+		friend class InputPoller;
 
-	bool mouseIsDown(Mouse button) const;
-	bool mouseWasPressed(Mouse button) const;
-	bool mouseWasReleased(Mouse button) const;
+		//	MOUSE BUTTONS
 
-	//	MOUSE POSITION
+		bool mouseIsDown(Mouse button) const;
+		bool mouseWasPressed(Mouse button) const;
+		bool mouseWasReleased(Mouse button) const;
 
-	glm::vec2 mousePosition { 0.0f, 0.0f };
-	bool mouseMoved { false };
-	glm::vec2 mouseDelta { 0.0f, 0.0f };
+		//	MOUSE POSITION
 
-	const glm::vec2& getMousePosition() const;
-	bool mouseWasMoved() const;
+		glm::vec2 getMousePosition() const;
+		bool mouseWasMoved() const;
 
-	//	SCROLLING
+		//	SCROLLING
 
-	bool scrolled { false };
-	glm::dvec2 scrollAmount { 0.0, 0.0 };
+		bool hasScrolled() const;
+		glm::dvec2 getScrollAmount() const;
 
-	bool hasScrolled() const;
-	const glm::dvec2& getScrollAmount() const;
+		//	KEYBOARD
 
-	//	KEYBOARD
+		bool keyIsDown(Keyboard key) const;
+		bool keyWasPressed(Keyboard key) const;
+		bool keyWasReleased(Keyboard key) const;
 
-	std::bitset<std::size_t(Keyboard::COUNT)>
-		keyDown,
-		keyPressed,
-		keyReleased
-		;
+		//	WINDOW SIZE
 
-	bool keyIsDown(Keyboard key) const;
-	bool keyWasPressed(Keyboard key) const;
-	bool keyWasReleased(Keyboard key) const;
+		glm::vec2 getWindowSize() const;
+		bool windowWasResized() const;
 
-	//	WINDOW SIZE
+		//	ALL
 
-	glm::vec2 windowSize { 0.0f, 0.0f };
-	bool windowResized { false };
+		void resetChanges();
 
-	const glm::vec2& getWindowSize() const;
-	const bool windowWasResized() const;
+	private:
 
-	//	ALL
+		//	MOUSE BUTTONS
 
-	void resetChanges();
+		std::bitset<std::size_t(Mouse::COUNT)>
+			mouseDown,
+			mousePressed,
+			mouseReleased
+				;
+
+		//	MOUSE POSITION
+
+		glm::vec2 mousePosition { 0.0f, 0.0f };
+		bool mouseMoved { false };
+		glm::vec2 mouseDelta { 0.0f, 0.0f };
+
+		//	SCROLLING
+
+		bool scrolled { false };
+		glm::dvec2 scrollAmount { 0.0, 0.0 };
+
+		//	KEYBOARD
+
+		std::bitset<std::size_t(Keyboard::COUNT)>
+			keyDown,
+			keyPressed,
+			keyReleased
+				;
+
+		//	WINDOW SIZE
+
+		glm::vec2 windowSize { 0.0f, 0.0f };
+		bool windowResized { false };
 
 };
 

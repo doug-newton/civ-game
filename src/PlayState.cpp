@@ -54,7 +54,6 @@ void PlayState::handleInput(const InputState& input) {
 	handleWindowResize(input);
 	handleKeyboard(input);
 	handleMouseButton(input);
-	handleMouseWheel(input);
 	handleMousePosition(input);
 }
 
@@ -85,9 +84,6 @@ void PlayState::handleKeyboard(const InputState& input) {
 	if (input.keyWasPressed(Keyboard::ESCAPE)) {
 		setGameState(GameStateEnum::MAIN_MENU_STATE);
 	}
-}
-
-void PlayState::handleMouseWheel(const InputState& input) {
 }
 
 void PlayState::handleMousePosition(const InputState& input) {

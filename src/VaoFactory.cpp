@@ -46,8 +46,6 @@ Vao VaoFactory::colorfulQuad() {
 		2, 3, 0
 	};
 
-	GLsizei numElements = sizeof(elements)/sizeof(GLuint);
-
 	GLuint eboID;
 	glGenBuffers(1, &eboID);
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, eboID);
@@ -55,10 +53,13 @@ Vao VaoFactory::colorfulQuad() {
 
 	glBindVertexArray(0);
 
+	GLsizei numVertices = static_cast<GLsizei>(sizeof(vertices)/sizeof(GLfloat))/num_components;
+	GLsizei numElements = sizeof(elements)/sizeof(GLuint);
+
 	Vao vao = {
 		vaoID,
-		static_cast<GLsizei>(sizeof(vertices)/sizeof(GLfloat))/num_components,
-		sizeof(elements)/sizeof(GLuint),
+		numVertices,
+		numElements,
 		{vboID, eboID}
 	};
 
@@ -92,8 +93,6 @@ Vao VaoFactory::plainQuad() {
 		2, 3, 0
 	};
 
-	GLsizei numElements = sizeof(elements)/sizeof(GLuint);
-
 	GLuint eboID;
 	glGenBuffers(1, &eboID);
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, eboID);
@@ -102,11 +101,12 @@ Vao VaoFactory::plainQuad() {
 	glBindVertexArray(0);
 
 	GLsizei numVertices = static_cast<GLsizei>(sizeof(vertices)/sizeof(GLfloat))/num_components;
+	GLsizei numElements = sizeof(elements)/sizeof(GLuint);
 
 	Vao vao = {
 		vaoID,
 		numVertices,
-		sizeof(elements)/sizeof(GLuint),
+		numElements,
 		{vboID, eboID}
 	};
 
@@ -143,6 +143,7 @@ Vao VaoFactory::texturedQuad() {
 		2, 3, 0
 	};
 
+	GLsizei numVertices = static_cast<GLsizei>(sizeof(vertices)/sizeof(GLfloat))/num_components;
 	GLsizei numElements = sizeof(elements)/sizeof(GLuint);
 
 	GLuint eboID;
@@ -154,8 +155,8 @@ Vao VaoFactory::texturedQuad() {
 
 	Vao vao = {
 		vaoID,
-		static_cast<GLsizei>(sizeof(vertices)/sizeof(GLfloat))/num_components,
-		sizeof(elements)/sizeof(GLuint),
+		numVertices,
+		numElements,
 		{vboID, eboID}
 	};
 
