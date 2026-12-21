@@ -2,7 +2,7 @@
 #include "GLFWInstance.h"
 #include "Game.h"
 
-int main(int argc, char **argv) {
+int main(int, char **) {
 	GLFWInstance glfwInstance;
 
 	Game game;

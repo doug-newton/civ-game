@@ -50,13 +50,13 @@ void InputPoller::initInputState() {
 	input.windowResized = true;
 }
 
-void InputPoller::windowSizeCallback(GLFWwindow *glfwWindowHandle, int width, int height) {
+void InputPoller::windowSizeCallback(GLFWwindow*, int width, int height) {
 	instance->input.windowSize = { static_cast<float>(width), static_cast<float>(height) };
 	instance->input.windowResized = true;
 	instance->window.updateViewport();
 }
 
-void InputPoller::mouseButtonCallback(GLFWwindow *glfwWindowHandle, int button, int action, int mods) {
+void InputPoller::mouseButtonCallback(GLFWwindow*, int button, int action, int) {
 	Mouse mouse = Mouse::COUNT;
 
 	switch (button) {
@@ -74,19 +74,19 @@ void InputPoller::mouseButtonCallback(GLFWwindow *glfwWindowHandle, int button, 
 	instance->input.mouseReleased[lookup] = !down;
 }
 
-void InputPoller::scrollCallback(GLFWwindow *glfwWindowHandle, double xOffset, double yOffset) {
+void InputPoller::scrollCallback(GLFWwindow*, double xOffset, double yOffset) {
 	instance->input.scrollAmount = { xOffset, yOffset };
 	instance->input.scrolled = true;
 }
 
-void InputPoller::cursorPosCallback(GLFWwindow *glfwWindowHandle, double x, double y) {
+void InputPoller::cursorPosCallback(GLFWwindow*, double x, double y) {
 	glm::vec2 newPos(static_cast<float>(x), static_cast<float>(y));
 	instance->input.mouseMoved = true;
 	instance->input.mouseDelta = newPos - instance->input.mousePosition;
 	instance->input.mousePosition = newPos;
 }
 
-void InputPoller::keyCallback(GLFWwindow *glfwWindowHandle, int key, int scancode, int action, int mods) {
+void InputPoller::keyCallback(GLFWwindow*, int key, int, int action, int) {
 	Keyboard keyboard = Keyboard::COUNT;
 
 	switch (key) {
