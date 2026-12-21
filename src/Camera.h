@@ -8,7 +8,8 @@
 class Camera {
 	public:
 
-		Camera();
+		Camera() = default;
+
 		void update(float delta, const InputState& input);
 		void handleInput(const InputState& input);
 
@@ -23,33 +24,34 @@ class Camera {
 		void setLocked(bool value);
 
 	private:
-		bool locked;
 
-		glm::vec3 position;
-		glm::vec3 zoom;
+		bool locked { false };
 
-		float moveSpeed;
-		float zoomSpeed;
-		float minZoomLevel;
-		float gutterSize;
+		glm::vec3 position { 0.0f, 0.0f, 0.0f };
+		glm::vec3 zoom { 1.0f, 1.0f, 1.0f };
 
-		bool movingLeft;
-		bool movingRight;
-		bool movingUp;
-		bool movingDown;
+		float moveSpeed { 100.0f };
+		float zoomSpeed { 0.1f };
+		float minZoomLevel { 0.05f };
+		float gutterSize { 50.0f };
 
-		bool leftPressed;
-		bool rightPressed;
-		bool upPressed;
-		bool downPressed;
+		bool movingLeft { false };
+		bool movingRight { false };
+		bool movingUp { false };
+		bool movingDown { false };
 
-		bool inLeftGutter;
-		bool inRightGutter;
-		bool inTopGutter;
-		bool inBottomGutter;
+		bool leftPressed { false };
+		bool rightPressed { false };
+		bool upPressed { false };
+		bool downPressed { false };
 
-		float windowWidth;
-		float windowHeight;
+		bool inLeftGutter { false };
+		bool inRightGutter { false };
+		bool inTopGutter { false };
+		bool inBottomGutter { false };
+
+		float windowWidth { 640.0f };
+		float windowHeight { 480.0f };
 
 };
 

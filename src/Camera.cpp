@@ -1,31 +1,5 @@
 #include "Camera.h"
 
-Camera::Camera()
-	:
-		locked(false),
-		position(0.0f, 0.0f, 0.0f),
-		zoom(1.0f, 1.0f, 1.0f),
-		minZoomLevel(0.05f),
-		moveSpeed(100.0f),
-		zoomSpeed(0.1f),
-		gutterSize(50.0f),
-		movingLeft(false),
-		movingRight(false),
-		movingUp(false),
-		movingDown(false),
-		leftPressed(false),
-		rightPressed(false),
-		upPressed(false),
-		downPressed(false),
-		inLeftGutter(false),
-		inRightGutter(false),
-		inTopGutter(false),
-		inBottomGutter(false),
-		windowWidth(640.0f),
-		windowHeight(480.0f)
-{
-}
-
 void Camera::update(float delta, const InputState& input) {
 	if (locked) return;
 
