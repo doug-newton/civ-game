@@ -43,6 +43,8 @@ void VillagerRenderingSystem::renderVillagers(std::vector<Villager>& villagers, 
 void VillagerRenderingSystem::init() {
 	shader = ResourceProvider::getShaderManager().getShader("villager");
 	glm::mat4 model(1.0f);
+
+	shader->bind();
 	shader->setUniform("model", model);
 
 	spritesheet = ResourceProvider::getTextureManager().loadFromFile("spritesheet");
