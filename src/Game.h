@@ -37,8 +37,11 @@ class Game {
 		GameState *currentGameState;
 
 		bool running;
-		float oldTime;
+		double oldTime;
 
+		float fixedAccumulator;
+
+		static constexpr float FIXED_DELTA = 1.0f / 60.0f;
 };
 
 #endif

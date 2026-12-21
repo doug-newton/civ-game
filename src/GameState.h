@@ -17,8 +17,9 @@ class GameState {
 		GameState(Game *game);
 		virtual ~GameState() = default;
 
-		virtual void handleInput(const InputState& state);
-		virtual void update(float delta);
+		virtual void handleInput(const InputState& input);
+		virtual void frameUpdate(float delta);
+		virtual void fixedUpdate(float fixedDelta);
 		virtual void render();
 
 		virtual void updateWindowSize(glm::vec2 windowSize) = 0;

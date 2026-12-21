@@ -12,7 +12,8 @@ Game::Game()
 		gameStates(),
 		currentGameState(nullptr),
 		running(true),
-		oldTime(0.0f)
+		oldTime(0.0),
+		fixedAccumulator(0.0f)
 {
 	gameStates[GameStateEnum::MAIN_MENU_STATE] = std::make_unique<MainMenuState>(this);
 	gameStates[GameStateEnum::PLAY_STATE] = std::make_unique<PlayState>(this);
@@ -24,18 +25,33 @@ Game::Game()
 }
 
 void Game::run() {
+	oldTime = glfwGetTime();
+
 	while (!window.shouldClose() && running) {
-		float currentTime = static_cast<float>(glfwGetTime());
-		float delta = currentTime - oldTime;
+		double currentTime = glfwGetTime();
+		float delta = static_cast<float>(currentTime - oldTime);
 		oldTime = currentTime;
 
+		if (delta > 0.25f) {
+			delta = 0.25f;
+		}
+
+		fixedAccumulator += delta;
+
 		window.pollEvents();
-		window.clearBuffers();
 
 		const InputState& input = poller.getInput();
 
 		currentGameState->handleInput(input);
-		currentGameState->update(delta);
+		currentGameState->frameUpdate(delta);
+
+		while (fixedAccumulator >= FIXED_DELTA) {
+			currentGameState->fixedUpdate(FIXED_DELTA);
+			fixedAccumulator -= FIXED_DELTA;
+		}
+
+		window.clearBuffers();
+
 		currentGameState->render();
 
 		window.swapBuffers();

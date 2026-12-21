@@ -20,11 +20,14 @@ void PlayState::handleInput(const InputState& input) {
 	handleMousePosition(input);
 }
 
-void PlayState::update(float delta) {
+void PlayState::frameUpdate(float delta) {
 	camera.setLocked(villagerSelectionSystem.isDragging());
-	camera.update(delta);
-	villagerRenderingSystem.update(delta);
-	villagerMovementSystem.updatePositions(villagerPool.getVillagers(), delta);
+	camera.frameUpdate(delta);
+	villagerRenderingSystem.frameUpdate(delta);
+}
+
+void PlayState::fixedUpdate(float fixedDelta) {
+	villagerMovementSystem.updatePositions(villagerPool.getVillagers(), fixedDelta);
 }
 
 void PlayState::render() {

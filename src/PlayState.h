@@ -20,7 +20,8 @@ class PlayState : public GameState {
 		PlayState(Game *game);
 
 		void handleInput(const InputState& input) override;
-		void update(float delta) override;
+		void frameUpdate(float delta) override;
+		void fixedUpdate(float fixedDelta) override;
 		void render() override;
 
 		void handleWindowResize(const InputState& input);

@@ -7,9 +7,11 @@ GameState::GameState(Game *game)
 {
 }
 
-void GameState::handleInput(const InputState& state) { }
+void GameState::handleInput(const InputState&) { }
 
-void GameState::update(float delta) { }
+void GameState::frameUpdate(float) { }
+
+void GameState::fixedUpdate(float) { }
 
 void GameState::render() { }
 

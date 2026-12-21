@@ -13,7 +13,7 @@ class VillagerRenderingSystem {
 
 	public:
 
-		void update(float delta);
+		void frameUpdate(float delta);
 		void renderVillagers(std::vector<Villager>& villagers);
 
 	private:

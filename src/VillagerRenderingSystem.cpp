@@ -3,7 +3,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-void VillagerRenderingSystem::update(float delta) {
+void VillagerRenderingSystem::frameUpdate(float delta) {
 	frameTick += delta;
 	while (frameTick >= frameTickRate) {
 		frameTick -= frameTickRate;

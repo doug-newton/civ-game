@@ -7,7 +7,7 @@ void Camera::handleInput(const InputState& input) {
 	handleMousePosition(input);
 }
 
-void Camera::update(float delta) {
+void Camera::frameUpdate(float delta) {
 	if (locked) return;
 
 	if (movingLeft) {
