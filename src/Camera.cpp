@@ -1,9 +1,14 @@
 #include "Camera.h"
 
-void Camera::update(float delta, const InputState& input) {
-	if (locked) return;
+void Camera::handleInput(const InputState& input) {
+	handleWindowResize(input);
+	handleKeyboard(input);
+	handleMouseWheel(input);
+	handleMousePosition(input);
+}
 
-	handleInput(input);
+void Camera::update(float delta) {
+	if (locked) return;
 
 	if (movingLeft) {
 		position.x += moveSpeed * delta;
@@ -17,13 +22,6 @@ void Camera::update(float delta, const InputState& input) {
 	if (movingDown) {
 		position.y -= moveSpeed * delta;
 	}
-}
-
-void Camera::handleInput(const InputState& input) {
-	handleWindowResize(input);
-	handleKeyboard(input);
-	handleMouseWheel(input);
-	handleMousePosition(input);
 }
 
 void Camera::handleWindowResize(const InputState& input) {

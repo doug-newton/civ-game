@@ -7,6 +7,12 @@ GameState::GameState(Game *game)
 {
 }
 
+void GameState::handleInput(const InputState& state) { }
+
+void GameState::update(float delta) { }
+
+void GameState::render() { }
+
 void GameState::setGameState(GameStateEnum e) {
 	game->setGameState(e);
 }

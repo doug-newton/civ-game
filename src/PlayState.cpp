@@ -12,9 +12,22 @@ PlayState::PlayState(Game *game)
 {
 }
 
-void PlayState::update(float delta, const InputState& input) {
-	handleInput(input);
+void PlayState::handleInput(const InputState& input) {
+	camera.handleInput(input);
+	handleWindowResize(input);
+	handleKeyboard(input);
+	handleMouseButton(input);
+	handleMousePosition(input);
+}
 
+void PlayState::update(float delta) {
+	camera.setLocked(villagerSelectionSystem.isDragging());
+	camera.update(delta);
+	villagerRenderingSystem.update(delta);
+	villagerMovementSystem.updatePositions(villagerPool.getVillagers(), delta);
+}
+
+void PlayState::render() {
 	if (textureShader == nullptr) {
 		textureShader = ResourceProvider::getShaderManager().getShader("texture");
 	}
@@ -24,10 +37,6 @@ void PlayState::update(float delta, const InputState& input) {
 	if (villagerShader == nullptr) {
 		villagerShader = ResourceProvider::getShaderManager().getShader("villager");
 	}
-
-	villagerMovementSystem.updatePositions(villagerPool.getVillagers(), delta);
-
-	camera.update(delta, input);
 
 	glm::mat4 view = camera.createViewMatrix();
 
@@ -39,22 +48,13 @@ void PlayState::update(float delta, const InputState& input) {
 	villagerShader->setUniform("projection", projection);
 	villagerShader->setUniform("view", view);
 
-	villagerRenderingSystem.renderVillagers(villagerPool.getVillagers(), delta);
+	villagerRenderingSystem.renderVillagers(villagerPool.getVillagers());
 
 	dragBoxShader->bind();
 	dragBoxShader->setUniform("projection", projection);
 	dragBoxShader->setUniform("view", view);
 
 	villagerSelectionSystem.renderDragBox();
-
-	camera.setLocked(villagerSelectionSystem.isDragging());
-}
-
-void PlayState::handleInput(const InputState& input) {
-	handleWindowResize(input);
-	handleKeyboard(input);
-	handleMouseButton(input);
-	handleMousePosition(input);
 }
 
 void PlayState::handleWindowResize(const InputState& input) {

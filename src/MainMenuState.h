@@ -14,8 +14,8 @@ class MainMenuState: public GameState {
 
 		MainMenuState(Game *game);
 
-		void update(float delta, const InputState& input) override;
-		void handleInput(const InputState& input);
+		void handleInput(const InputState& input) override;
+		void render() override;
 
 		void handleWindowResize(const InputState& input);
 		void updateWindowSize(glm::vec2 windowSize) override;

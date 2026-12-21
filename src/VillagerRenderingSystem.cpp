@@ -3,16 +3,18 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-void VillagerRenderingSystem::renderVillagers(std::vector<Villager>& villagers, float delta) {
-	if (!isInit) {
-		init();
-	}
-
+void VillagerRenderingSystem::update(float delta) {
 	frameTick += delta;
 	while (frameTick >= frameTickRate) {
 		frameTick -= frameTickRate;
 		frame ++;
-		frame %= 8; // 8 frames per directed animation
+	}
+	frame %= 8; // 8 frames per directed animation
+}
+
+void VillagerRenderingSystem::renderVillagers(std::vector<Villager>& villagers) {
+	if (!isInit) {
+		init();
 	}
 
 	std::vector<VillagerInstanceData> buffer;

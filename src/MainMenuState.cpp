@@ -28,12 +28,16 @@ MainMenuState::MainMenuState(Game *game)
 	buttons.push_back(std::move(quitButton));
 }
 
-void MainMenuState::update(float delta, const InputState& input) {
-	handleInput(input);
+void MainMenuState::handleInput(const InputState& input) {
+	handleWindowResize(input);
+	handleMouseButton(input);
+}
 
+void MainMenuState::render() {
 	if (buttonShader == nullptr) {
 		buttonShader = ResourceProvider::getShaderManager().getShader("single-color");
 	}
+
 	buttonShader->bind();
 	buttonShader->setUniform("projection", projection);
 	buttonShader->setUniform("view", glm::mat4(1.0f));
@@ -41,6 +45,7 @@ void MainMenuState::update(float delta, const InputState& input) {
 	if (textShader == nullptr) {
 		textShader = ResourceProvider::getShaderManager().getShader("text");
 	}
+
 	textShader->bind();
 	textShader->setUniform("projection", projection);
 	textShader->setUniform("view", glm::mat4(1.0f));
@@ -48,11 +53,6 @@ void MainMenuState::update(float delta, const InputState& input) {
 	for (auto it = buttons.begin(); it != buttons.end(); ++it) {
 		(*it).render();
 	}
-}
-
-void MainMenuState::handleInput(const InputState& input) {
-	handleWindowResize(input);
-	handleMouseButton(input);
 }
 
 void MainMenuState::handleWindowResize(const InputState& input) {

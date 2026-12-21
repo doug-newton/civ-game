@@ -31,9 +31,12 @@ void Game::run() {
 
 		window.pollEvents();
 		window.clearBuffers();
+
 		const InputState& input = poller.getInput();
 
-		currentGameState->update(delta, input);
+		currentGameState->handleInput(input);
+		currentGameState->update(delta);
+		currentGameState->render();
 
 		window.swapBuffers();
 		poller.clearEvents();

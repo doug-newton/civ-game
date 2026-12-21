@@ -10,8 +10,8 @@ class Camera {
 
 		Camera() = default;
 
-		void update(float delta, const InputState& input);
 		void handleInput(const InputState& input);
+		void update(float delta);
 
 		void handleWindowResize(const InputState& input);
 		void updateWindowSize(glm::vec2 windowSize);

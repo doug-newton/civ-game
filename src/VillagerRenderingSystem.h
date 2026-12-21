@@ -10,10 +10,14 @@
 #include <memory>
 
 class VillagerRenderingSystem {
+
 	public:
-		void renderVillagers(std::vector<Villager>& villagers, float delta);
+
+		void update(float delta);
+		void renderVillagers(std::vector<Villager>& villagers);
 
 	private:
+
 		void init();
 		bool isInit { false };
 
