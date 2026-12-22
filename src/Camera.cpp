@@ -35,6 +35,18 @@ void Camera::handleWindowResize(const InputState& input) {
 void Camera::updateWindowSize(glm::vec2 windowSize) {
 	windowWidth = windowSize.x;
 	windowHeight = windowSize.y;
+
+	projection = glm::ortho(
+		-windowWidth/2,  windowWidth/2,
+		 windowHeight/2, -windowHeight/2,
+		-1.0f, 1.0f
+	);
+
+	windowProjection = glm::ortho(
+		 0.0f, windowWidth,
+		 windowHeight, 0.0f,
+		-1.0f, 1.0f
+	);
 }
 
 void Camera::handleKeyboard(const InputState& input) {
@@ -193,6 +205,24 @@ glm::mat4 Camera::createViewMatrix() {
 	view = glm::translate(view, position);
 	view = glm::scale(view, zoom);
 	return view;
+}
+
+const glm::mat4& Camera::getProjectionMatrix() {
+	return projection;
+}
+
+glm::vec2 Camera::getWorldPosition(glm::vec2 screenCoords) {
+	/*
+	 * Convert the screen cursor position to NDC [-1, +1].
+	 * Then, reverse the transformation from world to screen
+	 * to get to the position in the world.
+	 */
+	glm::vec4 world_pos(screenCoords.x, screenCoords.y, 0.0f, 1.0f);
+	world_pos = windowProjection * world_pos;
+	glm::mat4 worldToScreen = projection * createViewMatrix();
+	world_pos = glm::inverse(worldToScreen) * world_pos;
+
+	return glm::vec2(world_pos);
 }
 
 void Camera::setLocked(bool value) {

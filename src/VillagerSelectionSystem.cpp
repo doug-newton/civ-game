@@ -5,11 +5,22 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-void VillagerSelectionSystem::onClick(
-		std::vector<Villager>& villagers,
-		const InputState& input,
-		glm::vec2 world_pos
-) {
+VillagerSelectionSystem::VillagerSelectionSystem(VillagerPool& villagerPool, Camera& camera)
+	:
+		villagerPool(villagerPool),
+		camera(camera)
+{
+}
+
+void VillagerSelectionSystem::handleInput(const InputState& input) {
+	handleMouseButton(input);
+	handleMousePosition(input);
+}
+
+void VillagerSelectionSystem::handleMouseButton(const InputState& input) {
+	std::vector<Villager>& villagers = villagerPool.getVillagers();
+	glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
+
 	if (input.mouseWasPressed(Mouse::LEFT)) {
 		leftButtonDown = true;
 		dragStartPos.x = dragEndPos.x = world_pos.x;
@@ -83,10 +94,16 @@ void VillagerSelectionSystem::onClick(
 	}
 }
 
-void VillagerSelectionSystem::onMouseMove(glm::vec2 world_pos) {
+void VillagerSelectionSystem::handleMousePosition(const InputState& input) {
+	if (!input.mouseWasMoved()) {
+		return;
+	}
+
 	if (!leftButtonDown) {
 		return;
 	}
+
+	glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
 
 	dragEndPos.x = world_pos.x;
 	dragEndPos.y = world_pos.y;
@@ -102,7 +119,7 @@ void VillagerSelectionSystem::onMouseMove(glm::vec2 world_pos) {
 	}
 }
 
-void VillagerSelectionSystem::renderDragBox() {
+void VillagerSelectionSystem::render() {
 	if (!dragging) {
 		return;
 	}
@@ -119,6 +136,8 @@ void VillagerSelectionSystem::renderDragBox() {
 	model = glm::scale(model, glm::abs(glm::vec3(dragSize, 1.0f)));
 
 	dragBoxShader->bind();
+	dragBoxShader->setUniform("projection", camera.getProjectionMatrix());
+	dragBoxShader->setUniform("view", camera.createViewMatrix());
 	dragBoxShader->setUniform("model", model);
 	dragBoxShader->setUniform("color", glm::vec3(1.0f, 1.0f, 1.0f));
 

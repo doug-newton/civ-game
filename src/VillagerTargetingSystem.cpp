@@ -1,14 +1,24 @@
 #include "VillagerTargetingSystem.h"
-#include "glad_and_glfw.h"
 
-void VillagerTargetingSystem::onClick(
-		std::vector<Villager>& villagers,
-		const InputState& input,
-		glm::vec2 world_pos
-) {
+VillagerTargetingSystem::VillagerTargetingSystem(VillagerPool& villagerPool, Camera& camera)
+	:
+		villagerPool(villagerPool),
+		camera(camera)
+{
+}
+
+void VillagerTargetingSystem::handleInput(const InputState& input) {
+	handleMouseButton(input);
+}
+
+void VillagerTargetingSystem::handleMouseButton(const InputState& input) {
 	if (!input.mouseWasReleased(Mouse::RIGHT)) {
 		return;
 	}
+
+	std::vector<Villager>& villagers = villagerPool.getVillagers();
+
+	glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
 
 	int num_selected = 0;
 	glm::vec3 average_start_pos(0.0f);

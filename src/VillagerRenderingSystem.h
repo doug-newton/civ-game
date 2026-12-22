@@ -1,7 +1,8 @@
 #ifndef VILLAGER_RENDERING_SYSTEM_H
 #define VILLAGER_RENDERING_SYSTEM_H
 
-#include "Villager.h"
+#include "VillagerPool.h"
+#include "Camera.h"
 #include "Shader.h"
 #include "Vao.h"
 #include "Texture.h"
@@ -13,10 +14,15 @@ class VillagerRenderingSystem {
 
 	public:
 
+		VillagerRenderingSystem(VillagerPool& villagerPool, Camera& camera);
+
 		void frameUpdate(float delta);
-		void renderVillagers(std::vector<Villager>& villagers);
+		void render();
 
 	private:
+
+		VillagerPool& villagerPool;
+		Camera& camera;
 
 		void init();
 		bool isInit { false };

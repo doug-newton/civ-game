@@ -1,8 +1,8 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
-#include "Shader.h"
 #include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 #include "InputState.h"
 
 class Camera {
@@ -20,10 +20,15 @@ class Camera {
 		void handleMousePosition(const InputState& input);
 
 		glm::mat4 createViewMatrix();
+		const glm::mat4& getProjectionMatrix();
+		glm::vec2 getWorldPosition(glm::vec2 screenCoords);
 
 		void setLocked(bool value);
 
 	private:
+
+		glm::mat4 projection { 1.0f };
+		glm::mat4 windowProjection { 1.0f };
 
 		bool locked { false };
 

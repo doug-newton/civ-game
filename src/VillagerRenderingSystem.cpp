@@ -3,6 +3,13 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+VillagerRenderingSystem::VillagerRenderingSystem(VillagerPool& villagerPool, Camera& camera)
+	:
+		villagerPool(villagerPool),
+		camera(camera)
+{
+}
+
 void VillagerRenderingSystem::frameUpdate(float delta) {
 	frameTick += delta;
 	while (frameTick >= frameTickRate) {
@@ -12,10 +19,12 @@ void VillagerRenderingSystem::frameUpdate(float delta) {
 	frame %= 8; // 8 frames per directed animation
 }
 
-void VillagerRenderingSystem::renderVillagers(std::vector<Villager>& villagers) {
+void VillagerRenderingSystem::render() {
 	if (!isInit) {
 		init();
 	}
+
+	std::vector<Villager>& villagers = villagerPool.getVillagers();
 
 	std::vector<VillagerInstanceData> buffer;
 	buffer.reserve(villagers.size());
@@ -36,6 +45,8 @@ void VillagerRenderingSystem::renderVillagers(std::vector<Villager>& villagers) 
 	glBufferSubData(GL_ARRAY_BUFFER, 0, buffer.size() * sizeof(VillagerInstanceData), buffer.data());
 
 	shader->bind();
+	shader->setUniform("projection", camera.getProjectionMatrix());
+	shader->setUniform("view", camera.createViewMatrix());
 	shader->setUniformTexture("textureUnit", spritesheet->getID());
 
 	spritesheetVao.bind();
