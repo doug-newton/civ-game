@@ -60,16 +60,19 @@ void Camera::handleMouseWheel(const InputState& input) {
 	}
 
 	glm::dvec2 scroll = input.getScrollAmount();
+	glm::vec2 beforeZoom = getWorldPosition(input.getMousePosition());
 
 	if (scroll.y < 0.0) {
-		zoom -= zoomSpeed;
-		if (zoom < minZoomLevel) {
-			zoom = minZoomLevel;
-		}
+		zoom /= zoomFactor;
 	}
 	else if (scroll.y > 0.0) {
-		zoom += zoomSpeed;
+		zoom *= zoomFactor;
 	}
+
+	zoom = glm::clamp(zoom, minZoomLevel, maxZoomLevel);
+
+	glm::vec2 afterZoom = getWorldPosition(input.getMousePosition());
+	center += beforeZoom - afterZoom;
 }
 
 void Camera::handlePanControls(const InputState& input) {

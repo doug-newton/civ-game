@@ -32,11 +32,13 @@ class Camera {
 
 		glm::vec2 windowSize { 0.0f, 0.0f };
 		glm::vec2 center { 0.0f, 0.0f };
+
 		float zoom { 1.0f };
+		static constexpr float zoomFactor { 1.1f };
+		static constexpr float minZoomLevel { 0.05f };
+		static constexpr float maxZoomLevel { 8.0f };
 
 		float moveSpeed { 100.0f };
-		float zoomSpeed { 0.1f };
-		float minZoomLevel { 0.05f };
 		float gutterSize { 50.0f };
 
 		bool movingLeft { false };
