@@ -5,7 +5,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-VillagerSelectionSystem::VillagerSelectionSystem(VillagerPool& villagerPool, Camera& camera)
+VillagerSelectionSystem::VillagerSelectionSystem(VillagerPool& villagerPool, const Camera& camera)
 	:
 		villagerPool(villagerPool),
 		camera(camera)

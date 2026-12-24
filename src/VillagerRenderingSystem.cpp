@@ -3,7 +3,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-VillagerRenderingSystem::VillagerRenderingSystem(VillagerPool& villagerPool, Camera& camera)
+VillagerRenderingSystem::VillagerRenderingSystem(VillagerPool& villagerPool, const Camera& camera)
 	:
 		villagerPool(villagerPool),
 		camera(camera)

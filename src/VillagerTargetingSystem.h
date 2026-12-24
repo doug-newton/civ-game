@@ -8,7 +8,7 @@
 class VillagerTargetingSystem {
 
 	public:
-		VillagerTargetingSystem(VillagerPool& villagerPool, Camera& camera);
+		VillagerTargetingSystem(VillagerPool& villagerPool, const Camera& camera);
 
 		void handleInput(const InputState& input);
 
@@ -17,7 +17,7 @@ class VillagerTargetingSystem {
 		void handleMouseButton(const InputState& input);
 
 		VillagerPool& villagerPool;
-		Camera& camera;
+		const Camera& camera;
 
 };
 

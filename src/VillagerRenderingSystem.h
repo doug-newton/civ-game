@@ -14,7 +14,7 @@ class VillagerRenderingSystem {
 
 	public:
 
-		VillagerRenderingSystem(VillagerPool& villagerPool, Camera& camera);
+		VillagerRenderingSystem(VillagerPool& villagerPool, const Camera& camera);
 
 		void frameUpdate(float delta);
 		void render();
@@ -22,7 +22,7 @@ class VillagerRenderingSystem {
 	private:
 
 		VillagerPool& villagerPool;
-		Camera& camera;
+		const Camera& camera;
 
 		void init();
 		bool isInit { false };

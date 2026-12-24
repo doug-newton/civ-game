@@ -11,7 +11,7 @@
 class VillagerSelectionSystem {
 	public:
 
-		VillagerSelectionSystem(VillagerPool& villagerPool, Camera& camera);
+		VillagerSelectionSystem(VillagerPool& villagerPool, const Camera& camera);
 
 		void handleInput(const InputState& input);
 
@@ -25,7 +25,7 @@ class VillagerSelectionSystem {
 		void handleMousePosition(const InputState& input);
 
 		VillagerPool& villagerPool;
-		Camera& camera;
+		const Camera& camera;
 
 		bool leftButtonDown { false };
 		bool dragging { false };
