@@ -12,20 +12,19 @@ class Camera {
 
 		void handleInput(const InputState& input);
 		void frameUpdate(float delta);
-
-		void handlePanControls(const InputState& input);
-
-		void handleWindowResize(const InputState& input);
 		void updateWindowSize(glm::vec2 windowSize);
-		void handleMouseWheel(const InputState& input);
 
-		glm::mat4 createViewMatrix();
-		const glm::mat4& getProjectionMatrix();
-		glm::vec2 getWorldPosition(glm::vec2 screenCoords);
+		glm::mat4 createViewMatrix() const;
+		const glm::mat4& getProjectionMatrix() const;
+		glm::vec2 getWorldPosition(glm::vec2 screenCoords) const;
 
 		void setLocked(bool value);
 
 	private:
+
+		void handleWindowResize(const InputState& input);
+		void handleMouseWheel(const InputState& input);
+		void handlePanControls(const InputState& input);
 
 		glm::mat4 projection { 1.0f };
 

@@ -17,14 +17,6 @@ void Camera::frameUpdate(float delta) {
 	center += direction * (moveSpeed / zoom) * delta;
 }
 
-void Camera::handleWindowResize(const InputState& input) {
-	if (!input.windowWasResized()) {
-		return;
-	}
-
-	updateWindowSize(input.getWindowSize());
-}
-
 void Camera::updateWindowSize(glm::vec2 windowSize) {
 	this->windowSize = windowSize;
 
@@ -33,6 +25,33 @@ void Camera::updateWindowSize(glm::vec2 windowSize) {
 		 windowSize.y/2, -windowSize.y/2,
 		-1.0f, 1.0f
 	);
+}
+
+glm::mat4 Camera::createViewMatrix() const {
+	glm::mat4 view(1.0f);
+	view = glm::scale(view, glm::vec3(zoom, zoom, 1.0f));
+	view = glm::translate(view, -glm::vec3(center, 0.0f));
+	return view;
+}
+
+const glm::mat4& Camera::getProjectionMatrix() const {
+	return projection;
+}
+
+glm::vec2 Camera::getWorldPosition(glm::vec2 screenCoords) const {
+	return center + (screenCoords - windowSize / 2.0f) / zoom;
+}
+
+void Camera::setLocked(bool value) {
+	locked = value;
+}
+
+void Camera::handleWindowResize(const InputState& input) {
+	if (!input.windowWasResized()) {
+		return;
+	}
+
+	updateWindowSize(input.getWindowSize());
 }
 
 void Camera::handleMouseWheel(const InputState& input) {
@@ -101,23 +120,4 @@ void Camera::handlePanControls(const InputState& input) {
 	rightIndicatedBefore = rightIndicatedNow;
 	upIndicatedBefore = upIndicatedNow;
 	downIndicatedBefore = downIndicatedNow;
-}
-
-glm::mat4 Camera::createViewMatrix() {
-	glm::mat4 view(1.0f);
-	view = glm::scale(view, glm::vec3(zoom, zoom, 1.0f));
-	view = glm::translate(view, -glm::vec3(center, 0.0f));
-	return view;
-}
-
-const glm::mat4& Camera::getProjectionMatrix() {
-	return projection;
-}
-
-glm::vec2 Camera::getWorldPosition(glm::vec2 screenCoords) {
-	return center + (screenCoords - windowSize / 2.0f) / zoom;
-}
-
-void Camera::setLocked(bool value) {
-	locked = value;
 }
