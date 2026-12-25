@@ -79,6 +79,8 @@ target_include_directories(civ_game PRIVATE src/)
 
 target_sources(civ_game
 	PRIVATE
+		src/ecs/EntityId.cpp
+		src/ecs/EntityRegistry.cpp
 		src/Alignment.cpp
 		src/Button.cpp
 		src/Camera.cpp
