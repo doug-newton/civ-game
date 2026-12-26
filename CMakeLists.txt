@@ -112,6 +112,7 @@ target_sources(civ_game
 		src/VillagerSelectionSystem.cpp
 		src/VillagerTargetingSystem.cpp
 		src/Window.cpp
+		src/World.cpp
 		src/files.cpp
 		src/main.cpp
 )
