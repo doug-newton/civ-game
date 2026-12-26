@@ -3,7 +3,6 @@
 
 #include "GameState.h"
 #include "Camera.h"
-#include "VillagerPool.h"
 #include "World.h"
 #include "VillagerMovementSystem.h"
 #include "VillagerRenderingSystem.h"
@@ -30,7 +29,6 @@ class PlayState : public GameState {
 
 		Camera camera;
 
-		VillagerPool villagerPool;
 		World world;
 
 		VillagerMovementSystem villagerMovementSystem;

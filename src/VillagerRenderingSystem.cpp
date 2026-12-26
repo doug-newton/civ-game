@@ -4,9 +4,8 @@
 #include <glm/gtc/type_ptr.hpp>
 #include <cstddef>
 
-VillagerRenderingSystem::VillagerRenderingSystem(VillagerPool& villagerPool, World& world, const Camera& camera)
+VillagerRenderingSystem::VillagerRenderingSystem(World& world, const Camera& camera)
 	:
-		villagerPool(villagerPool),
 		world(world),
 		camera(camera)
 {

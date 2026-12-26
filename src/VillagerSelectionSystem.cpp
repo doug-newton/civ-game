@@ -6,9 +6,8 @@
 #include <glm/gtc/type_ptr.hpp>
 #include <cstddef>
 
-VillagerSelectionSystem::VillagerSelectionSystem(VillagerPool& villagerPool, World& world, const Camera& camera)
+VillagerSelectionSystem::VillagerSelectionSystem(World& world, const Camera& camera)
 	:
-		villagerPool(villagerPool),
 		world(world),
 		camera(camera)
 {

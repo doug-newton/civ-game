@@ -3,12 +3,11 @@
 PlayState::PlayState(Game *game)
 	:
 		GameState(game),
-		villagerPool(1),
 		world(MAX_ENTITIES),
-		villagerMovementSystem(villagerPool, world),
-		villagerRenderingSystem(villagerPool, world, camera),
-		villagerSelectionSystem(villagerPool, world, camera),
-		villagerTargetingSystem(villagerPool, world, camera)
+		villagerMovementSystem(world),
+		villagerRenderingSystem(world, camera),
+		villagerSelectionSystem(world, camera),
+		villagerTargetingSystem(world, camera)
 {
 }
 

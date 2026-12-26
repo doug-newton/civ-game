@@ -2,9 +2,8 @@
 #include <glm/glm.hpp>
 #include <cstddef>
 
-VillagerMovementSystem::VillagerMovementSystem(VillagerPool& villagerPool, World& world)
+VillagerMovementSystem::VillagerMovementSystem(World& world)
 	:
-		villagerPool(villagerPool),
 		world(world)
 {
 }
