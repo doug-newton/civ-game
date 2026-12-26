@@ -27,6 +27,8 @@ class PlayState : public GameState {
 
 	private:
 
+		void initVillagers(std::size_t numVillagers);
+
 		Camera camera;
 
 		World world;
