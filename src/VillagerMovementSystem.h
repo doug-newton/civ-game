@@ -9,6 +9,9 @@ class VillagerMovementSystem {
 	public:
 		void updatePositions(std::vector<Villager>& villagers, float delta);
 
+	private:
+		int calculateDirection(glm::vec3 normal);
+
 };
 
 #endif
