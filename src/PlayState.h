@@ -4,10 +4,13 @@
 #include "GameState.h"
 #include "Camera.h"
 #include "VillagerPool.h"
+#include "World.h"
 #include "VillagerMovementSystem.h"
 #include "VillagerRenderingSystem.h"
 #include "VillagerSelectionSystem.h"
 #include "VillagerTargetingSystem.h"
+
+#include <cstddef>
 
 class PlayState : public GameState {
 
@@ -28,11 +31,14 @@ class PlayState : public GameState {
 		Camera camera;
 
 		VillagerPool villagerPool;
+		World world;
 
 		VillagerMovementSystem villagerMovementSystem;
 		VillagerRenderingSystem villagerRenderingSystem;
 		VillagerSelectionSystem villagerSelectionSystem;
 		VillagerTargetingSystem villagerTargetingSystem;
+
+		static constexpr std::size_t MAX_ENTITIES { 100 };
 };
 
 #endif

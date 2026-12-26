@@ -4,11 +4,12 @@
 #include <vector>
 #include "Villager.h"
 #include "VillagerPool.h"
+#include "World.h"
 
 class VillagerMovementSystem {
 
 	public:
-		VillagerMovementSystem(VillagerPool& villagerPool);
+		VillagerMovementSystem(VillagerPool& villagerPool, World& world);
 
 		void fixedUpdate(float delta);
 
@@ -17,6 +18,7 @@ class VillagerMovementSystem {
 		int calculateDirection(glm::vec3 normal);
 
 		VillagerPool& villagerPool;
+		World& world;
 
 };
 

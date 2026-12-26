@@ -1,8 +1,9 @@
 #include "VillagerTargetingSystem.h"
 
-VillagerTargetingSystem::VillagerTargetingSystem(VillagerPool& villagerPool, const Camera& camera)
+VillagerTargetingSystem::VillagerTargetingSystem(VillagerPool& villagerPool, World& world, const Camera& camera)
 	:
 		villagerPool(villagerPool),
+		world(world),
 		camera(camera)
 {
 }

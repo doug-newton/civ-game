@@ -2,6 +2,7 @@
 #define VILLAGER_RENDERING_SYSTEM_H
 
 #include "VillagerPool.h"
+#include "World.h"
 #include "Camera.h"
 #include "Shader.h"
 #include "Vao.h"
@@ -14,7 +15,7 @@ class VillagerRenderingSystem {
 
 	public:
 
-		VillagerRenderingSystem(VillagerPool& villagerPool, const Camera& camera);
+		VillagerRenderingSystem(VillagerPool& villagerPool, World& world, const Camera& camera);
 
 		void frameUpdate(float delta);
 		void render();
@@ -22,6 +23,7 @@ class VillagerRenderingSystem {
 	private:
 
 		VillagerPool& villagerPool;
+		World& world;
 		const Camera& camera;
 
 		void init();

@@ -1,9 +1,10 @@
 #include "VillagerMovementSystem.h"
 #include <glm/glm.hpp>
 
-VillagerMovementSystem::VillagerMovementSystem(VillagerPool& villagerPool)
+VillagerMovementSystem::VillagerMovementSystem(VillagerPool& villagerPool, World& world)
 	:
-		villagerPool(villagerPool)
+		villagerPool(villagerPool),
+		world(world)
 {
 }
 

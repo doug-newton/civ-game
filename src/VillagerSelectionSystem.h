@@ -2,6 +2,7 @@
 #define VILLAGER_SELECTION_SYSTEM_H
 
 #include "VillagerPool.h"
+#include "World.h"
 #include "Camera.h"
 #include "InputState.h"
 #include <memory>
@@ -11,7 +12,7 @@
 class VillagerSelectionSystem {
 	public:
 
-		VillagerSelectionSystem(VillagerPool& villagerPool, const Camera& camera);
+		VillagerSelectionSystem(VillagerPool& villagerPool, World& world, const Camera& camera);
 
 		void handleInput(const InputState& input);
 
@@ -25,6 +26,7 @@ class VillagerSelectionSystem {
 		void handleMousePosition(const InputState& input);
 
 		VillagerPool& villagerPool;
+		World& world;
 		const Camera& camera;
 
 		bool leftButtonDown { false };
