@@ -2,6 +2,7 @@
 #include "ResourceProvider.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <cstddef>
 
 VillagerRenderingSystem::VillagerRenderingSystem(VillagerPool& villagerPool, World& world, const Camera& camera)
 	:
@@ -21,9 +22,10 @@ void VillagerRenderingSystem::frameUpdate(float delta) {
 		frameStep ++;
 	}
 
-	for (Villager& villager: villagerPool.getVillagers()) {
-		villager.frame += frameStep;
-		villager.frame %= 8;
+	for (std::size_t i = 0; i < world.sprites.size(); ++ i) {
+		AnimatedSprite *sprite = world.sprites.componentAt(i);
+		sprite->frame += frameStep;
+		sprite->frame %= 8;
 	}
 }
 
@@ -32,22 +34,32 @@ void VillagerRenderingSystem::render() {
 		init();
 	}
 
-	std::vector<Villager>& villagers = villagerPool.getVillagers();
+	std::size_t num_sprites = world.sprites.size();
 
 	std::vector<VillagerInstanceData> buffer;
-	buffer.reserve(villagers.size());
 
-	for (Villager& villager: villagers) {
+	buffer.reserve(num_sprites);
+
+	for (std::size_t i = 0; i < num_sprites; ++ i) {
+		AnimatedSprite *sprite = world.sprites.componentAt(i);
+
+		ecs::EntityId owner = world.sprites.ownerAt(i);
+		Transform *transform = world.transforms.get(owner);
+
+		if (transform == nullptr) {
+			continue;
+		}
+
 		GLuint sprite_index =
-			villager.animation * 128
-			+ villager.direction * 8
-			+ villager.frame;
+			sprite->animation * 128
+			+ sprite->direction * 8
+			+ sprite->frame;
 
 		buffer.push_back({
-			villager.position.x,
-			villager.position.y,
-			villager.size.x,
-			villager.size.y,
+			transform->position.x,
+			transform->position.y,
+			transform->size.x,
+			transform->size.y,
 			sprite_index
 		});
 	}

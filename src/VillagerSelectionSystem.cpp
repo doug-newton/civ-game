@@ -4,6 +4,7 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <cstddef>
 
 VillagerSelectionSystem::VillagerSelectionSystem(VillagerPool& villagerPool, World& world, const Camera& camera)
 	:
@@ -19,7 +20,6 @@ void VillagerSelectionSystem::handleInput(const InputState& input) {
 }
 
 void VillagerSelectionSystem::handleMouseButton(const InputState& input) {
-	std::vector<Villager>& villagers = villagerPool.getVillagers();
 	glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
 
 	if (input.mouseWasPressed(Mouse::LEFT)) {
@@ -44,15 +44,24 @@ void VillagerSelectionSystem::handleMouseButton(const InputState& input) {
 			float drag_top = dragMidpoint.y - dragSize.y/2;
 			float drag_bottom = dragMidpoint.y + dragSize.y/2;
 
-			for (Villager& villager: villagers) {
-				left = villager.position.x - villager.size.x/2;
-				right = villager.position.x + villager.size.x/2;
-				top = villager.position.y - villager.size.y/2;
-				bottom = villager.position.y + villager.size.y/2;
+			for (std::size_t i = 0; i < world.selectors.size(); ++ i) {
+				Selector *selector = world.selectors.componentAt(i);
+
+				ecs::EntityId owner = world.selectors.ownerAt(i);
+				Transform *transform = world.transforms.get(owner);
+
+				if (transform == nullptr) {
+					continue;
+				}
+
+				left = transform->position.x - transform->size.x/2;
+				right = transform->position.x + transform->size.x/2;
+				top = transform->position.y - transform->size.y/2;
+				bottom = transform->position.y + transform->size.y/2;
 
 				//	if no mods, then update to false (false && selected = false)
 				//	if mods, then leave it unchanged (true && selected = selected)
-				villager.selected = (shiftClick || ctrlClick) && villager.selected;
+				selector->selected = (shiftClick || ctrlClick) && selector->selected;
 
 				if (drag_right < left) continue;
 				if (drag_left > right) continue;
@@ -61,7 +70,7 @@ void VillagerSelectionSystem::handleMouseButton(const InputState& input) {
 
 				//	if shift or no mods, then select
 				//	if ctrl, then deselect
-				villager.selected = !ctrlClick;
+				selector->selected = !ctrlClick;
 			}
 		}
 		else {
@@ -70,15 +79,24 @@ void VillagerSelectionSystem::handleMouseButton(const InputState& input) {
 			float top;
 			float bottom;
 
-			for (Villager& villager: villagers) {
-				left = villager.position.x - villager.size.x/2;
-				right = villager.position.x + villager.size.x/2;
-				top = villager.position.y - villager.size.y/2;
-				bottom = villager.position.y + villager.size.y/2;
+			for (std::size_t i = 0; i < world.selectors.size(); ++ i) {
+				Selector *selector = world.selectors.componentAt(i);
+
+				ecs::EntityId owner = world.selectors.ownerAt(i);
+				Transform *transform = world.transforms.get(owner);
+
+				if (transform == nullptr) {
+					continue;
+				}
+
+				left = transform->position.x - transform->size.x/2;
+				right = transform->position.x + transform->size.x/2;
+				top = transform->position.y - transform->size.y/2;
+				bottom = transform->position.y + transform->size.y/2;
 
 				//	if no mods, then update to false (false && selected = false)
 				//	if mods, then leave it unchanged (true && selected = selected)
-				villager.selected = (shiftClick || ctrlClick) && villager.selected;
+				selector->selected = (shiftClick || ctrlClick) && selector->selected;
 
 				if (world_pos.x < left) continue;
 				if (world_pos.x > right) continue;
@@ -87,7 +105,7 @@ void VillagerSelectionSystem::handleMouseButton(const InputState& input) {
 
 				//	if shift or no mods, then select
 				//	if ctrl, then deselect
-				villager.selected = !ctrlClick;
+				selector->selected = !ctrlClick;
 			}
 		}
 

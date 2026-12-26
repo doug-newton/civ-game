@@ -1,5 +1,6 @@
 #include "VillagerMovementSystem.h"
 #include <glm/glm.hpp>
+#include <cstddef>
 
 VillagerMovementSystem::VillagerMovementSystem(VillagerPool& villagerPool, World& world)
 	:
@@ -10,46 +11,55 @@ VillagerMovementSystem::VillagerMovementSystem(VillagerPool& villagerPool, World
 
 void VillagerMovementSystem::fixedUpdate(float fixedDelta) {
 
-	for (Villager& villager: villagerPool.getVillagers()) {
+	for (std::size_t i = 0; i < world.movers.size(); ++ i) {
+		TargetedMover *mover = world.movers.componentAt(i);
 
-		if (!villager.moving) {
+		if (!mover->moving) {
 			continue;
 		}
 
-		if (villager.target == villager.position) {
-			villager.moving = false;
-			villager.animation = 0; // idle
+		ecs::EntityId owner = world.movers.ownerAt(i);
+		Transform *transform = world.transforms.get(owner);
+		AnimatedSprite *sprite = world.sprites.get(owner);
+
+		if (transform == nullptr || sprite == nullptr) {
 			continue;
 		}
 
-		glm::vec3 diff_1 = villager.target - villager.position;
+		if (mover->target == transform->position) {
+			mover->moving = false;
+			sprite->animation = 0; // idle
+			continue;
+		}
 
-		if (!villager.aimed) {
+		glm::vec3 diff_1 = mover->target - transform->position;
+
+		if (!mover->aimed) {
 			glm::vec3 normal = glm::normalize(diff_1);
 
-			villager.velocity = normal * villager.speed;
-			villager.direction = calculateDirection(normal);
+			mover->velocity = normal * mover->speed;
+			mover->aimed = true;
 
-			villager.animation = 1; // walking
-			villager.aimed = true;
+			sprite->direction = calculateDirection(normal);
+			sprite->animation = 1; // walking
 		}
 
-		villager.position += villager.velocity * fixedDelta;
+		transform->position += mover->velocity * fixedDelta;
 
-		glm::vec3 diff_2 = villager.target - villager.position;
+		glm::vec3 diff_2 = mover->target - transform->position;
 
 		//	Check whether the signs of the differences on each axis have changed.
 		//	If they've changed, then we've overstepped the target, so snap to
 		//	the target coord and stop moving in that axis to prevent twitching.
 
 		if (diff_1.x * diff_2.x <= 0.0f) {
-			villager.position.x = villager.target.x;
-			villager.velocity.x = 0.0f;
+			transform->position.x = mover->target.x;
+			mover->velocity.x = 0.0f;
 		}
 
 		if (diff_1.y * diff_2.y <= 0.0f) {
-			villager.position.y = villager.target.y;
-			villager.velocity.y = 0.0f;
+			transform->position.y = mover->target.y;
+			mover->velocity.y = 0.0f;
 		}
 
 	}

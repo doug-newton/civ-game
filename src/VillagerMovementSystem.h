@@ -5,6 +5,7 @@
 #include "Villager.h"
 #include "VillagerPool.h"
 #include "World.h"
+#include "VillagerComponents.h"
 
 class VillagerMovementSystem {
 
