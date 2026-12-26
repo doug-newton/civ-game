@@ -4,6 +4,7 @@ PlayState::PlayState(Game *game)
 	:
 		GameState(game),
 		villagerPool(1),
+		villagerMovementSystem(villagerPool),
 		villagerRenderingSystem(villagerPool, camera),
 		villagerSelectionSystem(villagerPool, camera),
 		villagerTargetingSystem(villagerPool, camera)
@@ -24,7 +25,7 @@ void PlayState::frameUpdate(float delta) {
 }
 
 void PlayState::fixedUpdate(float fixedDelta) {
-	villagerMovementSystem.updatePositions(villagerPool.getVillagers(), fixedDelta);
+	villagerMovementSystem.fixedUpdate(fixedDelta);
 }
 
 void PlayState::render() {

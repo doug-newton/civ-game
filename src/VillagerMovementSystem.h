@@ -3,14 +3,20 @@
 
 #include <vector>
 #include "Villager.h"
+#include "VillagerPool.h"
 
 class VillagerMovementSystem {
 
 	public:
-		void updatePositions(std::vector<Villager>& villagers, float delta);
+		VillagerMovementSystem(VillagerPool& villagerPool);
+
+		void fixedUpdate(float delta);
 
 	private:
+
 		int calculateDirection(glm::vec3 normal);
+
+		VillagerPool& villagerPool;
 
 };
 

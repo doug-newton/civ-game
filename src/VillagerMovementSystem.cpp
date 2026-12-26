@@ -1,9 +1,15 @@
 #include "VillagerMovementSystem.h"
 #include <glm/glm.hpp>
 
-void VillagerMovementSystem::updatePositions(std::vector<Villager>& villagers, float delta) {
+VillagerMovementSystem::VillagerMovementSystem(VillagerPool& villagerPool)
+	:
+		villagerPool(villagerPool)
+{
+}
 
-	for (Villager& villager: villagers) {
+void VillagerMovementSystem::fixedUpdate(float fixedDelta) {
+
+	for (Villager& villager: villagerPool.getVillagers()) {
 
 		if (!villager.moving) {
 			continue;
@@ -27,7 +33,7 @@ void VillagerMovementSystem::updatePositions(std::vector<Villager>& villagers, f
 			villager.aimed = true;
 		}
 
-		villager.position += villager.velocity * delta;
+		villager.position += villager.velocity * fixedDelta;
 
 		glm::vec3 diff_2 = villager.target - villager.position;
 
