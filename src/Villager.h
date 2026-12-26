@@ -16,6 +16,7 @@ struct Villager {
 
 	int direction { 0 };
 	int animation { 0 };
+	int frame { 0 };
 };
 
 #endif

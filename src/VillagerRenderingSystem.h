@@ -35,7 +35,6 @@ class VillagerRenderingSystem {
 
 		float frameTickRate { 0.1f };
 		float frameTick { 0.0f };
-		int frame { 0 };
 
 		Vao createSpritesheetVao();
 		GLuint instanceBufferID;

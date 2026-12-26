@@ -11,12 +11,19 @@ VillagerRenderingSystem::VillagerRenderingSystem(VillagerPool& villagerPool, con
 }
 
 void VillagerRenderingSystem::frameUpdate(float delta) {
+	int frameStep = 0;
+
 	frameTick += delta;
+
 	while (frameTick >= frameTickRate) {
 		frameTick -= frameTickRate;
-		frame ++;
+		frameStep ++;
 	}
-	frame %= 8; // 8 frames per directed animation
+
+	for (Villager& villager: villagerPool.getVillagers()) {
+		villager.frame += frameStep;
+		villager.frame %= 8;
+	}
 }
 
 void VillagerRenderingSystem::render() {
@@ -30,7 +37,10 @@ void VillagerRenderingSystem::render() {
 	buffer.reserve(villagers.size());
 
 	for (Villager& villager: villagers) {
-		GLuint sprite_index = villager.animation * 128 + villager.direction * 8 + frame;
+		GLuint sprite_index =
+			villager.animation * 128
+			+ villager.direction * 8
+			+ villager.frame;
 
 		buffer.push_back({
 			villager.position.x,
