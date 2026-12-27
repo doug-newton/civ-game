@@ -1,5 +1,7 @@
 #include "VillagerTargetingSystem.h"
 #include <cstddef>
+#include "ecs/EntityId.h"
+#include "ecs/View.h"
 
 VillagerTargetingSystem::VillagerTargetingSystem(World& world, const Camera& camera)
 	:
@@ -22,21 +24,13 @@ void VillagerTargetingSystem::handleMouseButton(const InputState& input) {
 	int num_selected = 0;
 	glm::vec3 average_start_pos(0.0f);
 
-	for (std::size_t i = 0; i < world.selectors.size(); ++ i) {
-		Selector *selector = world.selectors.componentAt(i);
-		
-		ecs::EntityId owner = world.selectors.ownerAt(i);
-		Transform *transform = world.transforms.get(owner);
-
-		if (transform == nullptr) {
-			continue;
-		}
-
-		if (selector->selected) {
+	ecs::View(world.selectors, world.transforms)
+	.forEach([&](ecs::EntityId, Selector& selector, Transform& transform) {
+		if (selector.selected) {
 			num_selected ++;
-			average_start_pos += transform->position;
+			average_start_pos += transform.position;
 		}
-	}
+	});
 
 	if (num_selected == 0) {
 		return;
@@ -44,24 +38,14 @@ void VillagerTargetingSystem::handleMouseButton(const InputState& input) {
 
 	average_start_pos /= num_selected;
 
-	for (std::size_t i = 0; i < world.selectors.size(); ++ i) {
-		Selector *selector = world.selectors.componentAt(i);
+	ecs::View(world.selectors, world.movers, world.transforms)
+	.forEach([&](ecs::EntityId, Selector& selector, TargetedMover& mover, Transform& transform) {
+		if (selector.selected) {
+			mover.moving = true;
+			mover.aimed = false;
 
-		ecs::EntityId owner = world.selectors.ownerAt(i);
-		Transform *transform = world.transforms.get(owner);
-		TargetedMover *mover = world.movers.get(owner);
-
-		if (transform == nullptr || mover == nullptr) {
-			continue;
+			mover.target = transform.position - average_start_pos + glm::vec3(world_pos.x, world_pos.y, 0.0f);
 		}
-
-		if (selector->selected) {
-
-			mover->moving = true;
-			mover->aimed = false;
-
-			mover->target = transform->position - average_start_pos + glm::vec3(world_pos.x, world_pos.y, 0.0f);
-		}
-	}
+	});
 
 }

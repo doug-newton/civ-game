@@ -3,6 +3,8 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <cstddef>
+#include "ecs/EntityId.h"
+#include "ecs/View.h"
 
 VillagerRenderingSystem::VillagerRenderingSystem(World& world, const Camera& camera)
 	:
@@ -21,11 +23,11 @@ void VillagerRenderingSystem::frameUpdate(float delta) {
 		frameStep ++;
 	}
 
-	for (std::size_t i = 0; i < world.sprites.size(); ++ i) {
-		AnimatedSprite *sprite = world.sprites.componentAt(i);
-		sprite->frame += frameStep;
-		sprite->frame %= 8;
-	}
+	ecs::View(world.sprites)
+	.forEach([&](ecs::EntityId, AnimatedSprite& sprite) {
+		sprite.frame += frameStep;
+		sprite.frame %= 8;
+	});
 }
 
 void VillagerRenderingSystem::render() {
@@ -39,29 +41,21 @@ void VillagerRenderingSystem::render() {
 
 	buffer.reserve(num_sprites);
 
-	for (std::size_t i = 0; i < num_sprites; ++ i) {
-		AnimatedSprite *sprite = world.sprites.componentAt(i);
-
-		ecs::EntityId owner = world.sprites.ownerAt(i);
-		Transform *transform = world.transforms.get(owner);
-
-		if (transform == nullptr) {
-			continue;
-		}
-
+	ecs::View(world.sprites, world.transforms)
+	.forEach([&](ecs::EntityId, AnimatedSprite& sprite, Transform& transform) {
 		GLuint sprite_index =
-			sprite->animation * 128
-			+ sprite->direction * 8
-			+ sprite->frame;
+			sprite.animation * 128
+			+ sprite.direction * 8
+			+ sprite.frame;
 
 		buffer.push_back({
-			transform->position.x,
-			transform->position.y,
-			transform->size.x,
-			transform->size.y,
+			transform.position.x,
+			transform.position.y,
+			transform.size.x,
+			transform.size.y,
 			sprite_index
 		});
-	}
+	});
 
 	glBindBuffer(GL_ARRAY_BUFFER, instanceBufferID);
 	glBufferSubData(GL_ARRAY_BUFFER, 0, buffer.size() * sizeof(VillagerInstanceData), buffer.data());

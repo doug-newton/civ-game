@@ -1,6 +1,8 @@
 #include "VillagerMovementSystem.h"
 #include <glm/glm.hpp>
 #include <cstddef>
+#include "ecs/EntityId.h"
+#include "ecs/View.h"
 
 VillagerMovementSystem::VillagerMovementSystem(World& world)
 	:
@@ -9,59 +11,50 @@ VillagerMovementSystem::VillagerMovementSystem(World& world)
 }
 
 void VillagerMovementSystem::fixedUpdate(float fixedDelta) {
+	ecs::View(world.movers, world.transforms, world.sprites)
+	.forEach([&](ecs::EntityId, TargetedMover& mover, Transform& transform, AnimatedSprite& sprite) {
 
-	for (std::size_t i = 0; i < world.movers.size(); ++ i) {
-		TargetedMover *mover = world.movers.componentAt(i);
-
-		if (!mover->moving) {
-			continue;
+		if (!mover.moving) {
+			return;
 		}
 
-		ecs::EntityId owner = world.movers.ownerAt(i);
-		Transform *transform = world.transforms.get(owner);
-		AnimatedSprite *sprite = world.sprites.get(owner);
-
-		if (transform == nullptr || sprite == nullptr) {
-			continue;
+		if (mover.target == transform.position) {
+			mover.moving = false;
+			sprite.animation = 0; // idle
+			return;
 		}
 
-		if (mover->target == transform->position) {
-			mover->moving = false;
-			sprite->animation = 0; // idle
-			continue;
-		}
+		glm::vec3 diff_1 = mover.target - transform.position;
 
-		glm::vec3 diff_1 = mover->target - transform->position;
-
-		if (!mover->aimed) {
+		if (!mover.aimed) {
 			glm::vec3 normal = glm::normalize(diff_1);
 
-			mover->velocity = normal * mover->speed;
-			mover->aimed = true;
+			mover.velocity = normal * mover.speed;
+			mover.aimed = true;
 
-			sprite->direction = calculateDirection(normal);
-			sprite->animation = 1; // walking
+			sprite.direction = calculateDirection(normal);
+			sprite.animation = 1; // walking
 		}
 
-		transform->position += mover->velocity * fixedDelta;
+		transform.position += mover.velocity * fixedDelta;
 
-		glm::vec3 diff_2 = mover->target - transform->position;
+		glm::vec3 diff_2 = mover.target - transform.position;
 
 		//	Check whether the signs of the differences on each axis have changed.
 		//	If they've changed, then we've overstepped the target, so snap to
 		//	the target coord and stop moving in that axis to prevent twitching.
 
 		if (diff_1.x * diff_2.x <= 0.0f) {
-			transform->position.x = mover->target.x;
-			mover->velocity.x = 0.0f;
+			transform.position.x = mover.target.x;
+			mover.velocity.x = 0.0f;
 		}
 
 		if (diff_1.y * diff_2.y <= 0.0f) {
-			transform->position.y = mover->target.y;
-			mover->velocity.y = 0.0f;
+			transform.position.y = mover.target.y;
+			mover.velocity.y = 0.0f;
 		}
 
-	}
+	});
 
 }
 
