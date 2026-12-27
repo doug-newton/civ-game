@@ -57,30 +57,50 @@ FetchContent_MakeAvailable(glfw glm)
 add_library(glm_root INTERFACE)
 target_include_directories(glm_root INTERFACE "${CMAKE_BINARY_DIR}/_deps/glm")
 
-add_executable(civ_game)
+#-----------
+# CIV GAME |
+#-----------
 
-set_target_properties(civ_game
+set(civ_properties
 	PROPERTIES
 		CXX_STANDARD 17
 		CXX_STANDARD_REQUIRED YES
 		CXX_EXTENSIONS OFF
 )
 
+set(civ_compile_options)
+
 if(${CMAKE_CXX_COMPILER_ID} STREQUAL GNU)
-	target_compile_options(civ_game PRIVATE -Wall -Wextra -Wnon-virtual-dtor -pedantic-errors)
+	set(civ_compile_options PRIVATE -Wall -Wextra -Wnon-virtual-dtor -pedantic-errors)
 elseif(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
-	target_compile_options(civ_game PRIVATE /W4)
+	set(civ_compile_options PRIVATE /W4)
 endif()
 
-# We don't need 'glm' - only 'glm_root', since we're using GLM as a header-only library.
-target_link_libraries(civ_game glad stb glfw glm_root)
+# ECS
 
-target_include_directories(civ_game PRIVATE src/)
+add_library(civ_game_ecs)
+set_target_properties(civ_game_ecs ${civ_properties})
+target_compile_options(civ_game_ecs ${civ_compile_options})
 
-target_sources(civ_game
+target_include_directories(civ_game_ecs PRIVATE src/)
+
+target_sources(civ_game_ecs
 	PRIVATE
 		src/ecs/EntityId.cpp
 		src/ecs/EntityRegistry.cpp
+)
+
+# LIB
+
+add_library(civ_game_lib)
+set_target_properties(civ_game_lib ${civ_properties})
+target_compile_options(civ_game_lib ${civ_compile_options})
+target_link_libraries(civ_game_lib civ_game_ecs glad stb glfw glm_root)
+
+target_include_directories(civ_game_lib PUBLIC src/)
+
+target_sources(civ_game_lib
+	PRIVATE
 		src/Alignment.cpp
 		src/Button.cpp
 		src/Camera.cpp
@@ -113,5 +133,13 @@ target_sources(civ_game
 		src/Window.cpp
 		src/World.cpp
 		src/files.cpp
-		src/main.cpp
 )
+
+# EXE
+
+add_executable(civ_game)
+set_target_properties(civ_game ${civ_properties})
+target_compile_options(civ_game ${civ_compile_options})
+target_link_libraries(civ_game civ_game_lib)
+
+target_sources(civ_game PRIVATE src/main.cpp)
