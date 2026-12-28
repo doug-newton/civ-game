@@ -82,7 +82,7 @@ add_library(civ_game_ecs)
 set_target_properties(civ_game_ecs ${civ_properties})
 target_compile_options(civ_game_ecs ${civ_compile_options})
 
-target_include_directories(civ_game_ecs PRIVATE src/)
+target_include_directories(civ_game_ecs PUBLIC src/)
 
 target_sources(civ_game_ecs
 	PRIVATE
@@ -144,19 +144,5 @@ target_link_libraries(civ_game civ_game_lib)
 
 target_sources(civ_game PRIVATE src/main.cpp)
 
-#--------------
-# GOOGLE TEST |
-#--------------
-
-FetchContent_Declare(
-	googletest
-	URL https://github.com/google/googletest/archive/refs/tags/v1.18.0.tar.gz
-	URL_HASH SHA256=6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5
-	DOWNLOAD_EXTRACT_TIMESTAMP TRUE
-)
-# For Windows: Prevent overriding the parent project's compiler/linker settings
-set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-set(BUILD_GMOCK OFF CACHE BOOL "Builds the googlemock subproject" FORCE)
-set(INSTALL_GTEST OFF CACHE BOOL "Enable installation of googletest. (Projects embedding googletest may want to turn this OFF.)" FORCE)
-
-FetchContent_MakeAvailable(googletest)
+enable_testing()
+add_subdirectory(test)
