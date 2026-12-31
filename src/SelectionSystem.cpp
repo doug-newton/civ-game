@@ -44,24 +44,18 @@ void SelectionSystem::handleMouseButton(const InputState& input) {
 }
 
 void SelectionSystem::handleMousePosition(const InputState& input) {
-	if (!input.mouseWasMoved()) {
-		return;
-	}
+	if (input.mouseIsDown(Mouse::LEFT) && input.mouseWasMoved()) {
+		glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
 
-	if (!input.mouseIsDown(Mouse::LEFT)) {
-		return;
-	}
+		dragEndPos = world_pos;
 
-	glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
+		glm::vec2 size = glm::abs(dragEndPos - dragStartPos);
 
-	dragEndPos = world_pos;
-
-	glm::vec2 size = glm::abs(dragEndPos - dragStartPos);
-
-	if (glm::max(size.x, size.y) > DRAG_THRESHHOLD) {
-		dragging = true;
-		dragMidpoint = (dragStartPos + dragEndPos) / 2.0f;
-		dragSize = glm::abs(dragEndPos - dragStartPos);
+		if (glm::max(size.x, size.y) > DRAG_THRESHHOLD) {
+			dragging = true;
+			dragMidpoint = (dragStartPos + dragEndPos) / 2.0f;
+			dragSize = glm::abs(dragEndPos - dragStartPos);
+		}
 	}
 }
 
