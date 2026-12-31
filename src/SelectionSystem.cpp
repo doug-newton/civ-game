@@ -35,63 +35,10 @@ void SelectionSystem::handleMouseButton(const InputState& input) {
 		bool ctrlClick = input.keyIsDown(Keyboard::CTRL);
 
 		if (dragging) {
-			float left;
-			float right;
-			float top;
-			float bottom;
-
-			float drag_left = dragMidpoint.x - dragSize.x/2;
-			float drag_right = dragMidpoint.x + dragSize.x/2;
-			float drag_top = dragMidpoint.y - dragSize.y/2;
-			float drag_bottom = dragMidpoint.y + dragSize.y/2;
-
-			ecs::View(world.selectors, world.transforms)
-			.forEach([&](ecs::EntityId, Selector& selector, Transform& transform) {
-				left = transform.position.x - transform.size.x/2;
-				right = transform.position.x + transform.size.x/2;
-				top = transform.position.y - transform.size.y/2;
-				bottom = transform.position.y + transform.size.y/2;
-
-				//	if no mods, then update to false (false && selected = false)
-				//	if mods, then leave it unchanged (true && selected = selected)
-				selector.selected = (shiftClick || ctrlClick) && selector.selected;
-
-				if (drag_right < left) return;
-				if (drag_left > right) return;
-				if (drag_bottom < top) return;
-				if (drag_top > bottom) return;
-
-				//	if shift or no mods, then select
-				//	if ctrl, then deselect
-				selector.selected = !ctrlClick;
-			});
+			applySelection(dragMidpoint, dragSize, shiftClick, ctrlClick);
 		}
 		else {
-			float left;
-			float right;
-			float top;
-			float bottom;
-
-			ecs::View(world.selectors, world.transforms)
-			.forEach([&](ecs::EntityId, Selector& selector, Transform& transform) {
-				left = transform.position.x - transform.size.x/2;
-				right = transform.position.x + transform.size.x/2;
-				top = transform.position.y - transform.size.y/2;
-				bottom = transform.position.y + transform.size.y/2;
-
-				//	if no mods, then update to false (false && selected = false)
-				//	if mods, then leave it unchanged (true && selected = selected)
-				selector.selected = (shiftClick || ctrlClick) && selector.selected;
-
-				if (world_pos.x < left) return;
-				if (world_pos.x > right) return;
-				if (world_pos.y < top) return;
-				if (world_pos.y > bottom) return;
-
-				//	if shift or no mods, then select
-				//	if ctrl, then deselect
-				selector.selected = !ctrlClick;
-			});
+			applySelection(world_pos, { 0.0f, 0.0f }, shiftClick, ctrlClick);
 		}
 
 		leftButtonDown = dragging = false;
@@ -121,6 +68,34 @@ void SelectionSystem::handleMousePosition(const InputState& input) {
 		dragMidpoint = (dragStartPos + dragEndPos) / 2.0f;
 		dragSize = glm::abs(dragEndPos - dragStartPos);
 	}
+}
+
+void SelectionSystem::applySelection(glm::vec2 selectionPos, glm::vec2 selectionSize, bool shiftClick, bool ctrlClick) {
+	float selection_left = selectionPos.x - selectionSize.x/2;
+	float selection_right = selectionPos.x + selectionSize.x/2;
+	float selection_top = selectionPos.y - selectionSize.y/2;
+	float selection_bottom = selectionPos.y + selectionSize.y/2;
+
+	ecs::View(world.selectors, world.transforms)
+	.forEach([&](ecs::EntityId, Selector& selector, Transform& transform) {
+		float entity_left = transform.position.x - transform.size.x/2;
+		float entity_right = transform.position.x + transform.size.x/2;
+		float entity_top = transform.position.y - transform.size.y/2;
+		float entity_bottom = transform.position.y + transform.size.y/2;
+
+		//	if no mods, then update to false (false && selected = false)
+		//	if mods, then leave it unchanged (true && selected = selected)
+		selector.selected = (shiftClick || ctrlClick) && selector.selected;
+
+		if (selection_right < entity_left) return;
+		if (selection_left > entity_right) return;
+		if (selection_bottom < entity_top) return;
+		if (selection_top > entity_bottom) return;
+
+		//	if shift or no mods, then select
+		//	if ctrl, then deselect
+		selector.selected = !ctrlClick;
+	});
 }
 
 void SelectionSystem::render() {
