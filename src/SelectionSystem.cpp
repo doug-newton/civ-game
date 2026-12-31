@@ -32,10 +32,10 @@ void SelectionSystem::handleMouseControls(const InputState& input) {
 		bool ctrlClick = input.keyIsDown(Keyboard::CTRL);
 
 		if (dragging) {
-			applySelection(dragMidpoint, dragSize, shiftClick, ctrlClick);
+			applySelection(dragStartPos, dragEndPos, shiftClick, ctrlClick);
 		}
 		else {
-			applySelection(world_pos, { 0.0f, 0.0f }, shiftClick, ctrlClick);
+			applySelection(world_pos, world_pos, shiftClick, ctrlClick);
 		}
 
 		dragging = false;
@@ -56,11 +56,11 @@ void SelectionSystem::handleMouseControls(const InputState& input) {
 	}
 }
 
-void SelectionSystem::applySelection(glm::vec2 selectionPos, glm::vec2 selectionSize, bool shiftClick, bool ctrlClick) {
-	float selection_left = selectionPos.x - selectionSize.x/2;
-	float selection_right = selectionPos.x + selectionSize.x/2;
-	float selection_top = selectionPos.y - selectionSize.y/2;
-	float selection_bottom = selectionPos.y + selectionSize.y/2;
+void SelectionSystem::applySelection(glm::vec2 startPos, glm::vec2 endPos, bool shiftClick, bool ctrlClick) {
+	float selection_left = glm::min(startPos.x, endPos.x);
+	float selection_right = glm::max(startPos.x, endPos.x);
+	float selection_top = glm::min(startPos.y, endPos.y);
+	float selection_bottom = glm::max(startPos.y, endPos.y);
 
 	ecs::View(world.selectors, world.transforms)
 	.forEach([&](ecs::EntityId, Selector& selector, Transform& transform) {
