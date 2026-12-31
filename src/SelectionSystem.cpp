@@ -23,7 +23,7 @@ void SelectionSystem::handleMouseControls(const InputState& input) {
 	glm::vec2 mouse_world_pos = camera.getWorldPosition(input.getMousePosition());
 
 	if (input.mouseWasPressed(Mouse::LEFT)) {
-		dragStartPos = dragEndPos = mouse_world_pos;
+		dragStartWorldPos = dragEndWorldPos = mouse_world_pos;
 	}
 
 	if (input.mouseWasReleased(Mouse::LEFT)) {
@@ -32,7 +32,7 @@ void SelectionSystem::handleMouseControls(const InputState& input) {
 		bool ctrlClick = input.keyIsDown(Keyboard::CTRL);
 
 		if (dragging) {
-			applySelection(dragStartPos, dragEndPos, shiftClick, ctrlClick);
+			applySelection(dragStartWorldPos, dragEndWorldPos, shiftClick, ctrlClick);
 		}
 		else {
 			applySelection(mouse_world_pos, mouse_world_pos, shiftClick, ctrlClick);
@@ -42,9 +42,9 @@ void SelectionSystem::handleMouseControls(const InputState& input) {
 	}
 
 	if (input.mouseIsDown(Mouse::LEFT) && input.mouseWasMoved()) {
-		dragEndPos = mouse_world_pos;
+		dragEndWorldPos = mouse_world_pos;
 
-		glm::vec2 size = glm::abs(dragEndPos - dragStartPos);
+		glm::vec2 size = glm::abs(dragEndWorldPos - dragStartWorldPos);
 
 		if (glm::max(size.x, size.y) > DRAG_THRESHHOLD) {
 			dragging = true;
@@ -92,8 +92,8 @@ void SelectionSystem::render() {
 		dragBoxVao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::PLAIN_QUAD);
 	}
 
-	glm::vec2 midpoint = (dragStartPos + dragEndPos) / 2.0f;
-	glm::vec2 size = glm::abs(dragEndPos - dragStartPos);
+	glm::vec2 midpoint = (dragStartWorldPos + dragEndWorldPos) / 2.0f;
+	glm::vec2 size = glm::abs(dragEndWorldPos - dragStartWorldPos);
 
 	glm::mat4 model(1.0f);
 	model = glm::translate(model, glm::vec3(midpoint, 0.0f));

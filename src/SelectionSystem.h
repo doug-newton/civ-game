@@ -31,8 +31,8 @@ class SelectionSystem {
 
 		bool dragging { false };
 
-		glm::vec2 dragStartPos;
-		glm::vec2 dragEndPos;
+		glm::vec2 dragStartWorldPos;
+		glm::vec2 dragEndWorldPos;
 
 		std::shared_ptr<Vao> dragBoxVao;
 		std::shared_ptr<Shader> dragBoxShader;
