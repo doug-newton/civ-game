@@ -33,8 +33,6 @@ class SelectionSystem {
 
 		glm::vec2 dragStartPos;
 		glm::vec2 dragEndPos;
-		glm::vec2 dragMidpoint;
-		glm::vec2 dragSize;
 
 		std::shared_ptr<Vao> dragBoxVao;
 		std::shared_ptr<Shader> dragBoxShader;

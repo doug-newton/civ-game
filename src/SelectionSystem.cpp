@@ -50,8 +50,6 @@ void SelectionSystem::handleMouseControls(const InputState& input) {
 
 		if (glm::max(size.x, size.y) > DRAG_THRESHHOLD) {
 			dragging = true;
-			dragMidpoint = (dragStartPos + dragEndPos) / 2.0f;
-			dragSize = glm::abs(dragEndPos - dragStartPos);
 		}
 	}
 }
@@ -96,9 +94,12 @@ void SelectionSystem::render() {
 		dragBoxVao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::PLAIN_QUAD);
 	}
 
+	glm::vec2 midpoint = (dragStartPos + dragEndPos) / 2.0f;
+	glm::vec2 size = glm::abs(dragEndPos - dragStartPos);
+
 	glm::mat4 model(1.0f);
-	model = glm::translate(model, glm::vec3(dragMidpoint, 0.0f));
-	model = glm::scale(model, glm::abs(glm::vec3(dragSize, 1.0f)));
+	model = glm::translate(model, glm::vec3(midpoint, 0.0f));
+	model = glm::scale(model, glm::abs(glm::vec3(size, 1.0f)));
 
 	dragBoxShader->bind();
 	dragBoxShader->setUniform("projection", camera.getProjectionMatrix());
