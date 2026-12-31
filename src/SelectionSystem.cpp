@@ -24,8 +24,7 @@ void SelectionSystem::handleMouseButton(const InputState& input) {
 	glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
 
 	if (input.mouseWasPressed(Mouse::LEFT)) {
-		dragStartPos.x = dragEndPos.x = world_pos.x;
-		dragStartPos.y = dragEndPos.y = world_pos.y;
+		dragStartPos = dragEndPos = world_pos;
 	}
 
 	if (input.mouseWasReleased(Mouse::LEFT)) {
@@ -55,8 +54,7 @@ void SelectionSystem::handleMousePosition(const InputState& input) {
 
 	glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
 
-	dragEndPos.x = world_pos.x;
-	dragEndPos.y = world_pos.y;
+	dragEndPos = world_pos;
 
 	glm::vec2 size = glm::abs(dragEndPos - dragStartPos);
 
