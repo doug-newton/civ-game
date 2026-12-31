@@ -23,8 +23,7 @@ class SelectionSystem {
 
 		static constexpr float DRAG_THRESHHOLD { 3.0f };
 
-		void handleMouseButton(const InputState& input);
-		void handleMousePosition(const InputState& input);
+		void handleMouseControls(const InputState& input);
 		void applySelection(glm::vec2 selectionPos, glm::vec2 selectionSize, bool shiftClick, bool ctrlClick);
 
 		World& world;

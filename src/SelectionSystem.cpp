@@ -16,11 +16,10 @@ SelectionSystem::SelectionSystem(World& world, const Camera& camera)
 }
 
 void SelectionSystem::handleInput(const InputState& input) {
-	handleMouseButton(input);
-	handleMousePosition(input);
+	handleMouseControls(input);
 }
 
-void SelectionSystem::handleMouseButton(const InputState& input) {
+void SelectionSystem::handleMouseControls(const InputState& input) {
 	glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
 
 	if (input.mouseWasPressed(Mouse::LEFT)) {
@@ -41,9 +40,7 @@ void SelectionSystem::handleMouseButton(const InputState& input) {
 
 		dragging = false;
 	}
-}
 
-void SelectionSystem::handleMousePosition(const InputState& input) {
 	if (input.mouseIsDown(Mouse::LEFT) && input.mouseWasMoved()) {
 		glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
 
