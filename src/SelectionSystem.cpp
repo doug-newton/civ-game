@@ -58,11 +58,9 @@ void SelectionSystem::handleMousePosition(const InputState& input) {
 	dragEndPos.x = world_pos.x;
 	dragEndPos.y = world_pos.y;
 
-	float drag_min = 3.0f;
-
 	glm::vec2 size = glm::abs(dragEndPos - dragStartPos);
 
-	if (glm::max(size.x, size.y) > drag_min) {
+	if (glm::max(size.x, size.y) > DRAG_THRESHHOLD) {
 		dragging = true;
 		dragMidpoint = (dragStartPos + dragEndPos) / 2.0f;
 		dragSize = glm::abs(dragEndPos - dragStartPos);
