@@ -26,6 +26,16 @@ void SelectionSystem::handleMouseControls(const InputState& input) {
 		dragStartWorldPos = dragEndWorldPos = mouse_world_pos;
 	}
 
+	if (input.mouseIsDown(Mouse::LEFT) && input.mouseWasMoved()) {
+		dragEndWorldPos = mouse_world_pos;
+
+		glm::vec2 size = glm::abs(dragEndWorldPos - dragStartWorldPos);
+
+		if (glm::max(size.x, size.y) > DRAG_THRESHHOLD) {
+			dragging = true;
+		}
+	}
+
 	if (input.mouseWasReleased(Mouse::LEFT)) {
 
 		bool shiftClick = input.keyIsDown(Keyboard::SHIFT);
@@ -39,16 +49,6 @@ void SelectionSystem::handleMouseControls(const InputState& input) {
 		}
 
 		dragging = false;
-	}
-
-	if (input.mouseIsDown(Mouse::LEFT) && input.mouseWasMoved()) {
-		dragEndWorldPos = mouse_world_pos;
-
-		glm::vec2 size = glm::abs(dragEndWorldPos - dragStartWorldPos);
-
-		if (glm::max(size.x, size.y) > DRAG_THRESHHOLD) {
-			dragging = true;
-		}
 	}
 }
 
