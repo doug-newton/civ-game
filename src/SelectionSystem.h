@@ -1,5 +1,5 @@
-#ifndef VILLAGER_SELECTION_SYSTEM_H
-#define VILLAGER_SELECTION_SYSTEM_H
+#ifndef SELECTION_SYSTEM_H
+#define SELECTION_SYSTEM_H
 
 #include "World.h"
 #include "Camera.h"
@@ -8,10 +8,10 @@
 #include "Vao.h"
 #include "Shader.h"
 
-class VillagerSelectionSystem {
+class SelectionSystem {
 	public:
 
-		VillagerSelectionSystem(World& world, const Camera& camera);
+		SelectionSystem(World& world, const Camera& camera);
 
 		void handleInput(const InputState& input);
 

@@ -4,10 +4,10 @@
 #include "GameState.h"
 #include "Camera.h"
 #include "World.h"
-#include "VillagerMovementSystem.h"
-#include "VillagerRenderingSystem.h"
-#include "VillagerSelectionSystem.h"
-#include "VillagerTargetingSystem.h"
+#include "MovementSystem.h"
+#include "RenderingSystem.h"
+#include "SelectionSystem.h"
+#include "TargetingSystem.h"
 
 #include <cstddef>
 
@@ -33,10 +33,10 @@ class PlayState : public GameState {
 
 		World world;
 
-		VillagerMovementSystem villagerMovementSystem;
-		VillagerRenderingSystem villagerRenderingSystem;
-		VillagerSelectionSystem villagerSelectionSystem;
-		VillagerTargetingSystem villagerTargetingSystem;
+		MovementSystem movementSystem;
+		RenderingSystem renderingSystem;
+		SelectionSystem selectionSystem;
+		TargetingSystem targetingSystem;
 
 		static constexpr std::size_t MAX_ENTITIES { 100 };
 };

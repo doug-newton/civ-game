@@ -1,14 +1,14 @@
-#ifndef VILLAGER_MOVEMENT_SYSTEM_H
-#define VILLAGER_MOVEMENT_SYSTEM_H
+#ifndef MOVEMENT_SYSTEM_H
+#define MOVEMENT_SYSTEM_H
 
 #include <vector>
 #include "World.h"
 #include "VillagerComponents.h"
 
-class VillagerMovementSystem {
+class MovementSystem {
 
 	public:
-		VillagerMovementSystem(World& world);
+		MovementSystem(World& world);
 
 		void fixedUpdate(float delta);
 

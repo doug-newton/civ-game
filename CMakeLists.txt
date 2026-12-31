@@ -126,10 +126,10 @@ target_sources(civ_game_lib
 		src/Vao.cpp
 		src/VaoFactory.cpp
 		src/VaoManager.cpp
-		src/VillagerMovementSystem.cpp
-		src/VillagerRenderingSystem.cpp
-		src/VillagerSelectionSystem.cpp
-		src/VillagerTargetingSystem.cpp
+		src/MovementSystem.cpp
+		src/RenderingSystem.cpp
+		src/SelectionSystem.cpp
+		src/TargetingSystem.cpp
 		src/Window.cpp
 		src/World.cpp
 		src/files.cpp

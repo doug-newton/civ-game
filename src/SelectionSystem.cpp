@@ -1,4 +1,4 @@
-#include "VillagerSelectionSystem.h"
+#include "SelectionSystem.h"
 #include "ResourceProvider.h"
 #include "glad_and_glfw.h"
 #include <glm/glm.hpp>
@@ -8,19 +8,19 @@
 #include "ecs/EntityId.h"
 #include "ecs/View.h"
 
-VillagerSelectionSystem::VillagerSelectionSystem(World& world, const Camera& camera)
+SelectionSystem::SelectionSystem(World& world, const Camera& camera)
 	:
 		world(world),
 		camera(camera)
 {
 }
 
-void VillagerSelectionSystem::handleInput(const InputState& input) {
+void SelectionSystem::handleInput(const InputState& input) {
 	handleMouseButton(input);
 	handleMousePosition(input);
 }
 
-void VillagerSelectionSystem::handleMouseButton(const InputState& input) {
+void SelectionSystem::handleMouseButton(const InputState& input) {
 	glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
 
 	if (input.mouseWasPressed(Mouse::LEFT)) {
@@ -98,7 +98,7 @@ void VillagerSelectionSystem::handleMouseButton(const InputState& input) {
 	}
 }
 
-void VillagerSelectionSystem::handleMousePosition(const InputState& input) {
+void SelectionSystem::handleMousePosition(const InputState& input) {
 	if (!input.mouseWasMoved()) {
 		return;
 	}
@@ -123,7 +123,7 @@ void VillagerSelectionSystem::handleMousePosition(const InputState& input) {
 	}
 }
 
-void VillagerSelectionSystem::render() {
+void SelectionSystem::render() {
 	if (!dragging) {
 		return;
 	}
@@ -148,6 +148,6 @@ void VillagerSelectionSystem::render() {
 	dragBoxVao->drawArraysLineLoop();
 }
 
-bool VillagerSelectionSystem::isDragging() {
+bool SelectionSystem::isDragging() {
 	return dragging;
 }

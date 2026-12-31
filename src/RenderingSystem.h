@@ -1,5 +1,5 @@
-#ifndef VILLAGER_RENDERING_SYSTEM_H
-#define VILLAGER_RENDERING_SYSTEM_H
+#ifndef RENDERING_SYSTEM_H
+#define RENDERING_SYSTEM_H
 
 #include "World.h"
 #include "Camera.h"
@@ -10,11 +10,11 @@
 #include <glm/glm.hpp>
 #include <memory>
 
-class VillagerRenderingSystem {
+class RenderingSystem {
 
 	public:
 
-		VillagerRenderingSystem(World& world, const Camera& camera);
+		RenderingSystem(World& world, const Camera& camera);
 
 		void frameUpdate(float delta);
 		void render();

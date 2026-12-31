@@ -1,4 +1,4 @@
-#include "VillagerRenderingSystem.h"
+#include "RenderingSystem.h"
 #include "ResourceProvider.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
@@ -6,14 +6,14 @@
 #include "ecs/EntityId.h"
 #include "ecs/View.h"
 
-VillagerRenderingSystem::VillagerRenderingSystem(World& world, const Camera& camera)
+RenderingSystem::RenderingSystem(World& world, const Camera& camera)
 	:
 		world(world),
 		camera(camera)
 {
 }
 
-void VillagerRenderingSystem::frameUpdate(float delta) {
+void RenderingSystem::frameUpdate(float delta) {
 	int frameStep = 0;
 
 	frameTick += delta;
@@ -30,7 +30,7 @@ void VillagerRenderingSystem::frameUpdate(float delta) {
 	});
 }
 
-void VillagerRenderingSystem::render() {
+void RenderingSystem::render() {
 	if (!isInit) {
 		init();
 	}
@@ -69,7 +69,7 @@ void VillagerRenderingSystem::render() {
 	spritesheetVao.drawElementsInstanced(buffer.size());
 }
 
-void VillagerRenderingSystem::init() {
+void RenderingSystem::init() {
 	shader = ResourceProvider::getShaderManager().getShader("villager");
 	glm::mat4 model(1.0f);
 
@@ -84,7 +84,7 @@ void VillagerRenderingSystem::init() {
 	isInit = true;
 }
 
-Vao VillagerRenderingSystem::createSpritesheetVao() {
+Vao RenderingSystem::createSpritesheetVao() {
 	GLuint vaoID;
 	glGenVertexArrays(1, &vaoID);
 	glBindVertexArray(vaoID);

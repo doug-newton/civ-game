@@ -1,16 +1,16 @@
-#include "VillagerMovementSystem.h"
+#include "MovementSystem.h"
 #include <glm/glm.hpp>
 #include <cstddef>
 #include "ecs/EntityId.h"
 #include "ecs/View.h"
 
-VillagerMovementSystem::VillagerMovementSystem(World& world)
+MovementSystem::MovementSystem(World& world)
 	:
 		world(world)
 {
 }
 
-void VillagerMovementSystem::fixedUpdate(float fixedDelta) {
+void MovementSystem::fixedUpdate(float fixedDelta) {
 	ecs::View(world.movers, world.transforms, world.sprites)
 	.forEach([&](ecs::EntityId, TargetedMover& mover, Transform& transform, AnimatedSprite& sprite) {
 
@@ -58,7 +58,7 @@ void VillagerMovementSystem::fixedUpdate(float fixedDelta) {
 
 }
 
-int VillagerMovementSystem::calculateDirection(glm::vec3 normal) {
+int MovementSystem::calculateDirection(glm::vec3 normal) {
 	int direction = 0;
 
 	glm::vec3 abs_norm = glm::abs(normal);

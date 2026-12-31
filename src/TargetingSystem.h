@@ -1,14 +1,14 @@
-#ifndef VILLAGER_TARGETING_SYSTEM_H
-#define VILLAGER_TARGETING_SYSTEM_H
+#ifndef TARGETING_SYSTEM_H
+#define TARGETING_SYSTEM_H
 
 #include "World.h"
 #include "InputState.h"
 #include "Camera.h"
 
-class VillagerTargetingSystem {
+class TargetingSystem {
 
 	public:
-		VillagerTargetingSystem(World& world, const Camera& camera);
+		TargetingSystem(World& world, const Camera& camera);
 
 		void handleInput(const InputState& input);
 

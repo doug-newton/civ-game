@@ -6,34 +6,34 @@ PlayState::PlayState(Game *game)
 	:
 		GameState(game),
 		world(MAX_ENTITIES),
-		villagerMovementSystem(world),
-		villagerRenderingSystem(world, camera),
-		villagerSelectionSystem(world, camera),
-		villagerTargetingSystem(world, camera)
+		movementSystem(world),
+		renderingSystem(world, camera),
+		selectionSystem(world, camera),
+		targetingSystem(world, camera)
 {
 	initVillagers(10);
 }
 
 void PlayState::handleInput(const InputState& input) {
 	camera.handleInput(input);
-	villagerSelectionSystem.handleInput(input);
-	villagerTargetingSystem.handleInput(input);
+	selectionSystem.handleInput(input);
+	targetingSystem.handleInput(input);
 	handleKeyboard(input);
 }
 
 void PlayState::frameUpdate(float delta) {
-	camera.setLocked(villagerSelectionSystem.isDragging());
+	camera.setLocked(selectionSystem.isDragging());
 	camera.frameUpdate(delta);
-	villagerRenderingSystem.frameUpdate(delta);
+	renderingSystem.frameUpdate(delta);
 }
 
 void PlayState::fixedUpdate(float fixedDelta) {
-	villagerMovementSystem.fixedUpdate(fixedDelta);
+	movementSystem.fixedUpdate(fixedDelta);
 }
 
 void PlayState::render() {
-	villagerRenderingSystem.render();
-	villagerSelectionSystem.render();
+	renderingSystem.render();
+	selectionSystem.render();
 }
 
 void PlayState::updateWindowSize(glm::vec2 windowSize) {

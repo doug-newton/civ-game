@@ -1,20 +1,20 @@
-#include "VillagerTargetingSystem.h"
+#include "TargetingSystem.h"
 #include <cstddef>
 #include "ecs/EntityId.h"
 #include "ecs/View.h"
 
-VillagerTargetingSystem::VillagerTargetingSystem(World& world, const Camera& camera)
+TargetingSystem::TargetingSystem(World& world, const Camera& camera)
 	:
 		world(world),
 		camera(camera)
 {
 }
 
-void VillagerTargetingSystem::handleInput(const InputState& input) {
+void TargetingSystem::handleInput(const InputState& input) {
 	handleMouseButton(input);
 }
 
-void VillagerTargetingSystem::handleMouseButton(const InputState& input) {
+void TargetingSystem::handleMouseButton(const InputState& input) {
 	if (!input.mouseWasReleased(Mouse::RIGHT)) {
 		return;
 	}
