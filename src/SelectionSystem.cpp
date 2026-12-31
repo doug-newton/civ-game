@@ -42,8 +42,6 @@ void SelectionSystem::handleMouseControls(const InputState& input) {
 	}
 
 	if (input.mouseIsDown(Mouse::LEFT) && input.mouseWasMoved()) {
-		glm::vec2 mouse_world_pos = camera.getWorldPosition(input.getMousePosition());
-
 		dragEndPos = mouse_world_pos;
 
 		glm::vec2 size = glm::abs(dragEndPos - dragStartPos);
