@@ -24,7 +24,6 @@ void SelectionSystem::handleMouseButton(const InputState& input) {
 	glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
 
 	if (input.mouseWasPressed(Mouse::LEFT)) {
-		leftButtonDown = true;
 		dragStartPos.x = dragEndPos.x = world_pos.x;
 		dragStartPos.y = dragEndPos.y = world_pos.y;
 	}
@@ -41,7 +40,7 @@ void SelectionSystem::handleMouseButton(const InputState& input) {
 			applySelection(world_pos, { 0.0f, 0.0f }, shiftClick, ctrlClick);
 		}
 
-		leftButtonDown = dragging = false;
+		dragging = false;
 	}
 }
 
@@ -50,7 +49,7 @@ void SelectionSystem::handleMousePosition(const InputState& input) {
 		return;
 	}
 
-	if (!leftButtonDown) {
+	if (!input.mouseIsDown(Mouse::LEFT)) {
 		return;
 	}
 

@@ -28,7 +28,6 @@ class SelectionSystem {
 		World& world;
 		const Camera& camera;
 
-		bool leftButtonDown { false };
 		bool dragging { false };
 
 		glm::vec2 dragStartPos;
