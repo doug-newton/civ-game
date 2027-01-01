@@ -37,7 +37,7 @@ void SelectionSystem::handleInput(const InputState& input) {
 		state = DragState::IDLE;
 	}
 
-	if (input.mouseIsDown(Mouse::LEFT)) {
+	if (input.mouseWasPressed(Mouse::LEFT)) {
 		if (state == DragState::IDLE) {
 			dragStartScreenPos = mouse_screen_pos;
 			dragStartWorldPos = mouse_world_pos;
