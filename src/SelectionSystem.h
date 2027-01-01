@@ -32,6 +32,7 @@ class SelectionSystem {
 		World& world;
 		const Camera& camera;
 
+		glm::vec2 dragStartScreenPos;
 		glm::vec2 dragStartWorldPos;
 		glm::vec2 dragEndWorldPos;
 

@@ -20,7 +20,8 @@ void SelectionSystem::handleInput(const InputState& input) {
 }
 
 void SelectionSystem::handleMouseControls(const InputState& input) {
-	glm::vec2 mouse_world_pos = camera.getWorldPosition(input.getMousePosition());
+	glm::vec2 mouse_screen_pos = input.getMousePosition();
+	glm::vec2 mouse_world_pos = camera.getWorldPosition(mouse_screen_pos);
 
 	bool shiftPressed = input.keyIsDown(Keyboard::SHIFT);
 	bool ctrlPressed = input.keyIsDown(Keyboard::CTRL);
@@ -42,13 +43,14 @@ void SelectionSystem::handleMouseControls(const InputState& input) {
 
 	if (input.mouseIsDown(Mouse::LEFT)) {
 		if (state == DragState::IDLE) {
+			dragStartScreenPos = mouse_screen_pos;
 			dragStartWorldPos = mouse_world_pos;
 			state = DragState::PRESSED;
 		}
 	}
 
 	if (state == DragState::PRESSED) {
-		glm::vec2 difference = glm::abs(dragStartWorldPos - mouse_world_pos);
+		glm::vec2 difference = glm::abs(dragStartScreenPos - mouse_screen_pos);
 		if (glm::max(difference.x, difference.y) > DRAG_THRESHHOLD) {
 			state = DragState::DRAGGING;
 		}
