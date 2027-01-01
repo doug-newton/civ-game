@@ -24,19 +24,6 @@ void SelectionSystem::handleInput(const InputState& input) {
 
 	dragEndWorldPos = mouse_world_pos;
 
-	if (input.mouseWasReleased(Mouse::LEFT)) {
-		if (state == DragState::PRESSED) {
-			applySelection(mouse_world_pos, mouse_world_pos, shiftPressed, ctrlPressed);
-		}
-		else if (state == DragState::DRAGGING) {
-			applySelection(dragStartWorldPos, dragEndWorldPos, shiftPressed, ctrlPressed);
-		}
-	}
-
-	if (!input.mouseIsDown(Mouse::LEFT)) {
-		state = DragState::IDLE;
-	}
-
 	if (input.mouseWasPressed(Mouse::LEFT)) {
 		if (state == DragState::IDLE) {
 			dragStartScreenPos = mouse_screen_pos;
@@ -50,6 +37,19 @@ void SelectionSystem::handleInput(const InputState& input) {
 		if (glm::max(difference.x, difference.y) > DRAG_THRESHHOLD) {
 			state = DragState::DRAGGING;
 		}
+	}
+
+	if (input.mouseWasReleased(Mouse::LEFT)) {
+		if (state == DragState::PRESSED) {
+			applySelection(mouse_world_pos, mouse_world_pos, shiftPressed, ctrlPressed);
+		}
+		else if (state == DragState::DRAGGING) {
+			applySelection(dragStartWorldPos, dragEndWorldPos, shiftPressed, ctrlPressed);
+		}
+	}
+
+	if (!input.mouseIsDown(Mouse::LEFT)) {
+		state = DragState::IDLE;
 	}
 }
 
