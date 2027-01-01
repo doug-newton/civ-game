@@ -22,17 +22,17 @@ void SelectionSystem::handleInput(const InputState& input) {
 void SelectionSystem::handleMouseControls(const InputState& input) {
 	glm::vec2 mouse_world_pos = camera.getWorldPosition(input.getMousePosition());
 
+	bool shiftPressed = input.keyIsDown(Keyboard::SHIFT);
+	bool ctrlPressed = input.keyIsDown(Keyboard::CTRL);
+
 	dragEndWorldPos = mouse_world_pos;
 
 	if (input.mouseWasReleased(Mouse::LEFT)) {
-		bool shiftClick = input.keyIsDown(Keyboard::SHIFT);
-		bool ctrlClick = input.keyIsDown(Keyboard::CTRL);
-
 		if (state == DragState::PRESSED) {
-			applySelection(mouse_world_pos, mouse_world_pos, shiftClick, ctrlClick);
+			applySelection(mouse_world_pos, mouse_world_pos, shiftPressed, ctrlPressed);
 		}
 		else if (state == DragState::DRAGGING) {
-			applySelection(dragStartWorldPos, dragEndWorldPos, shiftClick, ctrlClick);
+			applySelection(dragStartWorldPos, dragEndWorldPos, shiftPressed, ctrlPressed);
 		}
 	}
 
@@ -55,7 +55,7 @@ void SelectionSystem::handleMouseControls(const InputState& input) {
 	}
 }
 
-void SelectionSystem::applySelection(glm::vec2 startPos, glm::vec2 endPos, bool shiftClick, bool ctrlClick) {
+void SelectionSystem::applySelection(glm::vec2 startPos, glm::vec2 endPos, bool shiftPressed, bool ctrlPressed) {
 	float selection_left = glm::min(startPos.x, endPos.x);
 	float selection_right = glm::max(startPos.x, endPos.x);
 	float selection_top = glm::min(startPos.y, endPos.y);
@@ -70,7 +70,7 @@ void SelectionSystem::applySelection(glm::vec2 startPos, glm::vec2 endPos, bool 
 
 		//	if no mods, then update to false (false && selected = false)
 		//	if mods, then leave it unchanged (true && selected = selected)
-		selector.selected = (shiftClick || ctrlClick) && selector.selected;
+		selector.selected = (shiftPressed || ctrlPressed) && selector.selected;
 
 		if (selection_right < entity_left) return;
 		if (selection_left > entity_right) return;
@@ -79,7 +79,7 @@ void SelectionSystem::applySelection(glm::vec2 startPos, glm::vec2 endPos, bool 
 
 		//	if shift or no mods, then select
 		//	if ctrl, then deselect
-		selector.selected = !ctrlClick;
+		selector.selected = !ctrlPressed;
 	});
 }
 

@@ -27,7 +27,7 @@ class SelectionSystem {
 		DragState state { DragState::IDLE };
 
 		void handleMouseControls(const InputState& input);
-		void applySelection(glm::vec2 startPos, glm::vec2 endPos, bool shiftClick, bool ctrlClick);
+		void applySelection(glm::vec2 startPos, glm::vec2 endPos, bool shiftPressed, bool ctrlPressed);
 
 		World& world;
 		const Camera& camera;
