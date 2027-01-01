@@ -31,9 +31,9 @@ class SelectionSystem {
 		World& world;
 		const Camera& camera;
 
-		glm::vec2 dragStartScreenPos;
-		glm::vec2 dragStartWorldPos;
-		glm::vec2 dragEndWorldPos;
+		glm::vec2 dragStartScreenPos { 0.0f, 0.0f };
+		glm::vec2 dragStartWorldPos { 0.0f, 0.0f };
+		glm::vec2 dragEndWorldPos { 0.0f, 0.0f };
 
 		std::shared_ptr<Vao> dragBoxVao;
 		std::shared_ptr<Shader> dragBoxShader;
