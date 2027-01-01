@@ -14,10 +14,10 @@ class SelectionSystem {
 		SelectionSystem(World& world, const Camera& camera);
 
 		void handleInput(const InputState& input);
-
 		void render();
 
 		bool isDragging();
+		void cancelSelection();
 
 	private:
 

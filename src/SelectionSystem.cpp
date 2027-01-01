@@ -112,3 +112,7 @@ void SelectionSystem::render() {
 bool SelectionSystem::isDragging() {
 	return state == DragState::DRAGGING;
 }
+
+void SelectionSystem::cancelSelection() {
+	state = DragState::IDLE;
+}
