@@ -23,13 +23,14 @@ class SelectionSystem {
 
 		static constexpr float DRAG_THRESHHOLD { 3.0f };
 
+		enum class DragState { IDLE, PRESSED, DRAGGING };
+		DragState state { DragState::IDLE };
+
 		void handleMouseControls(const InputState& input);
 		void applySelection(glm::vec2 startPos, glm::vec2 endPos, bool shiftClick, bool ctrlClick);
 
 		World& world;
 		const Camera& camera;
-
-		bool dragging { false };
 
 		glm::vec2 dragStartWorldPos;
 		glm::vec2 dragEndWorldPos;
