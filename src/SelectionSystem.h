@@ -26,7 +26,6 @@ class SelectionSystem {
 		enum class DragState { IDLE, PRESSED, DRAGGING };
 		DragState state { DragState::IDLE };
 
-		void handleMouseControls(const InputState& input);
 		void applySelection(glm::vec2 startPos, glm::vec2 endPos, bool shiftPressed, bool ctrlPressed);
 
 		World& world;

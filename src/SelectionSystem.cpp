@@ -16,10 +16,6 @@ SelectionSystem::SelectionSystem(World& world, const Camera& camera)
 }
 
 void SelectionSystem::handleInput(const InputState& input) {
-	handleMouseControls(input);
-}
-
-void SelectionSystem::handleMouseControls(const InputState& input) {
 	glm::vec2 mouse_screen_pos = input.getMousePosition();
 	glm::vec2 mouse_world_pos = camera.getWorldPosition(mouse_screen_pos);
 
