@@ -16,115 +16,73 @@ SelectionSystem::SelectionSystem(World& world, const Camera& camera)
 }
 
 void SelectionSystem::handleInput(const InputState& input) {
-	handleMouseButton(input);
-	handleMousePosition(input);
-}
+	glm::vec2 mouse_screen_pos = input.getMousePosition();
+	glm::vec2 mouse_world_pos = camera.getWorldPosition(mouse_screen_pos);
 
-void SelectionSystem::handleMouseButton(const InputState& input) {
-	glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
+	bool shiftPressed = input.keyIsDown(Keyboard::SHIFT);
+	bool ctrlPressed = input.keyIsDown(Keyboard::CTRL);
+
+	dragEndWorldPos = mouse_world_pos;
 
 	if (input.mouseWasPressed(Mouse::LEFT)) {
-		leftButtonDown = true;
-		dragStartPos.x = dragEndPos.x = world_pos.x;
-		dragStartPos.y = dragEndPos.y = world_pos.y;
+		if (state == DragState::IDLE) {
+			dragStartScreenPos = mouse_screen_pos;
+			dragStartWorldPos = mouse_world_pos;
+			state = DragState::PRESSED;
+		}
+	}
+
+	if (state == DragState::PRESSED) {
+		glm::vec2 difference = glm::abs(dragStartScreenPos - mouse_screen_pos);
+		if (glm::max(difference.x, difference.y) > DRAG_THRESHHOLD) {
+			state = DragState::DRAGGING;
+		}
 	}
 
 	if (input.mouseWasReleased(Mouse::LEFT)) {
-
-		bool shiftClick = input.keyIsDown(Keyboard::SHIFT);
-		bool ctrlClick = input.keyIsDown(Keyboard::CTRL);
-
-		if (dragging) {
-			float left;
-			float right;
-			float top;
-			float bottom;
-
-			float drag_left = dragMidpoint.x - dragSize.x/2;
-			float drag_right = dragMidpoint.x + dragSize.x/2;
-			float drag_top = dragMidpoint.y - dragSize.y/2;
-			float drag_bottom = dragMidpoint.y + dragSize.y/2;
-
-			ecs::View(world.selectors, world.transforms)
-			.forEach([&](ecs::EntityId, Selector& selector, Transform& transform) {
-				left = transform.position.x - transform.size.x/2;
-				right = transform.position.x + transform.size.x/2;
-				top = transform.position.y - transform.size.y/2;
-				bottom = transform.position.y + transform.size.y/2;
-
-				//	if no mods, then update to false (false && selected = false)
-				//	if mods, then leave it unchanged (true && selected = selected)
-				selector.selected = (shiftClick || ctrlClick) && selector.selected;
-
-				if (drag_right < left) return;
-				if (drag_left > right) return;
-				if (drag_bottom < top) return;
-				if (drag_top > bottom) return;
-
-				//	if shift or no mods, then select
-				//	if ctrl, then deselect
-				selector.selected = !ctrlClick;
-			});
+		if (state == DragState::PRESSED) {
+			applySelection(mouse_world_pos, mouse_world_pos, shiftPressed, ctrlPressed);
 		}
-		else {
-			float left;
-			float right;
-			float top;
-			float bottom;
-
-			ecs::View(world.selectors, world.transforms)
-			.forEach([&](ecs::EntityId, Selector& selector, Transform& transform) {
-				left = transform.position.x - transform.size.x/2;
-				right = transform.position.x + transform.size.x/2;
-				top = transform.position.y - transform.size.y/2;
-				bottom = transform.position.y + transform.size.y/2;
-
-				//	if no mods, then update to false (false && selected = false)
-				//	if mods, then leave it unchanged (true && selected = selected)
-				selector.selected = (shiftClick || ctrlClick) && selector.selected;
-
-				if (world_pos.x < left) return;
-				if (world_pos.x > right) return;
-				if (world_pos.y < top) return;
-				if (world_pos.y > bottom) return;
-
-				//	if shift or no mods, then select
-				//	if ctrl, then deselect
-				selector.selected = !ctrlClick;
-			});
+		else if (state == DragState::DRAGGING) {
+			applySelection(dragStartWorldPos, dragEndWorldPos, shiftPressed, ctrlPressed);
 		}
+	}
 
-		leftButtonDown = dragging = false;
+	if (!input.mouseIsDown(Mouse::LEFT)) {
+		state = DragState::IDLE;
 	}
 }
 
-void SelectionSystem::handleMousePosition(const InputState& input) {
-	if (!input.mouseWasMoved()) {
-		return;
-	}
+void SelectionSystem::applySelection(glm::vec2 startPos, glm::vec2 endPos, bool shiftPressed, bool ctrlPressed) {
+	float selection_left = glm::min(startPos.x, endPos.x);
+	float selection_right = glm::max(startPos.x, endPos.x);
+	float selection_top = glm::min(startPos.y, endPos.y);
+	float selection_bottom = glm::max(startPos.y, endPos.y);
 
-	if (!leftButtonDown) {
-		return;
-	}
+	ecs::View(world.selectors, world.transforms)
+	.forEach([&](ecs::EntityId, Selector& selector, Transform& transform) {
+		float entity_left = transform.position.x - transform.size.x/2;
+		float entity_right = transform.position.x + transform.size.x/2;
+		float entity_top = transform.position.y - transform.size.y/2;
+		float entity_bottom = transform.position.y + transform.size.y/2;
 
-	glm::vec2 world_pos = camera.getWorldPosition(input.getMousePosition());
+		//	if no mods, then update to false (false && selected = false)
+		//	if mods, then leave it unchanged (true && selected = selected)
+		selector.selected = (shiftPressed || ctrlPressed) && selector.selected;
 
-	dragEndPos.x = world_pos.x;
-	dragEndPos.y = world_pos.y;
+		if (selection_right < entity_left) return;
+		if (selection_left > entity_right) return;
+		if (selection_bottom < entity_top) return;
+		if (selection_top > entity_bottom) return;
 
-	float drag_min = 3.0f;
-
-	glm::vec2 size = glm::abs(dragEndPos - dragStartPos);
-
-	if (glm::max(size.x, size.y) > drag_min) {
-		dragging = true;
-		dragMidpoint = (dragStartPos + dragEndPos) / 2.0f;
-		dragSize = glm::abs(dragEndPos - dragStartPos);
-	}
+		//	if shift or no mods, then select
+		//	if ctrl, then deselect
+		selector.selected = !ctrlPressed;
+	});
 }
 
 void SelectionSystem::render() {
-	if (!dragging) {
+	if (!isDragging()) {
 		return;
 	}
 
@@ -135,9 +93,12 @@ void SelectionSystem::render() {
 		dragBoxVao = ResourceProvider::getVaoManager().getVao(VaoPrimitive::PLAIN_QUAD);
 	}
 
+	glm::vec2 midpoint = (dragStartWorldPos + dragEndWorldPos) / 2.0f;
+	glm::vec2 size = glm::abs(dragEndWorldPos - dragStartWorldPos);
+
 	glm::mat4 model(1.0f);
-	model = glm::translate(model, glm::vec3(dragMidpoint, 0.0f));
-	model = glm::scale(model, glm::abs(glm::vec3(dragSize, 1.0f)));
+	model = glm::translate(model, glm::vec3(midpoint, 0.0f));
+	model = glm::scale(model, glm::abs(glm::vec3(size, 1.0f)));
 
 	dragBoxShader->bind();
 	dragBoxShader->setUniform("projection", camera.getProjectionMatrix());
@@ -149,5 +110,9 @@ void SelectionSystem::render() {
 }
 
 bool SelectionSystem::isDragging() {
-	return dragging;
+	return state == DragState::DRAGGING;
+}
+
+void SelectionSystem::cancelSelection() {
+	state = DragState::IDLE;
 }

@@ -42,6 +42,7 @@ void PlayState::updateWindowSize(glm::vec2 windowSize) {
 
 void PlayState::handleKeyboard(const InputState& input) {
 	if (input.keyWasPressed(Keyboard::ESCAPE)) {
+		selectionSystem.cancelSelection();
 		setGameState(GameStateEnum::MAIN_MENU_STATE);
 	}
 }
